@@ -105,25 +105,57 @@ const MORE=[
 const CHAPTERS=[...RULES,...STAGES,...MORE];
 
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let speed=.5,stopped=matchMedia('(prefers-reduced-motion:reduce)').matches;const players=[];
+let speed=.5;const players=[];
 const TALL=['catch','lose','lunch','choir','dig','spring','coffee','holo','poison','sulk','clock','echo','hollow','chain','gulp','home','book'],SHAPE={switch:'wide',apart:'long',emotes:'w1',newmoves:'w2',tricks:'w4',weapons:'w5',bog:'w6',crash:'w6',endless:'w7',react:'w7',skills:'w7',bogends:'w2',crashends:'w2',wick:'wide',aim:'w8'};['d204','d211','d223','d229','d242','d244','d252','d255','d262','d264','d270','d280','echo2','mine','spits','trip','smog','sand','doublev','power','shore','spider','pack'].forEach(k=>SHAPE[k]='w9');
 const film=(clip,label)=>`<figure><video class="${TALL.includes(clip)?'tall':SHAPE[clip]||''}" muted playsinline preload="none" src="clips/${clip}.mp4"></video>${label?`<figcaption>${esc(label)}</figcaption>`:''}</figure>`;
 const controls=n=>`<div class="play"><button class="go" aria-label="Play or pause ${esc(n)}">Pause</button><button class="back" aria-label="Back a moment">◀</button><button class="fwd" aria-label="Forward a moment">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position in ${esc(n)}"></div>`;
 function player(box){
-  const v=[...box.querySelectorAll('video')],bar=$('input',box),go=$('.go',box),p={v,on:true,seen:false,box};
-  const long=()=>v.reduce((a,b)=>(b.duration||0)>(a.duration||0)?b:a),len=()=>long().duration||1;
-  const seek=t=>{t=Math.max(0,Math.min(len()-.05,t));v.forEach(x=>x.currentTime=Math.min(t,(x.duration||t)-.05));bar.value=t/len()*1000};
-  p.sync=()=>{const run=p.on&&p.seen&&!stopped;go.textContent=p.on&&!stopped?'Pause':'Play';v.forEach(x=>{x.playbackRate=speed;if(run&&!x.ended)x.play().catch(()=>{});else x.pause()})};
-  p.tick=()=>{if(p.on&&p.seen&&!stopped){bar.value=long().currentTime/len()*1000;if(v.every(x=>x.ended||x.duration-x.currentTime<.04)){v.forEach(x=>x.currentTime=0);p.sync()}}};
-  go.onclick=()=>{if(stopped){stopped=false;players.forEach(q=>q.on=q===p);paintBar();players.forEach(q=>q.sync())}else{p.on=!p.on;p.sync()}};
-  const step=d=>{p.on=false;p.sync();seek(long().currentTime+d)};
-  $('.back',box).onclick=()=>step(-.1);$('.fwd',box).onclick=()=>step(.1);
-  bar.oninput=()=>{p.on=false;p.sync();seek(bar.value/1000*len())};
-  players.push(p);eye.observe(box);return p;
+  const v=[...box.querySelectorAll('video')],bar=$('input',box),go=$('.go',box)
+  const p={v,box,on:false,seen:false}
+  const duration=()=>Math.max(0,...v.map(x=>Number.isFinite(x.duration)?x.duration:0))
+  const current=()=>Math.max(...v.map(x=>x.currentTime))
+  const tell=()=>{go.textContent=p.on?'Pause':'Play';go.setAttribute('aria-pressed',String(p.on))}
+  const seek=t=>v.forEach(x=>{if(Number.isFinite(x.duration))x.currentTime=Math.max(0,Math.min(t,x.duration-.025))})
+  function pause(){p.on=false;v.forEach(x=>x.pause());tell()}
+  p.pause=pause
+  function start(){
+    players.forEach(q=>{if(q!==p&&q.on)q.pause()})
+    paintBar()
+    if(v.every(x=>x.ended)||current()>=duration()-.04&&duration())seek(0)
+    p.on=true;tell()
+    v.forEach(x=>{
+      if(x.error)x.load()
+      x.playbackRate=speed
+      if(!x.ended)x.play().catch(e=>{if(e.name!=='AbortError')pause()})
+    })
+  }
+  go.onclick=()=>p.on?pause():start()
+  v.forEach(x=>{
+    x.addEventListener('click',go.onclick)
+    x.addEventListener('ended',()=>{if(v.every(y=>y.ended))pause()})
+    x.addEventListener('timeupdate',()=>{if(duration())bar.value=1000*current()/duration()})
+    x.addEventListener('error',()=>{pause();go.textContent='Retry';x.parentElement.dataset.fail='Film unavailable · check connection'})
+    x.addEventListener('loadeddata',()=>{delete x.parentElement.dataset.fail})
+  })
+  const step=d=>{pause();seek(current()+d)}
+  $('.back',box).onclick=()=>step(-.1);$('.fwd',box).onclick=()=>step(.1)
+  bar.oninput=()=>{pause();seek(bar.value/1000*duration())}
+  p.sync=()=>v.forEach(x=>x.playbackRate=speed)
+  p.reset=()=>{pause();seek(0);bar.value=0}
+  tell();players.push(p);eye?.observe(box);return p
 }
-const eye=new IntersectionObserver(es=>es.forEach(e=>{const p=players.find(p=>p.box===e.target);if(p){p.seen=e.isIntersecting;p.sync()}}),{threshold:.15});
-setInterval(()=>players.forEach(p=>p.tick()),60);
-
+const eye=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{
+ for(const e of entries){
+  const p=players.find(q=>q.box===e.target)
+  if(!p)continue
+  if(!e.isIntersecting){if(p.on)p.pause();continue}
+  p.v.forEach(x=>{if(x.preload==='none')x.preload='metadata'})
+ }
+},{rootMargin:'80px'})
+const stopAll=()=>players.forEach(p=>{if(p.on)p.pause()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()})
+window.addEventListener('hashchange',stopAll)
+document.addEventListener('lab:pause',stopAll)
 const names={};
 const BADGE={now:'In the game now'};
 const part=(kind,list,tag='ul')=>list?.length?`<div class="part"><span class="tag ${kind}">${BADGE[kind]}</span><${tag}>${list.map(t=>`<li>${t}</li>`).join('')}</${tag}></div>`:'';
@@ -144,10 +176,12 @@ const opts=k=>`<option value="r1414">Regular gun</option>`+SLOTS.filter(s=>s.ite
 $('#bench').innerHTML=`<div class="pick"><label>Watch <select id="left">${opts('twin')}</select></label><label>beside <select id="right">${opts('split')}</select></label></div><div class="duo">${film('p01','Twin Scoop')}${film('p02','Splitter')}</div>${controls('the comparison')}`;
 document.querySelectorAll('main .panel').forEach(b=>{if($('video',b))player(b)});
 const bench=player($('#bench'));
-['left','right'].forEach((id,i)=>$('#'+id).onchange=e=>{const f=$('#bench').querySelectorAll('figure')[i],v=$('video',f);v.src=`clips/${e.target.value}.mp4`;$('figcaption',f).textContent=e.target.selectedOptions[0].textContent;v.onloadedmetadata=()=>{bench.v.forEach(x=>x.currentTime=0);bench.on=true;bench.sync()}});
-function paintBar(){document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===speed));$('#all').setAttribute('aria-pressed',stopped);$('#all').textContent=stopped?'Play all':'Pause all'}
-document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;paintBar();players.forEach(p=>p.sync())});
-$('#all').onclick=()=>{stopped=!stopped;if(!stopped)players.forEach(p=>p.on=true);paintBar();players.forEach(p=>p.sync())};
+['left','right'].forEach((id,i)=>$('#'+id).onchange=e=>{const f=$('#bench').querySelectorAll('figure')[i],v=$('video',f);bench.reset();v.src=`clips/${e.target.value}.mp4`;$('figcaption',f).textContent=e.target.selectedOptions[0].textContent;v.preload="metadata"});
+function paintBar(){
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===speed))
+}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{speed=+b.dataset.s;paintBar();players.forEach(p=>p.sync())})
+$('#all').onclick=stopAll
 $('#links').innerHTML=[['map','map'],...SLOTS.map(s=>[s.id,s.title.replace('The ','')]),['second','three weapons'],['creatures','creatures'],['chains','chains'],['points','points'],['power','POWER'],['hungry','poison'],['jealous','jealousy'],['roots','roots'],['effects','screen effects'],['clock','clock'],['losing','losing'],['school','training'],['plate','Clean Plate'],['endless','endless wave'],['hollow','Hollow'],['bog','Bog'],['crash','Crash'],['caves','Caves'],['shore','Fuse Beach'],['tiers','tiers'],['getready','get ready'],['abilities','specials'],['extras','second specials'],['wrist','wrist gadgets'],['radio','radio'],['arms','in his hands'],['moves','trick films'],['ammo','ammo'],['drops','drops'],['emotes','emotes'],['xp','skills'],['home','home and songs'],['book','field guide'],['scientists','scientists']].map(([i,t])=>`<a href="#${i}">${t[0].toUpperCase()+t.slice(1)}</a>`).join('');
 paintBar();
 }
