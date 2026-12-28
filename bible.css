@@ -76,17 +76,17 @@ button,a,input,select{touch-action:manipulation}
 .drawer img{object-fit:contain}.drawer a:hover,.shelf a:hover{background:#ffd563}
 .field{display:grid;grid-template-columns:30% 1fr;align-items:center;gap:4%;border:3px solid;padding:clamp(12px,2vw,28px);box-shadow:4px 5px var(--night);background:#fffaf0;margin:26px 0 38px;border-radius:8px}
 .jacket img{display:block;width:100%;height:auto;border:2px solid;box-shadow:3px 4px var(--night);transform:rotate(-2deg)}
-.voices{isolation:isolate;margin:22px 0 30px}
-.voice{display:flex;align-items:center;position:relative;min-height:116px;gap:14px;padding:12px 22px;border:2px solid #102738;box-shadow:3px 4px #102738}
-.voice img{object-fit:contain;height:103px;width:86px;flex:none}
-.voice p{margin:4px 0;font-size:clamp(17px,1.6vw,23px);line-height:1.32}
-.voice small{font:bold 11px monospace;text-transform:uppercase;letter-spacing:2px}
-.v0{background:linear-gradient(#438ace25 1px,transparent 1px),linear-gradient(90deg,#438ace25 1px,transparent 1px),#f2f6ff;background-size:18px 18px;color:#183982;margin-right:8%;font:bold italic 20px Georgia,serif}
-.v0 small{color:#aa301c;text-decoration:underline double}
-.v1{flex-direction:row-reverse;margin:-10px 0 0 7%;background:repeating-linear-gradient(0deg,#298cc01a 0 1px,transparent 1px 5px),#07253a;color:#89fbff;justify-content:space-between;border-color:#159ea7;clip-path:polygon(0 6%,4% 1%,8% 5%,17% 0,21% 4%,41% 0,46% 4%,62% 0,65% 5%,80% 0,85% 4%,100% 0,100% 100%,0 100%);font:700 18px monospace}
-.v1 p{text-transform:uppercase;text-shadow:0 0 8px #00ddff65}
-.v2{border-radius:56px 12px 45px 15px;margin:-10px 4% 0 auto;width:76%;background:radial-gradient(#4442 1px,transparent 1px) 0 0/5px 5px,#fff;color:#111;min-height:74px;padding:7px 18px;font:bold 18px 'Comic Neue',cursive}
-.v2 img{filter:grayscale(1);height:75px}.v2 p{transform:rotate(2deg);transform-origin:left center}.v2 small:after{content:'';display:block;width:22px;border-bottom:2px solid}
+
+
+
+
+
+
+
+
+
+
+
 .try strong{color:var(--rust)}
 .art img{aspect-ratio:3/2;object-fit:contain}.art[data-art="debate"] img{aspect-ratio:941/1672}.art[data-art="perspective"] img{aspect-ratio:2/3}
 .folio .art img{aspect-ratio:9/16}.pic img{aspect-ratio:506/1100;object-fit:contain}.pic img[src*="cover"]{aspect-ratio:700/1244}
@@ -99,10 +99,38 @@ figure[data-fail]:after{content:attr(data-fail);position:absolute;bottom:10%;lef
 #main .panel.wait{background:var(--night)}
 #main .stops img{object-fit:contain;aspect-ratio:700/1244}
 #main .band{content-visibility:visible}
-@media(max-width:950px){.drawer,.shelf{grid-template-columns:repeat(3,1fr)}.voice{padding:12px}.voice img{width:66px}}
-@media(max-width:700px){.opening{display:flex;flex-direction:column-reverse;margin:22px 0 32px}.window{width:100%}.window img{height:265px;object-fit:cover;object-position:center 42%}.opening h1 br{display:none}.opening h1 br:after{content:" "}.opening h1{font-size:42px}.opening blockquote{margin:10px 0 14px}.field{display:block}.jacket img{width:38%;margin:4px auto 20px}.voice{gap:9px}.v0{margin-right:2%}.v1{margin-left:2%}.v2{width:90%;margin-right:0}.drawer,.shelf{gap:6px}.drawer a,.shelf a{font-size:13px;flex-direction:column}.voice img{width:56px}.v2 img{height:60px}#main .grid{grid-template-columns:1fr}.mast nav{justify-content:center}.actions a{font-size:13px;padding:10px}.intro{padding:24px 0 6px}}
+@media(max-width:950px){.drawer,.shelf{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.opening{display:flex;flex-direction:column-reverse;margin:22px 0 32px}.window{width:100%}.window img{height:265px;object-fit:cover;object-position:center 42%}.opening h1 br{display:none}.opening h1 br:after{content:" "}.opening h1{font-size:42px}.opening blockquote{margin:10px 0 14px}.field{display:block}.jacket img{width:38%;margin:4px auto 20px}.drawer,.shelf{gap:6px}.drawer a,.shelf a{font-size:13px;flex-direction:column}#main .grid{grid-template-columns:1fr}.mast nav{justify-content:center}.actions a{font-size:13px;padding:10px}.intro{padding:24px 0 6px}}
 @media(min-width:991px) and (max-width:1170px){.mast nav{order:3;justify-content:center;width:100%}}
 #main video{max-height:68svh}
 #main .stack .pic img{height:auto;max-height:68svh}
 #bar .in{min-height:44px}
 @media(max-width:420px){#bar .in div{gap:3px}#bar .in button{font-size:14px;padding:6px 8px}}
+
+.voices{isolation:isolate;margin:22px 0 30px;display:grid;gap:12px;container-type:inline-size}
+.voice{display:flex;align-items:center;gap:17px;position:relative;min-width:0}
+.voice .face{flex:none;width:clamp(68px,19cqi,126px);aspect-ratio: .9;background:url(art/voices.webp) no-repeat left center/333.333% 100%;filter:drop-shadow(1px 3px 1px #10192238)}
+.voice .balloon{position:relative;padding:15px 24px;min-width:0;overflow-wrap:anywhere;box-sizing:border-box}
+.voice small{display:block;font:bold 11px/1.25 monospace;text-transform:uppercase;letter-spacing:1.6px}
+.voices .voice .balloon p,#main .voice .balloon p{margin:6px 0 0;color:inherit;font-size:clamp(18px,3.55cqi,23px);line-height:1.23}
+.v0{margin-right:6%;color:#123982;font:700 italic 20px 'Comic Neue',sans-serif}
+.v0 .balloon{background:linear-gradient(#438ace22 1px,transparent 1px),linear-gradient(90deg,#438ace22 1px,transparent 1px),#f3f8ff;background-size:16px 16px;border:3px solid #183982;border-radius:28px 36px 24px 32px/25% 33% 26% 36%;box-shadow:2px 3px #183982}
+.v0 small{color:#ab3520;text-decoration:underline double;text-underline-offset:2px}
+.v0 .balloon:before,.v2 .balloon:before{content:'';position:absolute;left:-18px;top:46%;width:25px;height:20px;background:#183982;clip-path:polygon(0 25%,100% 0,100% 100%)}
+.v0 .balloon:after,.v2 .balloon:after{content:'';position:absolute;left:-11px;top:calc(46% + 4px);width:19px;height:11px;background:#f3f8ff;clip-path:polygon(0 17%,100% 0,100% 100%)}
+.v1{flex-direction:row-reverse;margin-left:6%;color:#a3ffff;gap:1px;font:700 18px monospace}
+.v1 .face{width:clamp(82px,23cqi,154px);aspect-ratio:1.14;background-position:49.2% center;background-size:263.158% 100%}
+.v1 .balloon{isolation:isolate;background:#27edff;clip-path:polygon(0 16px,16px 0,calc(100% - 39px) 0,calc(100% - 18px) 16px,calc(100% - 18px) 44%,100% 46%,calc(100% - 18px) 60%,calc(100% - 18px) 100%,18px 100%,0 calc(100% - 18px));padding-right:40px}
+.v1 .balloon:before{content:'';position:absolute;inset:3px;background:repeating-linear-gradient(0deg,#14d7ff15 0 1px,transparent 1px 4px),linear-gradient(110deg,#062035,#093f5b);clip-path:inherit;z-index:-1}
+.v1 small{color:#54eaff}
+.v1 small:before{content:'▮▮▮ ';letter-spacing:0}
+.voices .v1 .balloon p,#main .v1 .balloon p{text-transform:uppercase;text-shadow:0 0 9px #51f5ff75;font-size:clamp(15px,3cqi,20px)}
+.v2{margin-left:14%;color:#151515;font:700 18px 'Comic Neue',cursive}
+.v2 .face{background-position:right center;background-size:312.5% 100%;aspect-ratio:.96;width:clamp(62px,16cqi,110px)}
+.v2 .balloon{padding:14px 30px 19px;border:3px solid;border-radius:45% 52% 42% 46% / 46% 43% 56% 46%;background:radial-gradient(#2222 .8px,transparent 1px) 0 0/5px 5px,#fff;box-shadow:1px 3px #111;text-align:center}
+.v2 .balloon:before{background:#111;left:-15px}
+.v2 .balloon:after{background:white;left:-8px}
+.v2 small{transform:rotate(-4deg);letter-spacing:1px}
+.v2 small:after{content:'';display:block;width:18px;border-bottom:2px solid;margin:auto;transform:rotate(7deg)}
+.v2 p{transform:rotate(2deg)}
+@container(max-width:440px){.voice{margin:0}.voice .balloon{padding:13px 15px}.v1 .balloon{padding-right:32px}.v2 .balloon{padding:16px 22px;border-radius:34px 42px 32px 44px}.voice small{font-size:10px;letter-spacing:1px}.v1 small:before{content:''}}

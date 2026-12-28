@@ -34,7 +34,7 @@ const cases=[
  ['The Thing with Two Heads','Echo','caves','echo','She sang it twice','One Mote lit the whole cave. I can see the board again!','Watch the next feeding. She can do that too.','Quickly.','Feed Echo’s happy head. While she sings, the next feeding repeats on the nearest compatible eater. Both count toward the same chain.'],
  ['Don’t Move Wick!','Wick','shore','wick','Eight seconds','Nobody move Wick. Moving him starts an eight-second fuse.','What if I want to clear the whole square?','Then move him.','A Mote and a Nib together trigger the immediate 5 × 5 blast. Feeding either alone shortens the fuse. Plan the second shot first.']
 ]
-const voices=(a,b,c)=>'<div class="voices">'+[a,b,c].map((line,i)=>'<div class="voice v'+i+'"><img width="110" height="136" src="img/Card_'+['felix','quirk','otto'][i]+'.webp" alt=""><div><small>'+['Felix • Bench notes','Quirk // E-Text','Otto'][i]+'</small><p>'+line+'</p></div></div>').join('')+'</div>'
+const voices=(a,b,c)=>'<div class="voices">'+[a,b,c].map((line,i)=>'<div class="voice v'+i+'"><span class="face" aria-hidden="true"></span><div class="balloon"><small>'+['Felix • Bench notes','Quirk // E-Text','Otto'][i]+'</small><p>'+line+'</p></div></div>').join('')+'</div>'
 const field=(i)=>{
  const [h,n,s,id,t,a,b,c,tip]=cases[i]
  return '<article class="field"><a class="jacket" href="#'+s+'"><img width="700" height="1244" src="img/cover'+(i+1)+'.webp" alt="'+h+' • Open stage"></a><div><div class="eyebrow">Field comic 0'+(i+1)+' &nbsp; / &nbsp; '+n+'</div><h2>'+t+'</h2>'+voices(a,b,c)+'<p class="try"><strong>Try it</strong> &nbsp; '+tip+'</p><div class="actions">'+go(id,'Creature card','primary')+go(s,'Visit stage')+'</div></div></article>'
