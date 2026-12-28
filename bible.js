@@ -73,16 +73,21 @@ function route(){
 }
 window.addEventListener('hashchange',()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());route()})
 const records=[]
+function excerpt(node){
+ const copy=node.cloneNode(true)
+ copy.querySelectorAll('button,figure,select,input,.play,.tag,.drawer,.actions,.shelf,.folio,small').forEach(n=>n.remove())
+ return [...copy.querySelectorAll('p,li,blockquote')].map(n=>n.textContent.trim()).join(' ')
+}
 function add(id,title,body){records.push({id,title,body:body.replace(/\s+/g,' ').trim()})}
 for(const p of pageList){
  const key=p.dataset.page
- add(key,tabs[key],p.querySelector('h1').textContent+' '+p.textContent)
- for(const b of p.querySelectorAll('article[id], [id^=case-]'))add(b.id,b.querySelector('h2').textContent,b.textContent)
+ add(key,tabs[key],p.querySelector('h1').textContent+' · '+excerpt(p))
+ for(const b of p.querySelectorAll('article[id], [id^=case-]'))add(b.id,(b.id.startsWith('case-')?b.id.slice(5).toUpperCase()+' · ':'')+b.querySelector('h2').textContent,excerpt(b))
 }
 add('compare','Compare two powers','Side-by-side film player and playback speed')
 for(const s of sections){
- add(s.id,s.querySelector('h2').textContent,s.textContent)
- for(const a of s.querySelectorAll('article[id]'))add(a.id,a.querySelector('h3').textContent,a.textContent)
+ add(s.id,s.querySelector('h2').textContent,excerpt(s))
+ for(const a of s.querySelectorAll('article[id]'))add(a.id,a.querySelector('h3').textContent,excerpt(a))
 }
 function results(){
  const q=el('query').value.toLowerCase().trim(),res=el('results')
