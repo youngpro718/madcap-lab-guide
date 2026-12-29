@@ -154,6 +154,7 @@ figure[data-fail]:after{content:attr(data-fail);position:absolute;bottom:10%;lef
 
 /* whole-phone films: the picture beside the words when there is room, never taller than the screen */
 #main video.w9,#bench video.w9{aspect-ratio:440/952;object-fit:contain;max-height:min(74svh,620px);background:var(--night)}
+#main video.beast{aspect-ratio:720/1240;object-fit:contain;max-height:min(80svh,680px);background:var(--night)}
 #main .solo,#bench .duo{background:var(--night)}
 #main .play,#bench .play{flex-wrap:wrap}#main .play input,#bench .play input{flex-basis:120px}
 #main .stack.many{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
