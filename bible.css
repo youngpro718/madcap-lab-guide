@@ -147,3 +147,7 @@ figure[data-fail]:after{content:attr(data-fail);position:absolute;bottom:10%;lef
 .personal .entry{padding:14px}
 .personal .art span{font-size:14px}
 .tile[href="#crew"] img,.tile[href="#gear"] img{object-fit:contain;background:#112739}
+.drawer{grid-template-columns:repeat(7,minmax(0,1fr))}
+.clankPic img{display:block;width:88%;height:auto;margin:auto}
+@media(max-width:1080px){.drawer{grid-template-columns:repeat(4,minmax(0,1fr))}.drawer a{flex-direction:column}.clankPic img{max-width:190px}}
+@media(max-width:420px){.drawer{gap:4px}.drawer a{padding:6px 1px;font-size:12px}.drawer img{max-width:100%}}
