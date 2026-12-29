@@ -151,3 +151,12 @@ figure[data-fail]:after{content:attr(data-fail);position:absolute;bottom:10%;lef
 .clankPic img{display:block;width:88%;height:auto;margin:auto}
 @media(max-width:1080px){.drawer{grid-template-columns:repeat(4,minmax(0,1fr))}.drawer a{flex-direction:column}.clankPic img{max-width:190px}}
 @media(max-width:420px){.drawer{gap:4px}.drawer a{padding:6px 1px;font-size:12px}.drawer img{max-width:100%}}
+
+/* whole-phone films: the picture beside the words when there is room, never taller than the screen */
+#main video.w9,#bench video.w9{aspect-ratio:440/952;object-fit:contain;max-height:min(74svh,620px);background:var(--night)}
+#main .solo,#bench .duo{background:var(--night)}
+#main .play,#bench .play{flex-wrap:wrap}#main .play input,#bench .play input{flex-basis:120px}
+#main .stack.many{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#main .stack.many .play{gap:5px;padding:8px}#main .stack.many .play button{padding:6px 9px}#main .stack.many .play input{flex-basis:100%;order:3}
+#main .stack.many .panel:has(.w1,.w2){grid-column:1/-1}
+@media(max-width:700px){#main .stack.many{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding:0 8px 10px 0;align-items:flex-start}#main .stack.many>.panel{flex:0 0 78%;scroll-snap-align:start}}
