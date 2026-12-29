@@ -108,7 +108,7 @@ const CHAPTERS=[...RULES,...STAGES,...MORE];
 
 const $=(s,r=document)=>r.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let speed=1;const players=[];
-const STAMP='?v=4';
+const STAMP='?v=5';
 const SHAPE={apart:'long',emotes:'w1',newmoves:'w2'};['quirk','felix','otto'].forEach(k=>SHAPE[k]='who1');
 const film=(clip,label)=>`<figure><video class="${SHAPE[clip]||'w9'}" muted playsinline preload="none" poster="posters/${clip}.webp${STAMP}" src="clips/${clip}.mp4${STAMP}"></video>${label?`<figcaption>${esc(label)}</figcaption>`:''}</figure>`;
 const controls=n=>`<div class="play"><button class="go" aria-label="Play or pause ${esc(n)}">Pause</button><button class="back" aria-label="Back a moment">◀</button><button class="fwd" aria-label="Forward a moment">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position in ${esc(n)}"></div>`;
