@@ -134,3 +134,16 @@ figure[data-fail]:after{content:attr(data-fail);position:absolute;bottom:10%;lef
 .v2 small:after{content:'';display:block;width:18px;border-bottom:2px solid;margin:auto;transform:rotate(7deg)}
 .v2 p{transform:rotate(2deg)}
 @container(max-width:440px){.voice{margin:0}.voice .balloon{padding:13px 15px}.v1 .balloon{padding-right:32px}.v2 .balloon{padding:16px 22px;border-radius:34px 42px 32px 44px}.voice small{font-size:10px;letter-spacing:1px}.v1 small:before{content:''}}
+.art[data-art$="-gear"] img,.art[data-art="trio"] img{aspect-ratio:16/9}
+.art[data-art="trio"]{max-width:900px;margin:22px auto}
+.scientist .art{max-width:950px;margin:20px auto}
+.scientist details summary{cursor:pointer;font-weight:bold;padding-block:12px}
+.dossier{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 30px}
+.scientist blockquote{margin:14px 0;font-size:1.2em;font-weight:bold}
+.Felix blockquote{background:#edf6ff;color:#124281;font-style:italic;padding:12px}
+.Otto blockquote{font-family:'Comic Neue',cursive;transform:rotate(1deg)}
+.Quirk blockquote{background:#092a40;color:#82ffff;padding:12px;font:700 17px monospace;text-transform:uppercase}
+#readerPage.zoom{width:max(145%,1450px)}
+.personal .entry{padding:14px}
+.personal .art span{font-size:14px}
+.tile[href="#crew"] img,.tile[href="#gear"] img{object-fit:contain;background:#112739}
