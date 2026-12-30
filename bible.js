@@ -42,7 +42,7 @@ go('read','Start reading','primary')+'<div class="folio">'+Object.keys(plates).s
 split(box('Drawn to the Light','<b>No. 02 · Preview</b><br>The power is off. Something taps the glass. By the time all three look up, the forest is full of eyes. The shared view sets up the next cover.','preview'),box('The game’s Field Guide','The six creature comics follow the expedition from Training to Fuse Beach. They record the trip through different eyes. The numbered issues follow the wider mystery. '+links('book','See the guide in the game')+'.'))+
 '<div class="spread"><div><h2>One window, three views</h2>'+art('perspective')+'</div><div><h2>The equipment argument</h2>'+art('debate')+'</div></div>'
 pages.gear=title('Equipment • S.U.C.K.','Specimen Universal Collection Kit','Felix drew the blueprint. Quirk found the scoring opportunity. Otto changed the setting.')+
-split(art('debate'),'<div>'+box('Polite pull','Fast, but a heavy Nib drains the battery. Yellow turns to red, then the Nib drops. Quirk waits for red and feeds it to a Gulp for 100 extra points.','polite')+note('“I use Firm.”','Otto can hold a Nib all day with Firm. He gives up some speed to avoid the whole problem. '+links('firm','See Firm in action')+'.')+go('compare','Compare two powers','primary')+'</div>')
+split(art('debate'),'<div>'+box('Polite pull','Fast. Picking up a Nib costs 10%. The little meter by the gun turns yellow, then red. When it runs out, the Nib drops. Quirk waits for red and feeds it to a Gulp for 100 extra points.','polite')+note('“I use Firm.”','Otto can hold a Nib all day with Firm. He gives up some speed to avoid the whole problem. '+links('firm','See Firm in action')+'.')+go('compare','Compare two powers','primary')+'</div>')
 pages.places=title('Route • Six stops','The expedition','Learn the basic meal in Training, then meet a new complication at each stop. The route below links each location to its rules and footage.')
 const cases=[
  ['The New Assistant','Mote','school','mote','Two Motes in one lane','I put two Motes in a line. One sneezed and changed places with its neighbor.','Move it. See if the clock starts over.','It does. Bless you.','On a stage, line up two Motes at the front. Catch the charged one before it sneezes. It counts as two bites or jolts a sleeping Gulp awake.'],
@@ -61,13 +61,13 @@ const drawer='<div class="drawer" aria-label="Field cases">'+cases.map(([h,n,s,i
 const clank='<div id="case-mine"><article class="field"><a href="#mine" class="clankPic"><img width="290" height="290" src="img/Mine.webp" alt="Clank, the one-eyed iron mine. Open creature card."></a><div><div class="eyebrow">The Crash &nbsp; / &nbsp; Living mine</div><h2>Clank</h2><p>Felix wrote <em>CLANK</em> twice in the sound column. Otto circled the first one and drew an arrow to the empty name box.</p>'+voices('Two meals. Two clicks of the jaw. I’ve waited a full minute. Why hasn’t he gone off?','I BURST A GULP BESIDE HIM. START YOUR WATCH.','five seconds. start running.')+'<p class="try"><strong>Try it</strong> &nbsp; Feed Clank once each time his mouth opens. He holds two creatures. A burst right beside him starts his five-second fuse. A Nib and a Mote give him board-wide reach.</p><div class="actions">'+go('mine','Clank’s creature card','primary')+go('crash','Visit the Crash')+go('newissues','Read Chapter 7')+'</div></div></article></div>'
 
 const entry=(h,p)=>'<div class="intro"><div class="eyebrow">The Madcap • Shared field guide</div><h1>'+h+'</h1><p>'+p+'</p></div>'
-pages.start='<section class="opening"><div><div class="eyebrow">Expedition log &nbsp; / &nbsp; Issue 01</div><h1>Something <br>in the Air</h1><p>Felix made a crystal out of six pumps of air. Otto had one question.</p><blockquote>“And we’re breathing it?”</blockquote><div class="actions">'+go('issues','Read the comic','primary')+go('play','Try the first move')+'</div></div><button class="window" data-art="cover" aria-label="Read Something in the Air"><img src="art/cover.webp" width="1024" height="1536" alt="The Madcap and the first crystal"></button></section><div class="eyebrow">Our field notes &nbsp; / &nbsp; Eight encounters</div><h2>We disagree on a few things.</h2>'+drawer+field(2)+'<div class="tiles">'+tile('world','next','Otto’s expedition','The stranger, the air and the first Poof.')+tile('crew','trio','The three scientists','What each notices and what each misses.')+tile('gear','kit','Gun Lab','Three personal guns and the shared collection kit.')+'</div>'
+pages.start='<section class="opening"><div><div class="eyebrow">Expedition log &nbsp; / &nbsp; Issue 01</div><h1>Something <br>in the Air</h1><p>Felix made a crystal out of six pumps of air. Otto had one question.</p><blockquote>“And we’re breathing it?”</blockquote><div class="actions">'+go('issues','Read the comic','primary')+go('pickup','Practice picking up & shooting')+'</div></div><button class="window" data-art="cover" aria-label="Read Something in the Air"><img src="art/cover.webp" width="1024" height="1536" alt="The Madcap and the first crystal"></button></section><div class="eyebrow">Our field notes &nbsp; / &nbsp; Eight encounters</div><h2>We disagree on a few things.</h2>'+drawer+field(2)+'<div class="tiles">'+tile('world','next','Otto’s expedition','The stranger, the air and the first Poof.')+tile('crew','trio','The three scientists','What each notices and what each misses.')+tile('gear','kit','Gun Lab','Three personal guns and the shared collection kit.')+'</div>'
 pages.world=entry('Before the first Poof','From Professor Oddball’s expedition journal')+split(box('The stranger','When I was young, a stranger in a laboratory told me that somewhere, the very small had grown large enough to look back at us. One such particle could store energy and pass it on. I asked what it looked like. I eventually had to go and see.','origin'),box('Why I hired them','Felix could build an instrument to measure almost anything. Quirk would use it for something I hadn’t thought of. I called us the Madcap. We needed a laboratory. And a good chair.'))+voices('You asked for a particle detector. I built one.','It doubles as a mirror.','I rest my case.')+split(box('Mote','A speck in a shaft of sunlight. That’s what it looked like until it sneezed. A living Mote carries energy. Quirk’s E-Mote is a holographic imitation. A Nib accepts one for ten seconds. '+links('holo','See the Holo Gun')+'.','particle'),box('The Chain','Felix named it. Every creature wants to Poof, and each needs another creature to get there. No blood. No trace. No explanation. '+links('case-gulp','Try a chain in the Bog')+'.','poof'))+note('From the chair','My mustache twitched. The detector responded every time we inhaled. I switched off the lights. Quirk stayed on. '+links('issues','Read the first report')+'.')
 pages.life=entry('Field encounters','Pick a creature. We’ve each written down what happened.')+drawer+cases.map((x,i)=>'<div id="case-'+x[3]+'">'+field(i)+'</div>').join('')+clank
 
 pages.issues+= '<h2>The six field comics</h2><p>In the game each panel is a little level. A win earns 10 XP. Otto’s Nib pages light up in black and white. The others regain their colors. Here, open a cover to read our accounts of that discovery.</p><div class="shelf">'+cases.map(([h,n,s,id],i)=>'<a href="#case-'+id+'"><img src="img/cover'+(i+1)+'.webp" width="700" height="1244" alt="'+h+'">'+n+'</a>').join('')+'</div>'
-pages.play=entry('Your first chain','Felix drew the setup. Quirk took the shot. Otto counted.')+field(2)+voices('The Gulp is swelling. Move the Nib away!','Or put a Mote in its mouth. Cork it.','It will burp anyway.')+note('Three ways out','From the Bog onward, a Gulp beside a Nib swells up with poison. Feed it, move the Nib away, or cork it with a Mote. Felix can also stun it. '+links('hungry','Watch the warning')+' · '+links('bolt','Felix’s Lightning')+' · '+links('jump','Felix’s Teleporter'))+go('school','Training')+' '+go('compare','Compare powers')
-pages.gear=pages.gear.replace('Felix drew the blueprint. Quirk found the scoring opportunity. Otto changed the setting.','Felix’s blueprint, with two unauthorized corrections.')+voices('On Polite pull the Nib drops when the battery runs out.','Red is worth another hundred if you feed it in time.','I use Firm.')
+pages.play=entry('Tap to grab. Tap to shoot.','Pick up a Mote. Feed it to a Nib. Then feed that Nib to a Gulp.')+field(2)+voices('The Gulp is swelling. Move the Nib away!','Or put a Mote in its mouth. Cork it.','It will burp anyway.')+note('Three ways out','From the Bog onward, a Gulp beside a Nib swells up with poison. Feed it, move the Nib away, or cork it with a Mote. Felix can also stun it. '+links('hungry','Watch the warning')+' · '+links('bolt','Felix’s Lightning')+' · '+links('jump','Felix’s Teleporter'))+go('school','Training')+' '+go('compare','Compare powers')
+pages.gear=pages.gear.replace('Felix drew the blueprint. Quirk found the scoring opportunity. Otto changed the setting.','Felix’s blueprint, with two unauthorized corrections.')+voices('With Polite, the Nib drops when the little meter runs out.','Red is worth another hundred if you feed it in time.','I use Firm.')
 pages.places+=voices('First stop, Training. Then the Hollow, the Bog, the Crash, the Caves and Fuse Beach.','Easy opens the next stage.','Easy it is.')+go('map','Open the map')
 pages.craft=entry('One lab, three views','The same moment changes shape depending on who tells it.')+voices('I drew exactly what happened.','You left out my breakthrough.','You mean the crater?')+split(art('perspective'),'<div>'+box('Follow the speaker','Felix sees a newspaper strip until he needs graph paper. Otto gets a dramatic manga close-up for half an eyebrow. Quirk sees an adventure, with silent E-Text projected by his watch.')+note('Watch the window','Nobody sees the panels change. When all three stop talking, their views meet. That moment becomes the next cover, drawn through the eyes of whoever leads the discovery.')+go('emotes','Watch the reactions')+'</div>')
 pages.gear=title('Gun Lab','The three personal guns','Open a drawing for a closer look. The notes below each drawing give the in-game rules.')+'<div class="tiles personal">'+crewOrder.map(n=>{const [gun,c,rule,,clip]=toolsByOwner[n];return `<div class="entry"><div class="eyebrow">${n} • ${c}</div><h2>${gun}</h2>${art(n+'-gear')}<p>${rule}</p>${go('bio-'+n,n+'’s profile')} ${go(clip,'Watch demo')}</div>`}).join('')+'</div><h2>The shared kit</h2>'+art('kit')+pages.gear.replace('<h1>','<h2>').replace('</h1>','</h2>')
@@ -78,10 +78,55 @@ pages.issues=pages.issues.replace('<h2>The six field comics',newShelf+'<h2>The s
 const findThief='<div id="case-mooch"><article class="field"><button class="art" data-art="Mooch-cover"><img loading="lazy" src="art/Mooch-cover.webp" alt="Read Chapter 8"><span>Read Chapter 8 ↗</span></button><div><div class="eyebrow">Field comic 08 · Crystal thief</div><h2>Mooch</h2>'+voices('I counted those crystals twice.','Count his chins.','He’s got mine.')+'<p>Mooch rolls in, flattens himself by the far wall and sucks up loose crystals. With nothing on the floor he can shake one out of your pockets. As he grows, new rows arrive faster.</p><p class="try"><strong>Try it</strong> · Get within two steps. Using your gun pulls him closer. Shoot a Mote into his open snout while he eats or yawns. Stay too close and the board swims while your battery drains.</p><p><b>0–1 stolen crystals</b> takes one Mote. <b>2–3</b> takes two. <b>4 or more</b> takes three. Poof! Everything he took comes back.</p>'+go('drops','Catching crystals')+'</div></article></div>'
 pages.life+=findThief
 pages.start=pages.start.replace('<div class="eyebrow">Our field notes','<nav class="updates" aria-label="New field notes">'+go('newissues','Read Clank & Mooch','primary')+go('targets','Stage targets')+go('overload','Overload')+go('rescue','Last Chance')+go('computer','Quirk’s computer')+'</nav><div class="eyebrow">Our field notes')
-pages.play=pages.play.replace('<article class="field">','<nav class="updates" aria-label="Stage rules">'+go('tube','How to win','primary')+go('overload','Overload')+go('rescue','Last Chance')+go('tools','Tool slot')+go('nibcourse','Nib puzzles')+'</nav><article class="field">')
+pages.play=pages.play.replace('<article class="field">','<nav class="updates" aria-label="Stage rules">'+go('pickup','Practice','primary')+go('lift','Battery')+go('dizzy','Seeing stars')+go('tube','How to win')+go('overload','Overload')+go('rescue','Last Chance')+go('tools','Tool slot')+go('nibcourse','Nib puzzles')+'</nav><article class="field">')
 pages.issues+=note('Otto’s five panels','The Nib story stays in black and white. Each solved panel lights up. '+links('nibcourse','How the puzzles work'))
 pages.crew+=note('Quirk locked himself out again.',links('computer','Look for the clues in his room.'))
 pages.places+='<article id="targets" class="entry"><div class="eyebrow">Felix’s log · Five stages</div><h2>Crystal targets and lamp scores</h2><p>Fill the tube, then fire the last Mote. Each Gulp adds three seconds. A new row arrives when its timer runs out or you reach the feed limit, whichever comes first. Overload and Mooch can speed it up.</p><p>One lamp for a win. Expand Lamp scores to see the scores for two, three and four lamps. '+links('tube','How crystals count')+'</p><div class="stageCards">'+window.madcapStages.map(([id,name,goals,times,pace,loot,rank])=>'<div class="stageCard"><h3>'+links(id,name+' ↗')+'</h3><table aria-label="'+name+' stage targets"><thead><tr><th>Level</th><th>Goal</th><th>Time</th><th>Row</th><th>Feeds</th></tr></thead><tbody>'+['Easy','Medium','Hard'].map((level,i)=>'<tr><th scope="row">'+level+'</th><td>'+goals[i]+'</td><td>'+times[i]+'s</td><td>'+pace[i]+'s</td><td>'+(4-i)+'</td></tr>').join('')+'</tbody></table><p><b>Rare finds</b> · '+loot+'</p><details><summary>Lamp scores</summary><table aria-label="'+name+' lamp scores"><thead><tr><th>Level</th><th>2 lamps</th><th>3 lamps</th><th>4 lamps</th></tr></thead><tbody>'+rank.map((scores,i)=>'<tr><th scope="row">'+['Easy','Medium','Hard'][i]+'</th>'+scores.map(n=>'<td>'+n.toLocaleString('en-US')+'</td>').join('')+'</tr>').join('')+'</tbody></table></details></div>').join('')+'</div></article>'
+
+const practice = `<article id="pickup">
+  <div class="lessonLayout">
+    <section class="trial" aria-label="Practice with Quirk">
+      <div class="trialTop"><span>Quirk’s practice board</span><button id="again" type="button">Start over</button></div>
+      <p id="promptShot" role="status"></p>
+      <div id="smallLanes">${['Mote','Nib','Gulp'].map((name,i)=>'<button type="button" data-catch="'+i+'"><img src="img/'+name+'.webp" alt=""><span>'+name+'</span></button>').join('')}</div>
+      <div class="consoleRow">
+        <button type="button" id="prof"><span id="starCount"></span><img src="img/Card_quirk.webp" alt=""><span>Quirk</span></button>
+        <div class="gunRead"><span id="loaded"></span><div id="holdRead" hidden><span id="holdText"></span><div class="meter"><i></i></div></div>
+        <span id="cellText"></span><div class="meter"><i id="cellFill"></i></div></div>
+      </div>
+      <div class="trialTools"><button id="easyRound" type="button">Try a 6-second hold</button><button id="dizzyRound" type="button">Try the stars</button></div>
+    </section>
+    <div class="firstSteps">
+      <h2>Pick up and shoot</h2>
+      <p>Each column of creatures is a <strong>lane</strong>. Look at the one at the bottom, closest to you. That’s the one you can grab.</p>
+      <ol><li><strong>Tap the Mote.</strong> It jumps into your gun. Lift your finger.</li>
+      <li><strong>Tap the Nib.</strong> The gun shoots the Mote. The Nib eats it. Look at those cheeks!</li>
+      <li><strong>Tap that Nib. Then tap the Gulp.</strong> The Gulp eats the Nib and goes Poof!</li></ol>
+      <p><strong>Changed your mind?</strong> Tap an empty lane to set it down. If the lane you just took it from is empty, you can put it right back.</p>
+      <p>Follow the gold outline. This practice board keeps the battery still between taps so you can see what you spent. The first round has no timer.</p>
+    </div>
+  </div>
+</article>
+<div class="helpGrid">
+  <article id="lift"><h2>Big battery</h2><h3>Can I pick it up?</h3>
+  <p>A Mote is light. Grab one for free. With the starter gun, a Nib takes <strong>10%</strong>. If you had 100%, now you have 90%.</p>
+  <p>You pay when you pick it up. Shooting it costs no extra battery. If you’re low, use Motes. The battery slowly fills back up. Make a chain of three for a 10% boost.</p>
+  <p><strong>Too heavy?</strong> To lift a Gulp or Clank with the starter gun, fill the battery, tap POWER, then tap the creature. That uses the whole charge. You can still grab Motes.</p></article>
+  <article id="griptime"><h2>Little meter by the gun</h2><h3>How long can I hold it?</h3>
+  <p>Watch it when you grab a Nib with the starter gun. <strong>Green</strong> means you have time. <strong>Yellow</strong> means pick a lane. <strong>Red</strong> means shoot or set it down now!</p>
+  <p>On a stage you get <strong>6 seconds on Easy, 5 on Medium and 4 on Hard.</strong> When time runs out, the gun drops it into the nearest lane with room. Nobody gets fed.</p>
+  <p>Firm and Rude let you hold a Nib as long as you like. A Gulp or Clank is heavy even for those guns.</p></article>
+  <article id="dizzy"><h2>Stars over his head</h2><h3>Can I shoot now?</h3>
+  <p>Three stars? Wait! A dizzy shot can fly away. Picking something up doesn’t make him dizzy. Firing the gun can. That push he feels is called kick. With <strong>Proper</strong> kick, Quirk gets dizzy after three shots and Felix after two. A bomb going off in the gun can do it too.</p>
+  <p><strong>Wait</strong> for one star to disappear every two seconds. Or <strong>tap the scientist</strong> once per star. Each tap costs 10% battery. Three taps cost 30%. If the battery is low, just wait.</p>
+  <p>Holding a Nib while you wait? Set it down first. The little meter keeps ticking. Pick <strong>Gentle</strong> kick to practice without the gun making you dizzy.</p></article>
+</div>
+<details class="extraHelp"><summary>What changes when I switch guns?</summary>
+<p><b>Polite, Firm and Rude</b> change how hard the gun pulls. On a stage, a Nib costs 10%, 7% or 4%. A POWER lift costs a full battery, half or a third. During Overload, lifts are free.</p>
+<p><b>Gentle, Proper and Reckless</b> change the kick after you shoot. With Proper, Otto needs coffee instead of getting dizzy. With Reckless, the shot after a double can still feed a creature, but it earns no points. Waiting won’t fix that one.</p>
+<p>A <b>charged Mote</b> has its own rule. Shoot it within four seconds for two bites. Hold it longer and it disappears into the battery, giving you up to 25% back.</p>
+<p>Watch the game clips for <a href="#clock">holding a Nib</a>, <a href="#power">POWER</a> and <a href="#kick">dizzy shots</a>.</p></details>`
+pages.play=pages.play.replace('<article class="field">',practice+'<article class="field">')
 
 el('tabs').innerHTML=Object.entries(tabs).map(([id,label])=>links(id,label)).join('')
 el('pages').innerHTML=Object.entries(pages).map(([k,html])=>'<div data-page="'+k+'" hidden>'+html+'</div>').join('')
@@ -105,6 +150,82 @@ function route(){
  if(node&&!node.closest('[hidden]')&&!Object.hasOwn(tabs,id))node.scrollIntoView();else window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',()=>{document.querySelectorAll('dialog[open]').forEach(d=>d.close());route()})
+// Guided exercise. Keep the numbers still between taps so readers can compare them.
+function teachPickup(){
+ const lanes=[...document.querySelectorAll('[data-catch]')]
+ const tell=message=>{el('promptShot').textContent=message}
+ let step=0, timed=false, charge=100, seconds=0, stars=0, clock
+ const names=['Mote','Nib','Gulp']
+ function draw(){
+   const board=[step===0?'Mote':'',step<2?'Nib':step===2?'NibFull':'',step<4?'Gulp':'']
+   const goal=[0,1,1,2,-1][step]
+   lanes.forEach((button,i)=>{
+     const pic=button.querySelector('img'), kind=board[i]
+     if(kind)pic.src='img/'+kind+'.webp'
+     pic.hidden=!kind
+     button.querySelector('span').textContent=kind?names[i]:'Empty'
+     button.classList.toggle('nextTap',i===goal&&stars===0)
+   })
+   el('loaded').textContent='Gun · '+(step===1?'Mote':step===3?'Nib':'Empty')
+   el('cellText').textContent='Battery · '+charge+'%'
+   el('cellFill').style.width=charge+'%'
+   el('holdRead').hidden=step!==3
+   el('holdText').textContent=timed?'Hold · '+seconds+'s':'Hold · Timer off'
+   const fill=el('holdRead').querySelector('i')
+   fill.style.width=(timed?seconds/6*100:100)+'%'
+   fill.style.background=seconds>=4?'#81f2c7':seconds>=2?'#ffcf41':'#ff786a'
+   el('starCount').textContent='★'.repeat(stars)
+   el('prof').classList.toggle('nextTap',stars>0)
+   el('prof').setAttribute('aria-label',stars?'Tap Quirk to clear one star. '+stars+' left':'Quirk')
+ }
+ function reset(mode){
+   clearInterval(clock);stars=0;seconds=6;charge=100;timed=mode==='timer';step=timed?2:0
+   if(mode==='stars'){
+     stars=3
+     tell('Quirk just fired three shots. Tap him to clear a star, or wait two seconds.')
+     clock=setInterval(()=>clearStar(false),2000)
+   }else tell(timed?'Tap the Nib. Then tap the Gulp within six seconds.':'Tap the yellow Mote to pick it up. Watch the battery.')
+   draw()
+ }
+ function clearStar(tapped){
+   if(!stars)return
+   if(tapped)charge-=10
+   stars--
+   if(!stars)clearInterval(clock)
+   tell(stars?(tapped?'One tap used 10%. ':'Waiting costs nothing. ')+stars+(stars===1?' star left.':' stars left.'):'Clear! You have '+charge+'% left. Tap the Mote to start shooting.')
+   draw()
+ }
+ function tryLane(i){
+   if(stars){tell('You’d miss! Tap Quirk or wait for the stars to go away.');return}
+   if(step===4){tell('Board clear! Pick another practice round or start over.');return}
+   if((step===1&&i===0)||(step===3&&i===1)){
+     clearInterval(clock);step--;seconds=6
+     tell(step===0?'Back it goes. Tap the Mote to pick it up again.':'The Nib is safe. The pickup still cost 10%. Tap it to try again.')
+   }else if(i!==[0,1,1,2][step]){
+     tell(['Start with the little yellow Mote.','Who eats a Mote? Tap the Nib in the middle.','Grab the Nib with the big cheeks.','Give the Nib to the Gulp on the right.'][step])
+   }else if(step===0){step++;tell('Free pickup! The Mote is in the gun. Tap the Nib to shoot.')}
+   else if(step===1){step++;tell('See those cheeks? Tap that Nib to pick it up. Watch the battery.')}
+   else if(step===2){
+     if(charge<10){tell('Battery low. Start over to refill it here. In the game it refills slowly.');return}
+     charge-=10;step++;seconds=6
+     tell('That lift used 10%. Tap the Gulp to feed it the Nib.')
+     if(timed)clock=setInterval(()=>{
+       if(--seconds===0){clearInterval(clock);step=2;seconds=6;tell('Oops! The gun dropped the Nib. Tap it to try again.')}
+       draw()
+     },1000)
+   }else{clearInterval(clock);step++;tell('Poof! The Gulp ate the Nib. Shooting cost nothing extra. You still have '+charge+'%.')}
+   draw()
+ }
+ lanes.forEach((b,i)=>b.onclick=()=>tryLane(i))
+ el('prof').onclick=()=>{if(stars)clearStar(true);else tell('Quirk is ready. Tap “Try the stars” to see him get dizzy.')}
+ el('again').onclick=()=>reset()
+ el('easyRound').onclick=()=>reset('timer')
+ el('dizzyRound').onclick=()=>reset('stars')
+ window.addEventListener('hashchange',()=>{if(el('pickup').closest('[hidden]'))reset()})
+ reset()
+}
+teachPickup()
+
 const records=[]
 function excerpt(node){
  const copy=node.cloneNode(true)
