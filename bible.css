@@ -161,3 +161,17 @@ figure[data-fail]:after{content:attr(data-fail);position:absolute;bottom:10%;lef
 #main .stack.many .play{gap:5px;padding:8px}#main .stack.many .play button{padding:6px 9px}#main .stack.many .play input{flex-basis:100%;order:3}
 #main .stack.many .panel:has(.w1,.w2){grid-column:1/-1}
 @media(max-width:700px){#main .stack.many{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding:0 8px 10px 0;align-items:flex-start}#main .stack.many>.panel{flex:0 0 78%;scroll-snap-align:start}}
+
+@media(min-width:1081px){.drawer{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.updates{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 34px}
+.stageCards,.twoCovers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.twoCovers{max-width:650px;margin:14px auto}
+.twoCovers .art img,#case-mooch .art img{aspect-ratio:9/16;object-fit:contain}
+.stageCard{background:#fffaec;color:#17253a;border:2px solid;border-radius:8px;padding:14px;min-width:0}
+.stageCard h3{margin:0 0 12px}.stageCard table{width:100%;font:600 15px system-ui;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.stageCard th,.stageCard td{padding:7px 1px;border-bottom:1px solid #1f36432e;text-align:right}
+.stageCard th:first-child{text-align:left}.stageCard thead{color:#11605b}
+.stageCard summary{cursor:pointer;font:bold 15px system-ui;padding:10px 0}
+.stageCard p{font:15px/1.5 system-ui}.stageCard a{color:#17253a}
+@media(max-width:840px){.stageCards{grid-template-columns:1fr}.stageCard{padding:9px}.stageCard table{font-size:clamp(11px,3.35vw,15px)}}
+@media(max-width:530px){.twoCovers{gap:8px}.twoCovers .art span{font-size:13px}.updates{gap:6px}#targets{padding:9px}}
