@@ -224,3 +224,19 @@ figure[data-fail]:after{content:attr(data-fail);position:absolute;bottom:10%;lef
 
 /* The battery sheet: rows of words instead of numbers. */
 #power .stageCards{margin-top:22px}#power .stageCard th,#power .stageCard td{text-align:left;vertical-align:top;padding:7px 8px}#power .stageCard tbody th{width:36%}
+
+/* Every piece */
+.pieceBar{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 4px}
+.pieceBar button{font:bold 15px system-ui;padding:10px 14px;min-height:44px;border:2px solid #17253a;border-radius:8px;background:#fffaec;color:#17253a;cursor:pointer}
+.pieceBar button[aria-pressed=true]{background:#ffc94a}
+.pieceGroup{margin-top:26px}.pieceGroup>h3{margin:0;font-size:clamp(23px,3vw,30px)}.pieceGroup>p{margin:4px 0 12px}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.piece{display:flex;flex-direction:column;background:#fffaec;color:#17253a;border:2px solid #17253a;border-top-width:8px;border-radius:8px;padding:12px;min-width:0}
+.piece[hidden],.pieceGroup[hidden]{display:none}
+.piece.quirk{border-top-color:#18a396}.piece.felix{border-top-color:#e8a400}.piece.otto{border-top-color:#c5402e}
+.piece header{display:flex;gap:10px;align-items:center}.piece header img{width:56px;height:56px;object-fit:contain}
+.piece h4{margin:0;font:700 19px/1.15 system-ui}.piece p,.piece dd,.piece dt{font:15px/1.4 system-ui;margin:0}.piece header p{color:#4a5a6b;font-size:14px}
+.piece .does{margin:10px 0}.piece dl{display:grid;grid-template-columns:74px minmax(0,1fr);gap:5px 8px;margin:0 0 8px}.piece dt{font-weight:700;color:#11605b}
+.piece a{margin-top:auto;align-self:flex-start;padding:8px 0;color:#17253a;font:bold 15px system-ui}
+.score{font-weight:700;padding:1px 7px;border-radius:6px;white-space:nowrap;background:#dfe3e6;color:#17253a}.score.up{background:#a9e5b4}.score.down{background:#ffc0b4}.score.none{background:none;border:1px dashed #6b7785}
+#pieces .stageCard th,#pieces .stageCard td{text-align:left;vertical-align:top;padding:7px 8px}#pieces .stageCard tbody th{width:34%}

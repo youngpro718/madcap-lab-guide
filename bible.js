@@ -1,7 +1,7 @@
 (()=>{
 const el=id=>document.getElementById(id)
 const tabs={start:'Field notes',world:'Story',crew:'The Madcap',life:'Creatures',issues:'Comics',play:'How to play',why:'Why it works',gear:'Equipment',places:'Stages',craft:'Perspectives'}
-const groups={play:'tube overload rescue sleep computer nibcourse chains points hungry jealous roots effects clock losing plate endless tiers getready tools radio moves ammo drops xp home book',gear:'bell beam crystal suction kick crank own second power abilities extras wrist arms',places:'map school hollow bog crash caves shore',life:'creatures',crew:'scientists emotes'}
+const groups={play:'tube overload rescue sleep computer nibcourse chains points hungry jealous roots effects clock losing plate endless tiers getready tools radio moves ammo drops xp home book',gear:'pieces bell beam crystal suction kick crank own second power abilities extras wrist arms',places:'map school hollow bog crash caves shore',life:'creatures',crew:'scientists emotes'}
 const links=(id,label)=>'<a href="#'+id+'">'+label+'</a>'
 const go=(id,label,cls='')=>'<a class="action '+cls+'" href="#'+id+'">'+label+' →</a>'
 const title=(tag,h,p)=>'<div class="intro"><div class="eyebrow">'+tag+'</div><h1>'+h+'</h1><p>'+p+'</p></div>'
@@ -103,15 +103,15 @@ const practice = `<article id="pickup">
       <li><strong>Tap the Nib.</strong> The gun shoots the Mote. The Nib eats it. Look at those cheeks!</li>
       <li><strong>Tap that Nib. Then tap the Gulp.</strong> The Gulp eats the Nib and goes Poof!</li></ol>
       <p><strong>Changed your mind?</strong> Tap an empty lane to set it down. If the lane you just took it from is empty, you can put it right back.</p>
-      <p>In the game, tap a clear part of the lane. <a href="#why-tools">A falling tool can catch your tap.</a> You can leave it on the ground for eight seconds.</p><p>Here, follow the gold outline. This practice board keeps the battery still between taps so you can see what you spent. The first round has no timer.</p>
+      <p>In the game, tap a clear part of the lane. <a href="#why-tools">A falling tool can catch your tap.</a> You can leave it on the ground for eight seconds.</p><p>Here, follow the gold outline. Watch the battery: small creatures never touch it. The first round has no timer.</p>
     </div>
   </div>
 </article>
 <div class="helpGrid">
   <article id="lift"><h2>Big battery</h2><h3>Can I pick it up?</h3>
-  <p>A Mote is light. Grab one for free. With the starter gun, a Nib takes <strong>10%</strong>. If you had 100%, now you have 90%.</p>
-  <p>You pay when you pick it up. Shooting it costs no extra battery. If you’re low, use Motes. The battery slowly fills back up. Make a chain of three for a 10% boost.</p>
-  <p><strong>Too heavy?</strong> To lift a Gulp or Clank with the starter gun, fill the battery, tap POWER, then tap the creature. That uses the whole charge. You can still grab Motes.</p></article>
+  <p>Small creatures are always <strong>free</strong>: Motes, Nibs, Swivels, Echo and Wick. The battery is only for the heavy ones, Gulp and Clank.</p>
+  <p>You pay when you pick a heavy one up. Shooting costs nothing. Put it back where it was and you get the battery back. It also fills by itself, and a chain of three adds 10%.</p>
+  <p><strong>Too heavy?</strong> To lift a Gulp or Clank with the starter gun, fill the battery, tap POWER, then tap the creature. That uses the whole charge. You can still grab everybody small.</p></article>
   <article id="griptime"><h2>Ring around the creature</h2><h3>How long can I hold it?</h3>
   <p>Watch it when you grab a Nib with the starter gun. <strong>Cream</strong> means you have time. <strong>Yellow</strong> means pick a lane. <strong>Red</strong> means shoot or set it down now!</p>
   <p>On a stage you get <strong>6 seconds on Easy, 5 on Medium and 4 on Hard.</strong> When time runs out, the gun drops it into the nearest lane with room. Nobody gets fed.</p>
@@ -122,7 +122,7 @@ const practice = `<article id="pickup">
   <p>Holding a Nib while you wait? Set it down first. The hold ring keeps ticking. Pick <strong>Gentle</strong> kick to practice without the gun making you dizzy.</p></article>
 </div>
 <details class="extraHelp"><summary>What changes when I switch guns?</summary>
-<p><b>Polite, Firm and Rude</b> change how hard the gun pulls. On a stage, a Nib costs 10%, 7% or 4%. A POWER lift costs a full battery, half or a third. During Overload, lifts are free.</p>
+<p><b>Polite, Firm and Rude</b> change how hard the gun pulls. A POWER lift costs a full battery, half or a third. Firm and Rude also lift a weak Gulp without POWER. During Overload, lifts are free.</p>
 <p><b>Gentle, Proper and Reckless</b> change the kick after you shoot. With Proper, Otto needs coffee instead of getting dizzy. With Reckless, the shot after a double can still feed a creature, but it earns no points. Waiting won’t fix that one.</p>
 <p>A <b>charged Mote</b> has its own rule. Shoot it within four seconds for two bites. Hold it longer and it disappears into the battery, giving you up to 25% back.</p>
 <p>Watch the game clips for <a href="#clock">holding a Nib</a>, <a href="#power">POWER</a> and <a href="#kick">dizzy shots</a>.</p></details>`
@@ -138,10 +138,10 @@ const notesByTopic=[
 ['pickup','What does my next tap do?','Empty gun? Tap a lane to grab the bottom creature. Loaded gun? Tap where you want it to go. If the creature there can eat it, it will.','You can plan a meal with two taps. Check what’s in the gun before tapping again, especially in the same lane.'],
 ['tools','Why did I catch a tool instead of shooting?','Once a tool falls past the front creatures, tapping it catches it. Even during a shot. It stays for eight seconds after landing. Tap the slot to use it.','A new catch can replace your saved tool. Finish your shot by tapping a clear part of the lane. Then decide whether to swap.'],
 ['drops','Do I have to chase every crystal?','Walk under a colored crystal or tap the bench where it lands. It stays there for five seconds.','Those crystals power gun parts. If you’re lining up a big meal, you can let one go. The crystals you earned for the top tube still count.'],
-['lift','What spent my battery?','With Polite, lifting a Mote is free. Lifting a Nib costs 10%. Putting it back won’t refund that 10%. Shooting costs no extra battery.','Choose a landing spot before you lift. Low on power? You can still feed Motes and build a chain to recharge.'],
+['lift','What spent my battery?','Only heavy ones cost battery: a Gulp or Clank. With Polite, that’s the whole battery. Everybody small is free. So is shooting.','Picked up the wrong one? Put it back where it was and the battery comes back. Set it down in another lane and it stays spent.'],
 ['griptime','Why did the gun drop my Nib?','The ring shows how long the gun can hold on. With Polite you get six seconds on Easy, five on Medium and four on Hard.','Even a full battery can’t stop the ring. It gives you a reason to spot the Gulp first.'],
 ['dizzy','Why am I seeing stars?','With Proper kick, three shots make Quirk dizzy. Felix takes two. Wait two seconds per star or tap the scientist for 10% battery per star.','You can pay for speed. With three stars and time to spare, waiting saves 30%. Check the hold ring first.'],
-['power','Why didn’t AUTO lift it?','AUTO saves the last bit of charge. Polite needs the whole battery for POWER outside Overload. Fill it and press POWER yourself.','You get the final say on spending everything. Afterward, free Motes can get you moving again.']
+['power','Why didn’t AUTO lift it?','There wasn’t enough battery. Polite needs all of it, Firm half and Rude a third. As soon as there’s enough, AUTO pushes POWER for you.','AUTO never spends your last Violet crystal. You get the final say on that one.']
 ]],
 ['Meals and trouble',[
 ['mote','Mote · food or fuel?','A charged Mote gives two bites if fired in time. Hold it for four seconds and it turns into up to 25% battery.','Keep it for power if a heavy lift will open a better lane. Otherwise take the quick meal.'],
@@ -176,7 +176,7 @@ const notesByTopic=[
 ]],
 ['Guns and the crew',[
 ['gunlab','What does a gun setup change?','Fit parts in six slots and keep three setups per scientist. Check the costs before you start.','Save a familiar setup for learning a stage. Change one part at a time so you can feel what it does.'],
-['suction','Polite, Firm and Rude','In that order, a Nib costs 10%, 7% or 4%. Swivel, Echo and Wick cost 16%, 11% or 7%. POWER takes all, half or a third of a battery.','Stronger pulls save charge and let you hold a Nib indefinitely. They also bring the next row closer.'],
+['suction','Polite, Firm and Rude','POWER takes all, half or a third of a battery, in that order. Everybody small is free with all three.','Stronger pulls get more Gulps out of one battery and let you hold a Nib as long as you like. They also bring the next row closer.'],
 ['kick','Gentle, Proper and Reckless','Gentle avoids kick dizziness. Proper adds points and stars. After a Reckless double, the next shot can feed but earns nothing.','Use Gentle to learn a trick. With Reckless, save the big chain for a scoring shot.'],
 ['bell','Twin Scoop and Splitter','Twin Scoop takes a matching pair. Quirk’s Splitter sends light copies to the lanes on both sides.','Take a pair to finish one big meal. Split a Mote when the neighbors are hungry too.'],
 ['beam','Lightning and Corkscrew','Felix stuns a Gulp with Lightning. Otto can curl a shot past a creature that won’t eat it.','One stops an immediate threat. The other reaches the meal behind a blocker.'],
@@ -272,7 +272,7 @@ function teachPickup(){
      stars=3
      tell('Quirk just fired three shots. Tap him to clear a star, or wait two seconds.')
      clock=setInterval(()=>clearStar(false),2000)
-   }else tell(timed?'Tap the Nib. Then tap the Gulp within six seconds.':'Tap the yellow Mote to pick it up. Watch the battery.')
+   }else tell(timed?'Tap the Nib. Then tap the Gulp within six seconds.':'Tap the yellow Mote to pick it up.')
    draw()
  }
  function clearStar(tapped){
@@ -288,20 +288,19 @@ function teachPickup(){
    if(step===4){tell('Board clear! Pick another practice round or start over.');return}
    if((step===1&&i===0)||(step===3&&i===1)){
      clearInterval(clock);step--;seconds=6
-     tell(step===0?'Back it goes. Tap the Mote to pick it up again.':'The Nib is safe. The pickup still cost 10%. Tap it to try again.')
+     tell(step===0?'Back it goes. Tap the Mote to pick it up again.':'The Nib is safe. Tap it to try again.')
    }else if(i!==[0,1,1,2][step]){
      tell(['Start with the little yellow Mote.','Who eats a Mote? Tap the Nib in the middle.','Grab the Nib with the big cheeks.','Give the Nib to the Gulp on the right.'][step])
    }else if(step===0){step++;tell('Free pickup! The Mote is in the gun. Tap the Nib to shoot.')}
-   else if(step===1){step++;tell('See those cheeks? Tap that Nib to pick it up. Watch the battery.')}
+   else if(step===1){step++;tell('See those cheeks? Tap that Nib to pick it up. It’s free, too.')}
    else if(step===2){
-     if(charge<10){tell('Battery low. Start over to refill it here. In the game it refills slowly.');return}
-     charge-=10;step++;seconds=6
-     tell('That lift used 10%. Tap the Gulp to feed it the Nib.')
+     step++;seconds=6
+     tell('Got it! The battery is still full. Tap the Gulp to feed it the Nib.')
      if(timed)clock=setInterval(()=>{
        if(--seconds===0){clearInterval(clock);step=2;seconds=6;tell('Oops! The gun dropped the Nib. Tap it to try again.')}
        draw()
      },1000)
-   }else{clearInterval(clock);step++;tell('Poof! The Gulp ate the Nib. Shooting cost nothing extra. You still have '+charge+'%.')}
+   }else{clearInterval(clock);step++;tell('Poof! The Gulp ate the Nib. The battery is for lifting somebody that big.')}
    draw()
  }
  lanes.forEach((b,i)=>b.onclick=()=>tryLane(i))
