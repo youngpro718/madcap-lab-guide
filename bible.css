@@ -203,3 +203,21 @@ figure[data-fail]:after{content:attr(data-fail);position:absolute;bottom:10%;lef
 .helpGrid p,.extraHelp p{font-size:16px;line-height:1.5;margin:10px 0}
 .extraHelp{margin-bottom:35px}.extraHelp summary{cursor:pointer;font-weight:750}
 @media(max-width:810px){.lessonLayout,.helpGrid{grid-template-columns:minmax(0,1fr)}.firstSteps h2{margin-top:14px}.trial{max-width:545px;width:100%;margin:auto}.trialTools button{font-size:13px}#promptShot{min-height:84px}.trialTop>span{font-size:20px}}
+
+/* Field notes share the guide’s search, routing and stage links. */
+.topic,.whyCard,#rush{scroll-margin-top:135px}
+.topic{margin:42px 0}
+.whyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:16px;margin:16px 0}
+.whyCard{padding:21px;background:#102d3c;color:#f8f1d9;border:1px solid #537684;border-radius:14px;display:flex;flex-direction:column}
+.whyCard:target{outline:3px solid #ffcf58}
+.whyCard h2{font-size:24px;color:#ffda78;line-height:1.15;margin:0 0 10px;letter-spacing:normal}
+.whyCard p{font-size:17px;line-height:1.45;color:#f6f2e7;margin:6px 0 14px}
+.whyCard b{display:block;color:#90e8d5;font-size:14px}
+.whyCard a{margin-top:auto;color:#ffda78}
+.reasonLink{margin:12px 0;display:inline-block}
+.reasonLink a{display:inline-block;background:#102d3c;color:#ffda78!important;border-radius:9px;padding:10px 14px;font:bold 16px/1.25 system-ui}
+.revision{font-size:16px}
+#holdRead:not([hidden]){display:flex;align-items:center;gap:8px}
+#holdRead i{order:-1;flex:none;width:30px;height:30px;border-radius:50%;mask:radial-gradient(transparent 43%,black 45%);-webkit-mask:radial-gradient(transparent 43%,black 45%)}
+#prof{position:relative}
+#starCount{position:absolute;top:4px;right:3px;writing-mode:vertical-rl;text-shadow:0 1px 3px #000}

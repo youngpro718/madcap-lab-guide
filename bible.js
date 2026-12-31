@@ -1,6 +1,6 @@
 (()=>{
 const el=id=>document.getElementById(id)
-const tabs={start:'Field notes',world:'Story',crew:'The Madcap',life:'Creatures',issues:'Comics',play:'How to play',gear:'Equipment',places:'Stages',craft:'Perspectives'}
+const tabs={start:'Field notes',world:'Story',crew:'The Madcap',life:'Creatures',issues:'Comics',play:'How to play',why:'Why it works',gear:'Equipment',places:'Stages',craft:'Perspectives'}
 const groups={play:'tube overload rescue sleep computer nibcourse chains points hungry jealous roots effects clock losing plate endless tiers getready tools radio moves ammo drops xp home book',gear:'bell beam crystal suction kick crank own second power abilities extras wrist arms',places:'map school hollow bog crash caves shore',life:'creatures',crew:'scientists emotes'}
 const links=(id,label)=>'<a href="#'+id+'">'+label+'</a>'
 const go=(id,label,cls='')=>'<a class="action '+cls+'" href="#'+id+'">'+label+' →</a>'
@@ -42,7 +42,7 @@ go('read','Start reading','primary')+'<div class="folio">'+Object.keys(plates).s
 split(box('Drawn to the Light','<b>No. 02 · Preview</b><br>The power is off. Something taps the glass. By the time all three look up, the forest is full of eyes. The shared view sets up the next cover.','preview'),box('The game’s Field Guide','The six creature comics follow the expedition from Training to Fuse Beach. They record the trip through different eyes. The numbered issues follow the wider mystery. '+links('book','See the guide in the game')+'.'))+
 '<div class="spread"><div><h2>One window, three views</h2>'+art('perspective')+'</div><div><h2>The equipment argument</h2>'+art('debate')+'</div></div>'
 pages.gear=title('Equipment • S.U.C.K.','Specimen Universal Collection Kit','Felix drew the blueprint. Quirk found the scoring opportunity. Otto changed the setting.')+
-split(art('debate'),'<div>'+box('Polite pull','Fast. Picking up a Nib costs 10%. The little meter by the gun turns yellow, then red. When it runs out, the Nib drops. Quirk waits for red and feeds it to a Gulp for 100 extra points.','polite')+note('“I use Firm.”','Otto can hold a Nib all day with Firm. He gives up some speed to avoid the whole problem. '+links('firm','See Firm in action')+'.')+go('compare','Compare two powers','primary')+'</div>')
+split(art('debate'),'<div>'+box('Polite pull','Fast. Picking up a Nib costs 10%. The hold ring turns yellow, then red. When it runs out, the Nib drops. Quirk waits for red and feeds it to a Gulp for 100 extra points.','polite')+note('“I use Firm.”','Otto can hold a Nib all day with Firm. He gives up some speed to avoid the whole problem. '+links('firm','See Firm in action')+'.')+go('compare','Compare two powers','primary')+'</div>')
 pages.places=title('Route • Six stops','The expedition','Learn the basic meal in Training, then meet a new complication at each stop. The route below links each location to its rules and footage.')
 const cases=[
  ['The New Assistant','Mote','school','mote','Two Motes in one lane','I put two Motes in a line. One sneezed and changed places with its neighbor.','Move it. See if the clock starts over.','It does. Bless you.','On a stage, line up two Motes at the front. Catch the charged one before it sneezes. It counts as two bites or jolts a sleeping Gulp awake.'],
@@ -67,7 +67,7 @@ pages.life=entry('Field encounters','Pick a creature. We’ve each written down 
 
 pages.issues+= '<h2>The six field comics</h2><p>In the game each panel is a little level. A win earns 10 XP. Otto’s Nib pages light up in black and white. The others regain their colors. Here, open a cover to read our accounts of that discovery.</p><div class="shelf">'+cases.map(([h,n,s,id],i)=>'<a href="#case-'+id+'"><img src="img/cover'+(i+1)+'.webp" width="700" height="1244" alt="'+h+'">'+n+'</a>').join('')+'</div>'
 pages.play=entry('Tap to grab. Tap to shoot.','Pick up a Mote. Feed it to a Nib. Then feed that Nib to a Gulp.')+field(2)+voices('The Gulp is swelling. Move the Nib away!','Or put a Mote in its mouth. Cork it.','It will burp anyway.')+note('Three ways out','From the Bog onward, a Gulp beside a Nib swells up with poison. Feed it, move the Nib away, or cork it with a Mote. Felix can also stun it. '+links('hungry','Watch the warning')+' · '+links('bolt','Felix’s Lightning')+' · '+links('jump','Felix’s Teleporter'))+go('school','Training')+' '+go('compare','Compare powers')
-pages.gear=pages.gear.replace('Felix drew the blueprint. Quirk found the scoring opportunity. Otto changed the setting.','Felix’s blueprint, with two unauthorized corrections.')+voices('With Polite, the Nib drops when the little meter runs out.','Red is worth another hundred if you feed it in time.','I use Firm.')
+pages.gear=pages.gear.replace('Felix drew the blueprint. Quirk found the scoring opportunity. Otto changed the setting.','Felix’s blueprint, with two unauthorized corrections.')+voices('With Polite, the Nib drops when the hold ring runs out.','Red is worth another hundred if you feed it in time.','I use Firm.')
 pages.places+=voices('First stop, Training. Then the Hollow, the Bog, the Crash, the Caves and Fuse Beach.','Easy opens the next stage.','Easy it is.')+go('map','Open the map')
 pages.craft=entry('One lab, three views','The same moment changes shape depending on who tells it.')+voices('I drew exactly what happened.','You left out my breakthrough.','You mean the crater?')+split(art('perspective'),'<div>'+box('Follow the speaker','Felix sees a newspaper strip until he needs graph paper. Otto gets a dramatic manga close-up for half an eyebrow. Quirk sees an adventure, with silent E-Text projected by his watch.')+note('Watch the window','Nobody sees the panels change. When all three stop talking, their views meet. That moment becomes the next cover, drawn through the eyes of whoever leads the discovery.')+go('emotes','Watch the reactions')+'</div>')
 pages.gear=title('Gun Lab','The three personal guns','Open a drawing for a closer look. The notes below each drawing give the in-game rules.')+'<div class="tiles personal">'+crewOrder.map(n=>{const [gun,c,rule,,clip]=toolsByOwner[n];return `<div class="entry"><div class="eyebrow">${n} • ${c}</div><h2>${gun}</h2>${art(n+'-gear')}<p>${rule}</p>${go('bio-'+n,n+'’s profile')} ${go(clip,'Watch demo')}</div>`}).join('')+'</div><h2>The shared kit</h2>'+art('kit')+pages.gear.replace('<h1>','<h2>').replace('</h1>','</h2>')
@@ -77,11 +77,11 @@ const newShelf = '<article class="entry" id="newissues"><div class="eyebrow">Cha
 pages.issues=pages.issues.replace('<h2>The six field comics',newShelf+'<h2>The six field comics')
 const findThief='<div id="case-mooch"><article class="field"><button class="art" data-art="Mooch-cover"><img loading="lazy" src="art/Mooch-cover.webp" alt="Read Chapter 8"><span>Read Chapter 8 ↗</span></button><div><div class="eyebrow">Field comic 08 · Crystal thief</div><h2>Mooch</h2>'+voices('I counted those crystals twice.','Count his chins.','He’s got mine.')+'<p>Mooch rolls in, flattens himself by the far wall and sucks up loose crystals. With nothing on the floor he can shake one out of your pockets. As he grows, new rows arrive faster.</p><p class="try"><strong>Try it</strong> · Get within two steps. Using your gun pulls him closer. Shoot a Mote into his open snout while he eats or yawns. Stay too close and the board swims while your battery drains.</p><p><b>0–1 stolen crystals</b> takes one Mote. <b>2–3</b> takes two. <b>4 or more</b> takes three. Poof! Everything he took comes back.</p>'+go('drops','Catching crystals')+'</div></article></div>'
 pages.life+=findThief
-pages.start=pages.start.replace('<div class="eyebrow">Our field notes','<nav class="updates" aria-label="New field notes">'+go('newissues','Read Clank & Mooch','primary')+go('targets','Stage targets')+go('overload','Overload')+go('rescue','Last Chance')+go('computer','Quirk’s computer')+'</nav><div class="eyebrow">Our field notes')
-pages.play=pages.play.replace('<article class="field">','<nav class="updates" aria-label="Stage rules">'+go('pickup','Practice','primary')+go('lift','Battery')+go('dizzy','Seeing stars')+go('tube','How to win')+go('overload','Overload')+go('rescue','Last Chance')+go('tools','Tool slot')+go('nibcourse','Nib puzzles')+'</nav><article class="field">')
+pages.start=pages.start.replace('<div class="eyebrow">Our field notes','<nav class="updates" aria-label="New field notes">'+go('why','Why it works')+go('newissues','Read Clank & Mooch','primary')+go('targets','Stage targets')+go('overload','Overload')+go('rescue','Last Chance')+go('computer','Quirk’s computer')+'</nav><div class="eyebrow">Our field notes')
+pages.play=pages.play.replace('<article class="field">','<nav class="updates" aria-label="Stage rules">'+go('pickup','Practice','primary')+go('why-tools','Where did my tap go?')+go('lift','Battery')+go('dizzy','Seeing stars')+go('tube','How to win')+go('overload','Overload')+go('rescue','Last Chance')+go('tools','Tool slot')+go('nibcourse','Nib puzzles')+'</nav><article class="field">')
 pages.issues+=note('Otto’s five panels','The Nib story stays in black and white. Each solved panel lights up. '+links('nibcourse','How the puzzles work'))
 pages.crew+=note('Quirk locked himself out again.',links('computer','Look for the clues in his room.'))
-pages.places+='<article id="targets" class="entry"><div class="eyebrow">Felix’s log · Five stages</div><h2>Crystal targets and lamp scores</h2><p>Fill the tube, then fire the last Mote. Each Gulp adds three seconds. A new row arrives when its timer runs out or you reach the feed limit, whichever comes first. Overload and Mooch can speed it up.</p><p>One lamp for a win. Expand Lamp scores to see the scores for two, three and four lamps. '+links('tube','How crystals count')+'</p><div class="stageCards">'+window.madcapStages.map(([id,name,goals,times,pace,loot,rank])=>'<div class="stageCard"><h3>'+links(id,name+' ↗')+'</h3><table aria-label="'+name+' stage targets"><thead><tr><th>Level</th><th>Goal</th><th>Time</th><th>Row</th><th>Feeds</th></tr></thead><tbody>'+['Easy','Medium','Hard'].map((level,i)=>'<tr><th scope="row">'+level+'</th><td>'+goals[i]+'</td><td>'+times[i]+'s</td><td>'+pace[i]+'s</td><td>'+(4-i)+'</td></tr>').join('')+'</tbody></table><p><b>Rare finds</b> · '+loot+'</p><details><summary>Lamp scores</summary><table aria-label="'+name+' lamp scores"><thead><tr><th>Level</th><th>2 lamps</th><th>3 lamps</th><th>4 lamps</th></tr></thead><tbody>'+rank.map((scores,i)=>'<tr><th scope="row">'+['Easy','Medium','Hard'][i]+'</th>'+scores.map(n=>'<td>'+n.toLocaleString('en-US')+'</td>').join('')+'</tr>').join('')+'</tbody></table></details></div>').join('')+'</div></article>'
+pages.places+='<article id="targets" class="entry"><div class="eyebrow">Felix’s log · Five stages</div><h2>Crystal targets and lamp scores</h2><p>Fill the tube, then fire the last Mote. Until you beat the Hollow on Easy, there’s no stage countdown there. The chart shows replay times. On timed stages, each Gulp you burst adds three seconds. A new row arrives when its timer runs out or you reach the feed limit, whichever comes first. Overload and Mooch can speed it up.</p><p>One lamp for a win. Expand Lamp scores to see the scores for two, three and four lamps. '+links('tube','How crystals count')+'</p><div class="stageCards">'+window.madcapStages.map(([id,name,goals,times,pace,loot,rank])=>'<div class="stageCard"><h3>'+links(id,name+' ↗')+'</h3><table aria-label="'+name+' stage targets"><thead><tr><th>Level</th><th>Goal</th><th>Time</th><th>Row</th><th>Feeds</th></tr></thead><tbody>'+['Easy','Medium','Hard'].map((level,i)=>'<tr><th scope="row">'+level+'</th><td>'+goals[i]+'</td><td>'+times[i]+'s</td><td>'+pace[i]+'s</td><td>'+(4-i)+'</td></tr>').join('')+'</tbody></table><p><b>Rare finds</b> · '+loot+'</p><details><summary>Lamp scores</summary><table aria-label="'+name+' lamp scores"><thead><tr><th>Level</th><th>2 lamps</th><th>3 lamps</th><th>4 lamps</th></tr></thead><tbody>'+rank.map((scores,i)=>'<tr><th scope="row">'+['Easy','Medium','Hard'][i]+'</th>'+scores.map(n=>'<td>'+n.toLocaleString('en-US')+'</td>').join('')+'</tr>').join('')+'</tbody></table></details></div>').join('')+'</div></article>'
 
 const practice = `<article id="pickup">
   <div class="lessonLayout">
@@ -91,7 +91,7 @@ const practice = `<article id="pickup">
       <div id="smallLanes">${['Mote','Nib','Gulp'].map((name,i)=>'<button type="button" data-catch="'+i+'"><img src="img/'+name+'.webp" alt=""><span>'+name+'</span></button>').join('')}</div>
       <div class="consoleRow">
         <button type="button" id="prof"><span id="starCount"></span><img src="img/Card_quirk.webp" alt=""><span>Quirk</span></button>
-        <div class="gunRead"><span id="loaded"></span><div id="holdRead" hidden><span id="holdText"></span><div class="meter"><i></i></div></div>
+        <div class="gunRead"><span id="loaded"></span><div id="holdRead" hidden><span id="holdText"></span><i aria-hidden="true"></i></div>
         <span id="cellText"></span><div class="meter"><i id="cellFill"></i></div></div>
       </div>
       <div class="trialTools"><button id="easyRound" type="button">Try a 6-second hold</button><button id="dizzyRound" type="button">Try the stars</button></div>
@@ -103,7 +103,7 @@ const practice = `<article id="pickup">
       <li><strong>Tap the Nib.</strong> The gun shoots the Mote. The Nib eats it. Look at those cheeks!</li>
       <li><strong>Tap that Nib. Then tap the Gulp.</strong> The Gulp eats the Nib and goes Poof!</li></ol>
       <p><strong>Changed your mind?</strong> Tap an empty lane to set it down. If the lane you just took it from is empty, you can put it right back.</p>
-      <p>Follow the gold outline. This practice board keeps the battery still between taps so you can see what you spent. The first round has no timer.</p>
+      <p>In the game, tap a clear part of the lane. <a href="#why-tools">A falling tool can catch your tap.</a> You can leave it on the ground for eight seconds.</p><p>Here, follow the gold outline. This practice board keeps the battery still between taps so you can see what you spent. The first round has no timer.</p>
     </div>
   </div>
 </article>
@@ -112,14 +112,14 @@ const practice = `<article id="pickup">
   <p>A Mote is light. Grab one for free. With the starter gun, a Nib takes <strong>10%</strong>. If you had 100%, now you have 90%.</p>
   <p>You pay when you pick it up. Shooting it costs no extra battery. If you’re low, use Motes. The battery slowly fills back up. Make a chain of three for a 10% boost.</p>
   <p><strong>Too heavy?</strong> To lift a Gulp or Clank with the starter gun, fill the battery, tap POWER, then tap the creature. That uses the whole charge. You can still grab Motes.</p></article>
-  <article id="griptime"><h2>Little meter by the gun</h2><h3>How long can I hold it?</h3>
-  <p>Watch it when you grab a Nib with the starter gun. <strong>Green</strong> means you have time. <strong>Yellow</strong> means pick a lane. <strong>Red</strong> means shoot or set it down now!</p>
+  <article id="griptime"><h2>Ring around the creature</h2><h3>How long can I hold it?</h3>
+  <p>Watch it when you grab a Nib with the starter gun. <strong>Cream</strong> means you have time. <strong>Yellow</strong> means pick a lane. <strong>Red</strong> means shoot or set it down now!</p>
   <p>On a stage you get <strong>6 seconds on Easy, 5 on Medium and 4 on Hard.</strong> When time runs out, the gun drops it into the nearest lane with room. Nobody gets fed.</p>
   <p>Firm and Rude let you hold a Nib as long as you like. A Gulp or Clank is heavy even for those guns.</p></article>
-  <article id="dizzy"><h2>Stars over his head</h2><h3>Can I shoot now?</h3>
+  <article id="dizzy"><h2>Stars beside his head</h2><h3>Can I shoot now?</h3>
   <p>Three stars? Wait! A dizzy shot can fly away. Picking something up doesn’t make him dizzy. Firing the gun can. That push he feels is called kick. With <strong>Proper</strong> kick, Quirk gets dizzy after three shots and Felix after two. A bomb going off in the gun can do it too.</p>
   <p><strong>Wait</strong> for one star to disappear every two seconds. Or <strong>tap the scientist</strong> once per star. Each tap costs 10% battery. Three taps cost 30%. If the battery is low, just wait.</p>
-  <p>Holding a Nib while you wait? Set it down first. The little meter keeps ticking. Pick <strong>Gentle</strong> kick to practice without the gun making you dizzy.</p></article>
+  <p>Holding a Nib while you wait? Set it down first. The hold ring keeps ticking. Pick <strong>Gentle</strong> kick to practice without the gun making you dizzy.</p></article>
 </div>
 <details class="extraHelp"><summary>What changes when I switch guns?</summary>
 <p><b>Polite, Firm and Rude</b> change how hard the gun pulls. On a stage, a Nib costs 10%, 7% or 4%. A POWER lift costs a full battery, half or a third. During Overload, lifts are free.</p>
@@ -128,8 +128,95 @@ const practice = `<article id="pickup">
 <p>Watch the game clips for <a href="#clock">holding a Nib</a>, <a href="#power">POWER</a> and <a href="#kick">dizzy shots</a>.</p></details>`
 pages.play=pages.play.replace('<article class="field">',practice+'<article class="field">')
 
+// Current rules and their practical purpose. Keep stable IDs for bookmarks.
+// Update the linked rule, its summary and the dated change note together.
+// Attribute an original design decision only when confirmed by the creator.
+// Native 9d798678: Lab, Experiment, Slots, Tempo, Battery, Rush, Brink, Thief, Overload.
+// Each row links back to the detailed entry in this same guide.
+const notesByTopic=[
+['Under your thumb',[
+['pickup','What does my next tap do?','Empty gun? Tap a lane to grab the bottom creature. Loaded gun? Tap where you want it to go. If the creature there can eat it, it will.','You can plan a meal with two taps. Check what’s in the gun before tapping again, especially in the same lane.'],
+['tools','Why did I catch a tool instead of shooting?','Once a tool falls past the front creatures, tapping it catches it. Even during a shot. It stays for eight seconds after landing. Tap the slot to use it.','A new catch can replace your saved tool. Finish your shot by tapping a clear part of the lane. Then decide whether to swap.'],
+['drops','Do I have to chase every crystal?','Walk under a colored crystal or tap the bench where it lands. It stays there for five seconds.','Those crystals power gun parts. If you’re lining up a big meal, you can let one go. The crystals you earned for the top tube still count.'],
+['lift','What spent my battery?','With Polite, lifting a Mote is free. Lifting a Nib costs 10%. Putting it back won’t refund that 10%. Shooting costs no extra battery.','Choose a landing spot before you lift. Low on power? You can still feed Motes and build a chain to recharge.'],
+['griptime','Why did the gun drop my Nib?','The ring shows how long the gun can hold on. With Polite you get six seconds on Easy, five on Medium and four on Hard.','Even a full battery can’t stop the ring. It gives you a reason to spot the Gulp first.'],
+['dizzy','Why am I seeing stars?','With Proper kick, three shots make Quirk dizzy. Felix takes two. Wait two seconds per star or tap the scientist for 10% battery per star.','You can pay for speed. With three stars and time to spare, waiting saves 30%. Check the hold ring first.'],
+['power','Why didn’t AUTO lift it?','AUTO saves the last bit of charge. Polite needs the whole battery for POWER outside Overload. Fill it and press POWER yourself.','You get the final say on spending everything. Afterward, free Motes can get you moving again.']
+]],
+['Meals and trouble',[
+['mote','Mote · food or fuel?','A charged Mote gives two bites if fired in time. Hold it for four seconds and it turns into up to 25% battery.','Keep it for power if a heavy lift will open a better lane. Otherwise take the quick meal.'],
+['nib','Nib · why the big cheeks?','One Mote fills its cheeks. A second bursts it. A Nib with full cheeks can burst a hungry Gulp in one shot.','The cheeks show you where the first bite went. You can spend it here or carry it to a bigger meal.'],
+['gulp','Gulp · buying time','A Gulp eats Nibs. Each Gulp you burst adds three seconds to a running stage clock.','With seconds left, a Gulp can save a run even when a different shot would score more.'],
+['chains','How does one shot clear a group?','A burst spreads through touching creatures of the same kind, even across corners. Leftover food can start another meal.','Look for a corner that joins two groups. Moving one creature first can pay more than taking the nearest bite.'],
+['jealous','A Nib turns its back','Feed a jealous Nib before it sulks, or bounce a Mote off its back in the first five seconds of the sulk.','An ignored Nib becomes a way around a blocked shot. Watch for the turn before you aim.'],
+['roots','Roots in the Hollow','A rooted creature can’t move or eat. Burst neighbors twice to free it, or use Quirk’s dig.','The moves around a blocked lane can open it. A diagonal neighbor counts too.'],
+['hungry','A Gulp starts swelling','From the Bog on, a Nib beside a Gulp can start a poison cloud. Before the Gulp releases poison, plug it with a Mote or move the Nib away.','A Mote can buy time while you look for a meal. Poisoned Nibs need an extra bite.'],
+['sleep','A Gulp falls asleep','Its weight pulls the lane down. Wake it with a Mote. A charged one also lifts the lane a space.','Waiting can earn more crystals, but only if there’s room above the red line.'],
+['swivel','Swivel · bridge or thief?','Swivel copies a neighbor’s color and joins chains. Spiral eyes warn that it’ll snatch the next Mote shot beside it.','Use it to connect two groups early. If the eyes change, try a lane farther away.'],
+['mine','Clank · how big a blast?','Feed him while his mouth is open. A nearby burst locks it shut and starts a five-second fuse. A Nib and a Mote give the blast board-wide reach.','The order matters. Load Clank before you burst a neighbor.'],
+['echo','Echo · which meal comes next?','Feed her a Mote. While she sings, your next feeding repeats on another suitable creature and the caves light up.','Plan the second shot first. You’ll spend less of her song looking for it.'],
+['wick','Wick · why leave it alone?','Moving Wick or bursting a neighbor lights the fuse. Feeding it can widen the blast and shorten the wait.','You choose when the countdown starts. Find a place for it before you grab it.'],
+['effects','Smoke, sand and double vision','Clank can cover the board in smoke or sand. A Wick with one Mote can make you see double. In smoke, POWER becomes a flashlight.','A big clear can make the next shot harder. Save charge for light if Clank is about to blow.'],
+['case-mooch','Mooch · where did my crystals go?','Mooch sucks up loose crystals and can steal from your pockets. As he grows, rows arrive faster. Shoot a Mote into his open snout from close by.','A crystal on the floor matters more when Mooch is around. Catch it or use his meal as your opening.']
+]],
+['Winning a stage',[
+['targets','Which target am I chasing?','Each stage and difficulty has a crystal goal, a row pace and score targets for extra lamps.','Check the goal before you start. A win on Easy opens the next stage even if you earn just one lamp.'],
+['tube','What actually wins the stage?','Bursts fill the top tube automatically during ordinary play. When it’s full, aim the last Mote.','You can win without chasing every drop. The tube tells you how close you are.'],
+['clock','Why did a row arrive early?','A row comes when the row clock runs out or you reach the feed limit. Easy allows four feeds, Medium three and Hard two.','Moving a creature without a meal saves a feed. Time still passes, so watch both limits.'],
+['rush','Rush · why is everything faster?','Below 20 seconds on the stage clock, rows move at 1.4 times normal speed before other effects. Get above 25 seconds to end Rush.','Bursting Gulps can slow things back down. At 19 seconds, two Gulps only get you to 25, even if you lose no time.'],
+['overload','Overload · when should I pull?','A big chain or a rescue can start Overload. Lifts are free and new crystals count double in a jar. Pull the lever to bank them before it blows.','You can move heavy creatures cheaply, but the rows keep speeding up. If the jar can finish the stage, pull.'],
+['rescue','Last Chance · one rescue','You get one rescue per stage attempt. Cross the red line first and you have three seconds to act. Run out of time first and you get one last shot.','Look at what went wrong. Clear space at the line or burst a Gulp for time.'],
+['points','Points, lamps and the tube','Chains earn points. A stage win lights one lamp. Higher scores can light more.','The tube gives you a finish line. Lamps give you a reason to replay the same board for a better score.'],
+['tiers','Easy, Medium and Hard','Winning Easy opens the next place. Hard starts without gun crystals and adds a twist to each stage.','You can meet the next creature as soon as you understand the current trick. Come back for mastery later.'],
+['hollow','The Hollow · finding a shot','Until you win the Hollow on Easy, there’s no stage countdown. Rows can still come down.','Use the extra breathing room to follow a jealous Nib and try a bounce.'],
+['bog','The Bog · protecting a meal','Gulps swell beside Nibs. On Hard, two can swell at once.','Decide which one to cork by looking at the Nibs you need next.'],
+['crash','The Crash · working around a plate','Hull plates block direct feeds. Swivel connects colors and Clank appears after a few bursts.','Look beside a plate for a chain that reaches behind it.'],
+['caves','Whispering Caves · choosing where to stand','Your lamp lights your lane and its neighbors. Spreading two fingers widens the light at a battery cost.','Try walking closer first. You may get a clear shot and keep enough charge for a lift.'],
+['shore','Fuse Beach · timing two Wicks','One Wick can set off another. The paper lanterns show time.','Check both blast areas before you touch either Wick.']
+]],
+['Guns and the crew',[
+['gunlab','What does a gun setup change?','Fit parts in six slots and keep three setups per scientist. Check the costs before you start.','Save a familiar setup for learning a stage. Change one part at a time so you can feel what it does.'],
+['suction','Polite, Firm and Rude','In that order, a Nib costs 10%, 7% or 4%. Swivel, Echo and Wick cost 16%, 11% or 7%. POWER takes all, half or a third of a battery.','Stronger pulls save charge and let you hold a Nib indefinitely. They also bring the next row closer.'],
+['kick','Gentle, Proper and Reckless','Gentle avoids kick dizziness. Proper adds points and stars. After a Reckless double, the next shot can feed but earns nothing.','Use Gentle to learn a trick. With Reckless, save the big chain for a scoring shot.'],
+['bell','Twin Scoop and Splitter','Twin Scoop takes a matching pair. Quirk’s Splitter sends light copies to the lanes on both sides.','Take a pair to finish one big meal. Split a Mote when the neighbors are hungry too.'],
+['beam','Lightning and Corkscrew','Felix stuns a Gulp with Lightning. Otto can curl a shot past a creature that won’t eat it.','One stops an immediate threat. The other reaches the meal behind a blocker.'],
+['crystal','Lime, Violet and Ember','Lime fuels Twin Scoop and bubbles. Violet powers tricks such as Lightning. Ember powers moves such as teleporting.','Check what your gun uses before you run. You’ll know which drops are worth walking for.'],
+['crank','Rewind and bait','Rewind takes back a shot. Bait clears Motes out of a lane.','Pick Rewind to try a risky move. Pick bait if spare Motes keep blocking your route.'],
+['own','Lens, Clamp and Thermos','Quirk can fool two Nibs. Felix can swap creatures. Otto gets strong lifts after coffee.','Choose the part that solves your usual problem. Do you run out of food, space or lifting power?'],
+['abilities','Why pick a different scientist?','Quirk digs for supplies. Felix can reach a buried Mote. Otto takes a coffee break to recharge.','Look at the board you struggled with. Bring the scientist who can change that situation.'],
+['extras','Second specials','After winning the Hollow on Easy, a second special shares the first one’s charge.','You get a choice. If you need Quirk’s decoy to survive a row, save the charge instead of digging.'],
+['wrist','Wrist gadgets','Each scientist has a challenge to unlock a gadget. Bursts charge it again after use.','You earn another use by doing what moves the stage forward. Keep making meals.'],
+['ammo','Did I spend a crystal?','Watch the gun glow when you load a crystal. A spent crystal pops out. A crystal sliding back means you kept it.','If the gun clicks without lighting up, check your stock before you try again.'],
+['moves','What should I watch in a trick film?','The short clips show the creature’s reaction. Some older clips show earlier controls.','Watch the mouth, eyes or fuse to learn when to act. Check the current rule for where to tap.'],
+['arms','Personal weapons','Finish the weapon drill to earn it. Catch it on a stage. Quirk fakes a meal, Felix moves a creature and Otto floats food or calms trouble.','You can solve a blocked lane without clearing everything in front of it.'],
+['radio','Calling for backup','Catch the radio and use it to bring in another scientist with a full battery and his own gear. You normally get two calls.','A call can rescue a low battery and change the shots available. Check who’s waiting before you start.']
+]],
+['Learning and progress',[
+['getready','Get Ready','Check the stage, difficulty, scientists, saved guns and possible drops before you play.','Decide which tool you’d trade for ahead of time. Then you can ignore the others while aiming.'],
+['home','Where do I start?','Choose Play for a stage or Training for a drill. Tap a scientist to visit his room. The badge opens Settings.','If the screen shakes too much to follow a shot, turn down the shaking in Settings.'],
+['emotes','Why did he stop to react?','The scientists react to a big chain, a miss or an empty crystal supply. Tap to end the reaction.','His face can tell you something went wrong while your eyes were on the board.'],
+['losing','What ended the run?','After Last Chance is spent, losing the stage clock or crossing the line can end the run. Check Get Ready for the previous cause.','If you ran out of time, look for Gulps. If you crossed the line, look for a chain in the lowest lanes.'],
+['school','Training','Watch a move, follow the ring with Help, then solve a new board in Solo.','You can practice the same gesture until it feels easy without risking a stage attempt.'],
+['plate','Clean Plate','Clear everyone before time runs out. No new rows arrive. Group spare Motes and use bait.','You have to plan for leftovers. A big chain can still leave an awkward last Mote.'],
+['endless','Endless','Play waves and challenges across the places you’ve reached. Burst enough Gulps to advance.','You get to switch tricks from one place to the next in a single run.'],
+['xp','Whose XP is it?','Each scientist earns his own XP from wins, drills, panels and waves. Spend it on his skills.','Play the scientist you want to improve. Drills can help even when a stage has you stuck.'],
+['book','Why stop for a creature?','The first meeting pauses the game and highlights the newcomer. Its comic lets you revisit the encounter.','You can learn the warning signs before you have to react to them.'],
+['nibcourse','Otto’s Nib comic','Survivors carry into the next puzzle. The stage clock is off, but Nibs can still sulk.','Where you leave a Nib can set up the next panel’s trick shot.'],
+['computer','Quirk’s computer','Search the room, match symbols and solve locks. A strike resets the current lock.','Keep the clues that worked. You can focus on the one puzzle that fooled you.']
+]]]
+const topicNav='<nav class="updates" aria-label="Browse by topic">'+notesByTopic.map(([name],i)=>go('topic-'+i,name)).join('')+'</nav>'
+pages.why=title('Field notes · 30 December 2026','Why it works','Each entry pairs a rule with a choice you can make while playing. The tips explain what the rule adds to play. Original design decisions are credited separately when known.')+
+topicNav+'<p class="revision"><b>30 Dec 2026</b> · Clarified '+links('why-tools','which tap catches a tool')+', '+links('why-drops','which crystals to chase')+', '+links('why-power','when AUTO waits')+' and '+links('why-hollow','the first Hollow timer')+'.</p>'+
+notesByTopic.map(([name,items],i)=>'<section class="topic" id="topic-'+i+'"><h2>'+name+'</h2><div class="whyGrid">'+items.map(([id,label,what,why])=>'<article class="whyCard" id="why-'+id+'"><h2>'+label+'</h2><p><b>What happens</b> '+what+'</p><p><b>Why it matters</b> '+why+'</p>'+links(id,'See the rule ↗')+'</article>').join('')+'</div>'+links('why','Back to topics ↑')+'</section>').join('')
+
 el('tabs').innerHTML=Object.entries(tabs).map(([id,label])=>links(id,label)).join('')
 el('pages').innerHTML=Object.entries(pages).map(([k,html])=>'<div data-page="'+k+'" hidden>'+html+'</div>').join('')
+for(const [,items] of notesByTopic)for(const [id] of items){
+ const target=el(id)
+ if(!target)continue
+ const parent=id==='rush'?target.parentElement:target.querySelector(':scope > .in')||target
+ parent.insertAdjacentHTML('beforeend','<div class="reasonLink">'+links('why-'+id,'Why it matters →')+'</div>')
+}
 const sections=[...document.querySelectorAll('#main>section')]
 const groupOf=s=>Object.keys(groups).find(k=>groups[k].split(' ').includes(s.id))||'play'
 const names=Object.fromEntries([...el('links').children].map(a=>[a.hash.slice(1),a.textContent]))
@@ -172,8 +259,9 @@ function teachPickup(){
    el('holdRead').hidden=step!==3
    el('holdText').textContent=timed?'Hold · '+seconds+'s':'Hold · Timer off'
    const fill=el('holdRead').querySelector('i')
-   fill.style.width=(timed?seconds/6*100:100)+'%'
-   fill.style.background=seconds>=4?'#81f2c7':seconds>=2?'#ffcf41':'#ff786a'
+   const left=timed?seconds/6*100:100
+   const shade=seconds>=4?'#fff1cf':seconds>=2?'#ffcf41':'#ff786a'
+   fill.style.background='conic-gradient('+shade+' '+left+'%,#456173 0)'
    el('starCount').textContent='★'.repeat(stars)
    el('prof').classList.toggle('nextTap',stars>0)
    el('prof').setAttribute('aria-label',stars?'Tap Quirk to clear one star. '+stars+' left':'Quirk')
