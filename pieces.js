@@ -1,13 +1,11 @@
 // Every piece of equipment on one page: what it does, what it costs, how you get it and what it is worth.
 // SCORES come from Studio/balance.sh in the game's repository: wins out of 100 games more or fewer with it than without it, averaged over two kinds of players on Medium and Hard.
-const SCORES={"twin": [4.5], "firm": [0.5], "rude": [4.5], "proper": [-4.0, "But about a quarter more points."], "reckless": [0.75], "bait": [6.25], "split": [1.5], "lens": [0.0], "lens2": [-1.5], "bolt": [-0.75, "Compared with Firm alone."], "cables": [3.5], "cables2": [2.5], "corkscrew": [3.5], "thermos": [1.5], "thermos2": [1.75], "dig": [-0.25, "Used 2 to 3 times a game."], "fake": [-1.0, "Used once in 4 games."], "holo": [-2.75, "Used about once a game."], "arm": [7.75, "Used about twice a game."], "remote": [-0.25, "Used almost never."], "jump": [6.25, "Used once in 2 games."], "coffee": [-3.5, "Used about once a game."], "decaf": [2.25, "Used once in 4 games."], "bubble": [18.25, "Used 2 to 3 times a game."]}
+const SCORES={"twin": [4.5], "firm": [0.5], "rude": [4.5], "bait": [6.25], "split": [1.5], "lens": [0.0], "lens2": [-1.5], "bolt": [-0.75, "Compared with Firm alone."], "cables": [3.5], "cables2": [2.5], "corkscrew": [3.5], "thermos": [1.5], "thermos2": [1.75], "dig": [-0.25, "Used 2 to 3 times a game."], "fake": [-1.0, "Used once in 4 games."], "holo": [-2.75, "Used about once a game."], "arm": [7.75, "Used about twice a game."], "remote": [-0.25, "Used almost never."], "jump": [6.25, "Used once in 2 games."], "coffee": [-3.5, "Used about once a game."], "decaf": [2.25, "Used once in 4 games."], "bubble": [18.25, "Used 2 to 3 times a game."]}
 const PIECES=[
 ['Gun parts for everybody','Fit them in the Gun Lab before you play. All of these are there from the start.',[
  ['twin','img/p01.png','Twin Scoop','all','Bell','Takes two alike in one shot. A pair is a full meal.','1 Lime a shot','From the start'],
  ['firm','img/p31.png','Firm','all','Pull','Lifts weak Gulps without POWER. Two Gulps out of one battery. No hold ring for Nibs.','Every catch is a bit slower','From the start'],
  ['rude','img/p32.png','Rude','all','Pull','Like Firm, but three Gulps out of one battery.','The slowest catch','From the start'],
- ['proper','img/p41.png','Proper','all','Kick','Half again the points.','Stars: the next shot can be lost. Otto needs coffee instead','From the start'],
- ['reckless','img/p42.png','Reckless','all','Kick','One shot pays double.','1 Ember, and the next shot pays nothing','From the start'],
  ['rewind','img/p51.png','Undo crank','all','Clip-on','Takes back one shot.','Brings a row. Once a level','From the start'],
  ['bait','img/p52.png','Bait Tin','all','Clip-on','Every Mote in one lane runs away.','Pays no points. Needs a treat: bursts drop them','From the start. Beat Clean Plate on Easy and it starts with a treat']]],
 ['Gun parts for one scientist','They fit only on his gun.',[
@@ -18,7 +16,7 @@ const PIECES=[
  ['cables','img/pc_own20.webp','Swap Clamp','felix','Only his','Two creatures in one lane trade places.','1 Ember. One time in four it goes wrong','60 gun XP'],
  ['cables2','img/pc_own21.webp','Cable Drum','felix','Only his','Any two creatures trade places.','1 Ember. One time in four it goes wrong','120 more gun XP'],
  ['corkscrew','img/p13.png','Corkscrew','otto','Beam','Feeds the one behind the front one.','1½ Violet, and it counts as two feeds','From the start'],
- ['thermos','img/pc_own30.webp','Thermos','otto','Only his','Two strong lifts after every coffee, without battery.','The coffee is gone sooner, and he rests longer','60 gun XP'],
+ ['thermos','img/pc_own30.webp','Thermos','otto','Only his','Two strong lifts after every coffee, without battery.','He rests longer','60 gun XP'],
  ['thermos2','img/pc_own31.webp','Big Thermos','otto','Only his','The same two strong lifts.','Only a little more rest','120 more gun XP']]],
 ['The weapon in his hands','He always has it with him, and it can’t be swapped. On a stage it has to fall into the tool slot first.',[
  ['holo','img/pc_w_holo.webp','Holo Gun','quirk','Tool slot','A Mote of light. A Nib believes it for 10 seconds.','1 Violet','Pass its drill in Training. It opens when you beat the Hollow on Easy'],
@@ -45,7 +43,7 @@ const PIECES=[
  ['golden','img/Mote.webp','Golden Mote','all','Tool slot','Hops into the gun. Whoever it hits bursts at once.','Nothing','Now and then: Hollow, Crash']]]]
 const WHO={all:'Everybody',quirk:'Quirk',felix:'Felix',otto:'Otto'}
 const rows=(label,list)=>`<div class="stageCard"><h3>${label}</h3><table aria-label="${label}"><tbody>${list.map(([a,b])=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div>`
-const MORE={twin:'twin',firm:'firm',rude:'rude',proper:'proper',reckless:'reckless',rewind:'rewind',bait:'bait',split:'split',lens:'lens',lens2:'lens',bolt:'bolt',cables:'cables',cables2:'cables',corkscrew:'corkscrew',thermos:'thermos',thermos2:'thermos',holo:'holo',jump:'jump',bubble:'bubble',dig:'abilities',arm:'abilities',coffee:'abilities',fake:'extras',remote:'extras',decaf:'extras',aim:'wrist',spider:'wrist',bag:'wrist',radio:'radio',call:'radio',snack:'drops',watch:'drops',rainbow:'drops',golden:'drops'}
+const MORE={twin:'twin',firm:'firm',rude:'rude',rewind:'rewind',bait:'bait',split:'split',lens:'lens',lens2:'lens',bolt:'bolt',cables:'cables',cables2:'cables',corkscrew:'corkscrew',thermos:'thermos',thermos2:'thermos',holo:'holo',jump:'jump',bubble:'bubble',dig:'abilities',arm:'abilities',coffee:'abilities',fake:'extras',remote:'extras',decaf:'extras',aim:'wrist',spider:'wrist',bag:'wrist',radio:'radio',call:'radio',snack:'drops',watch:'drops',rainbow:'drops',golden:'drops'}
 const verdict=id=>{const s=SCORES[id];if(!s)return '<span class="score none">Not measured</span>'
  const [d,n]=s,sure=Math.abs(d)>=4,use=n?' '+n:''
  return `<span class="score ${sure?(d>0?'up':'down'):'same'}">${sure?(d>0?'+':'−')+Math.round(Math.abs(d))+' wins':'No clear difference'}</span>${use}`}

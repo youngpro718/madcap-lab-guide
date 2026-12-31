@@ -1,7 +1,7 @@
 (()=>{
 const el=id=>document.getElementById(id)
 const tabs={start:'Field notes',world:'Story',crew:'The Madcap',life:'Creatures',issues:'Comics',play:'How to play',why:'Why it works',gear:'Equipment',places:'Stages',craft:'Perspectives'}
-const groups={play:'tube overload rescue sleep computer nibcourse chains points hungry jealous roots effects clock losing plate endless tiers getready tools radio moves ammo drops xp home book',gear:'pieces bell beam crystal suction kick crank own second power abilities extras wrist arms',places:'map school hollow bog crash caves shore',life:'creatures',crew:'scientists emotes'}
+const groups={play:'tube overload rescue sleep computer nibcourse chains points hungry jealous roots effects clock losing plate endless tiers getready tools radio moves ammo drops xp home book',gear:'pieces bell beam crystal suction crank own second power abilities extras wrist arms',places:'map school hollow bog crash caves shore',life:'creatures',crew:'scientists emotes'}
 const links=(id,label)=>'<a href="#'+id+'">'+label+'</a>'
 const go=(id,label,cls='')=>'<a class="action '+cls+'" href="#'+id+'">'+label+' →</a>'
 const title=(tag,h,p)=>'<div class="intro"><div class="eyebrow">'+tag+'</div><h1>'+h+'</h1><p>'+p+'</p></div>'
@@ -117,15 +117,15 @@ const practice = `<article id="pickup">
   <p>On a stage you get <strong>6 seconds on Easy, 5 on Medium and 4 on Hard.</strong> When time runs out, the gun drops it into the nearest lane with room. Nobody gets fed.</p>
   <p>Firm and Rude let you hold a Nib as long as you like. A Gulp or Clank is heavy even for those guns.</p></article>
   <article id="dizzy"><h2>Stars beside his head</h2><h3>Can I shoot now?</h3>
-  <p>Three stars? Wait! A dizzy shot can fly away. Picking something up doesn’t make him dizzy. Firing the gun can. That push he feels is called kick. With <strong>Proper</strong> kick, Quirk gets dizzy after three shots and Felix after two. A bomb going off in the gun can do it too.</p>
+  <p>Three stars? Wait! The next shot is lost. Ordinary shooting never makes him dizzy. Stars come from an accident: a bomb goes off in the gun, or he gets a shock.</p>
   <p><strong>Wait</strong> for one star to disappear every two seconds. Or <strong>tap the scientist</strong> once per star. Each tap costs 10% battery. Three taps cost 30%. If the battery is low, just wait.</p>
-  <p>Holding a Nib while you wait? Set it down first. The hold ring keeps ticking. Pick <strong>Gentle</strong> kick to practice without the gun making you dizzy.</p></article>
+  <p>Holding a Nib while you wait? Set it down first. The hold ring keeps ticking.</p></article>
 </div>
 <details class="extraHelp"><summary>What changes when I switch guns?</summary>
 <p><b>Polite, Firm and Rude</b> change how hard the gun pulls. A POWER lift costs a full battery, half or a third. Firm and Rude also lift a weak Gulp without POWER. During Overload, lifts are free.</p>
-<p><b>Gentle, Proper and Reckless</b> change the kick after you shoot. With Proper, Otto needs coffee instead of getting dizzy. With Reckless, the shot after a double can still feed a creature, but it earns no points. Waiting won’t fix that one.</p>
+<p><b>Ember</b> works with every gun. Tap the crystal, and the next shot pays double.</p>
 <p>A <b>charged Mote</b> has its own rule. Shoot it within four seconds for two bites. Hold it longer and it disappears into the battery, giving you up to 25% back.</p>
-<p>Watch the game clips for <a href="#clock">holding a Nib</a>, <a href="#power">POWER</a> and <a href="#kick">dizzy shots</a>.</p></details>`
+<p>Watch the game clips for <a href="#clock">holding a Nib</a>, <a href="#power">POWER</a> and <a href="#ember">the double shot</a>.</p></details>`
 pages.play=pages.play.replace('<article class="field">',practice+'<article class="field">')
 
 // Current rules and their practical purpose. Keep stable IDs for bookmarks.
@@ -140,7 +140,7 @@ const notesByTopic=[
 ['drops','Do I have to chase every crystal?','Walk under a colored crystal or tap the bench where it lands. It stays there for five seconds.','Those crystals power gun parts. If you’re lining up a big meal, you can let one go. The crystals you earned for the top tube still count.'],
 ['lift','What spent my battery?','Only heavy ones cost battery: a Gulp or Clank. With Polite, that’s the whole battery. Everybody small is free. So is shooting.','Picked up the wrong one? Put it back where it was and the battery comes back. Set it down in another lane and it stays spent.'],
 ['griptime','Why did the gun drop my Nib?','The ring shows how long the gun can hold on. With Polite you get six seconds on Easy, five on Medium and four on Hard.','Even a full battery can’t stop the ring. It gives you a reason to spot the Gulp first.'],
-['dizzy','Why am I seeing stars?','With Proper kick, three shots make Quirk dizzy. Felix takes two. Wait two seconds per star or tap the scientist for 10% battery per star.','You can pay for speed. With three stars and time to spare, waiting saves 30%. Check the hold ring first.'],
+['dizzy','Why am I seeing stars?','A bomb went off in the gun, or somebody got a shock. The next shot is lost. Wait two seconds per star or tap the scientist for 10% battery per star.','You can pay for speed. With three stars and time to spare, waiting saves 30%. Check the hold ring first.'],
 ['power','Why didn’t AUTO lift it?','There wasn’t enough battery. Polite needs all of it, Firm half and Rude a third. As soon as there’s enough, AUTO pushes POWER for you.','AUTO never spends your last Violet crystal. You get the final say on that one.']
 ]],
 ['Meals and trouble',[
@@ -175,12 +175,11 @@ const notesByTopic=[
 ['shore','Fuse Beach · timing two Wicks','One Wick can set off another. The paper lanterns show time.','Check both blast areas before you touch either Wick.']
 ]],
 ['Guns and the crew',[
-['gunlab','What does a gun setup change?','Fit parts in six slots and keep three setups per scientist. Check the costs before you start.','Save a familiar setup for learning a stage. Change one part at a time so you can feel what it does.'],
+['gunlab','What does a gun setup change?','Fit parts in five slots and keep three setups per scientist. Check the costs before you start.','Save a familiar setup for learning a stage. Change one part at a time so you can feel what it does.'],
 ['suction','Polite, Firm and Rude','POWER takes all, half or a third of a battery, in that order. Everybody small is free with all three.','Stronger pulls get more Gulps out of one battery and let you hold a Nib as long as you like. They also bring the next row closer.'],
-['kick','Gentle, Proper and Reckless','Gentle avoids kick dizziness. Proper adds points and stars. After a Reckless double, the next shot can feed but earns nothing.','Use Gentle to learn a trick. With Reckless, save the big chain for a scoring shot.'],
 ['bell','Twin Scoop and Splitter','Twin Scoop takes a matching pair. Quirk’s Splitter sends light copies to the lanes on both sides.','Take a pair to finish one big meal. Split a Mote when the neighbors are hungry too.'],
 ['beam','Lightning and Corkscrew','Felix stuns a Gulp with Lightning. Otto can curl a shot past a creature that won’t eat it.','One stops an immediate threat. The other reaches the meal behind a blocker.'],
-['crystal','Lime, Violet and Ember','Lime fuels Twin Scoop and bubbles. Violet powers tricks such as Lightning. Ember powers moves such as teleporting.','Check what your gun uses before you run. You’ll know which drops are worth walking for.'],
+['crystal','Lime, Violet and Ember','Lime fuels Twin Scoop and bubbles. Violet powers tricks such as Lightning. Ember doubles one shot of any gun, and powers moves such as teleporting.','Check what your gun uses before you run. You’ll know which drops are worth walking for.'],
 ['crank','Rewind and bait','Rewind takes back a shot. Bait clears Motes out of a lane.','Pick Rewind to try a risky move. Pick bait if spare Motes keep blocking your route.'],
 ['own','Lens, Clamp and Thermos','Quirk can fool two Nibs. Felix can swap creatures. Otto gets strong lifts after coffee.','Choose the part that solves your usual problem. Do you run out of food, space or lifting power?'],
 ['abilities','Why pick a different scientist?','Quirk digs for supplies. Felix can reach a buried Mote. Otto takes a coffee break to recharge.','Look at the board you struggled with. Bring the scientist who can change that situation.'],
@@ -223,7 +222,7 @@ const names=Object.fromEntries([...el('links').children].map(a=>[a.hash.slice(1)
 for(const img of document.querySelectorAll('.art img,.tile img'))img.decoding='async'
 const pageList=[...el('pages').children]
 function route(){
- const id=location.hash.slice(1),node=el(id),section=node?.closest('#main>section')
+ const id=({kick:'crystal',proper:'crystal',reckless:'ember'})[location.hash.slice(1)]||location.hash.slice(1),node=el(id),section=node?.closest('#main>section')
  const key=Object.hasOwn(tabs,id)?id:section?groupOf(section):node?.closest('[data-page]')?.dataset.page||(['compare','bench'].includes(id)?'gear':'start')
  pageList.forEach(p=>p.hidden=p.dataset.page!==key)
  document.title=tabs[key]+' • Madcap Lab'
