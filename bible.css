@@ -221,3 +221,6 @@ figure[data-fail]:after{content:attr(data-fail);position:absolute;bottom:10%;lef
 #holdRead i{order:-1;flex:none;width:30px;height:30px;border-radius:50%;mask:radial-gradient(transparent 43%,black 45%);-webkit-mask:radial-gradient(transparent 43%,black 45%)}
 #prof{position:relative}
 #starCount{position:absolute;top:4px;right:3px;writing-mode:vertical-rl;text-shadow:0 1px 3px #000}
+
+/* The battery sheet: rows of words instead of numbers. */
+#power .stageCards{margin-top:22px}#power .stageCard th,#power .stageCard td{text-align:left;vertical-align:top;padding:7px 8px}#power .stageCard tbody th{width:36%}
