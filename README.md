@@ -1,17 +1,14 @@
-# Madcap Lab • Game Bible
+# Madcap Lab study guide
 
 [Open the guide](https://youngpro718.github.io/madcap-lab-guide/)
 
-Static GitHub Pages site. No build step. Serve the repository root with a local HTTP server.
+Static GitHub Pages site, no build step. This is the only study guide that is kept up to date.
 
-- index.html loads the original film catalogue before the bible routes.
-- guide.js contains the playable rules, film pairings, stage data and player. Keep section and card IDs stable for shared links.
-- bible.js contains story records, character sheets, issue order, direction notes, search and navigation. New sections go in groups. Keep speculative ideas clearly marked in the story.
-- art/ contains comic pages and model sheets. img/ and clips/ serve the gameplay catalogue.
-- original.css contains the game components. bible.css controls the shell, reader and layout.
+- pages.js holds all the text and says who wrote it (q Quirk, f Felix, o Otto). Keep the ids: links use them.
+- guide.js draws the pages and plays the films. look.css, look/ and fonts/ are the holograms, Post-its and napkins.
+- clips/ and img/ are the films and pictures. sizes.js lists the size of every film.
+- field-guide/ is the earlier site with the comics, character sheets and every piece. Old links to it are sent on.
 
-Check a direct card link (#firm), a chapter (#shore), the comic reader, search and the comparison controls on mobile and desktop after changes.
+Only what is in the game goes in here. Leave out plans, open questions and private notes.
 
 All art, films and text © the maker of Madcap Lab. All rights reserved.
-
-The Field Guide routes include six case files drawn from the gameplay catalogue. Keep new dialogue in the public guide distinct from private development notes. Use single-frame images for static illustrations. Videos start by request, play once, and pause on navigation. Test with the captured media as well as on a phone before replacing the player.
