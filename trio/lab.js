@@ -34,8 +34,24 @@ function home(){return `<section class="cover wrap"><div class="banner"><h1>Pick
 <div class="panels">${keys.map(k=>`<a class="panel ${k}" href="#lab-${k}">${picture(k)}${k==='o'?'<img class="intense portrait" src="art/focus.webp" alt="">':''}<div class="plate"><h2>${people[k][0]}</h2><div class="sub">${people[k][2]}</div></div><div class="go">${arrow}</div></a>`).join('')}</div>
 <a class="start" href="#first"><span class="tag">Start here</span><div><h2>Your first catch</h2><p>Felix shows you the food chain in two taps.</p></div>${chain()}${arrow}</a>
 </section><section class="wrap more"><h2>From the lab</h2><div class="hot">${keys.map(k=>`<div>${chip(k)}${run(quick[k],true)}</div>`).join('')}</div></section>`}
-const nav=k=>`<div class="team wrap"><a class="back" href="#guide">← <span>Field guide</span></a>${keys.map(i=>chip(i)).join('')}</div>`;
-function listing(k){return nav(k)+`<div class="wrap board"><div class="lead">${picture(k)}<div class="plate"><h1>${people[k][0]}</h1><p>${people[k][2]}</p></div></div><div class="catalog"><div class="quote">${people[k][3]}</div>${groups[k].map(([g,s])=>`<section><h2>${g}</h2>${run(s.split(' '))}</section>`).join('')}</div></div>`}
+const nav=k=>`<div class="team wrap"><a class="back" aria-label="Back to field guide" href="#guide">← <span>Field guide</span></a>${keys.map(i=>chip(i)).join('')}</div>`;
+function opening(k){
+ if(k==='o')return `<div class="strip">
+ <div class="sip"><b>Five minutes of peace.</b><i>sip…</i></div>
+ <div class="intruder"><img src="../img/Mote.webp" alt="A Mote"><i>?!</i></div>
+ <div class="stare"><b>That’s my coffee.</b><h1>Dr. Otto</h1></div>
+ </div>`;
+ if(k==='f')return `<div class="toon">
+ <svg viewBox="0 0 900 380" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#281c31" stroke-width="5" stroke-linecap="round"><path d="M-4 285q35 35 50-15t-22 2q30 40 60-22M510 25l7 33 14-21 9 27M824 130q60-40 26-50t-12 58q16 30 64 0"/><path fill="#fff4aa" d="M47 74l8 21 21 3-17 12 4 22-18-13-20 9 7-20-13-15 19 1ZM834 254l11 23 28-6-17 23 16 18-30-5-15 24-2-28-28-12 29-10Z"/></g></svg>
+ <div><b>Madcap Lab presents</b><h1>Felix’s<br><span>Fixes!</span></h1><em>“Where’d this screw come from?”</em></div>
+ <img src="../img/Card_felix.webp" alt="Felix with his latest invention"><i>Boing!</i></div>`;
+ return `<div class="issue"><div class="charge"></div><div class="coverline"><b>Madcap Comics &nbsp; / &nbsp; № 01</b><h1>Dr.<br>Quirk</h1><p>Doctor of power!</p></div><i>ZZZAP!</i></div>`
+}
+function listing(k){
+ const labels={o:'Chapter',f:'Episode',q:'Issue'};
+ return nav(k)+`<div class="wrap world">${opening(k)}
+ <div class="chapters">${groups[k].map(([g,s],i)=>`<section><h2><small>${labels[k]} 0${i+1}</small>${g}</h2>${run(s.split(' '))}</section>`).join('')}</div></div>`
+}
 function directory(){return `<div class="wrap directory"><h1>All topics</h1><div class="hot">${keys.map(k=>`<div>${chip(k)}${groups[k].map(([name,s])=>`<h2>${name}</h2>${run(s.split(' '))}`).join('')}</div>`).join('')}</div></div>`}
 const parallels=[
 ['The food chain',['cycle','chains','tube']],
