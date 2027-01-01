@@ -122,7 +122,7 @@ quirk:'I came to observe humanity. Eleven minutes later, I had a team.',
 'brewster-art':'Observe the eyebrows. A remarkably precise instrument for measuring the quality of a coffee.',
 power:'POWER lifts heavy creatures. The ring tells you how long you can hold one. Two gauges. Very different emergencies.',
 arms:'Three guns, three tricks. Watch the parts move when we swap them. I counted every spring twice!',
-gulp:'He eats Nibs, sleeps through experiments and gets heavier after lunch. A fellow scientist.',
+gulp:'He eats Nibs, falls asleep on an empty stomach and gets heavier as he sleeps. A fellow scientist.',
 holo:'The Nib sees lunch. You see a hologram. Please keep this between us.',
 mote:'See those feathers? Watch the little fellow long enough and he’ll show you how energy moves around this planet.',
 brewster:'Meet the artificial intelligence behind Otto’s chair. Literally. He has published more papers than most of my department.',
@@ -169,15 +169,15 @@ function topic(id){
  let lead=openings[id]||'';
  return nav(k)+`<div class="wrap page"><div class="splash"><img alt="" src="${k==='f'?'../field-guide/art/p3.webp':'art/'+(k==='o'?'focus':'q-sm')+'.webp'}"><div><a href="#lab-${k}">${people[k][0]} / ${section[id]}</a><h1>${esc(title(id))}</h1>${lead?'<p>'+lead+'</p>':''}</div></div>
  <section class="lenses"><h2>${match?match[0]:'Across the lab'}</h2>${across.map(a=>`<a class="${owner[a]}" href="#${a}" ${a===id?'aria-current="page"':''}><strong>${people[owner[a]][0]}</strong><span>${title(a)}</span></a>`).join('')}</section>
- ${["first","cycle","creatures","mote","nib","gulp","chains","tube"].includes(id)?invitation(k):""}<div class="lesson"><div>${media(x)}</div><div>${notes(x,k)}${links.length?'<div class="related">'+run(links,false)+'</div>':''}</div></div></div>`
+ ${["first","cycle","creatures","mote","nib","gulp","chains","tube"].includes(id)?invitation(k):""}<div class="lesson"><div>${media(x)}${fieldAtlas.related(id)}</div><div>${notes(x,k)}${links.length?'<div class="related">'+run(links,false)+'</div>':''}</div></div></div>`
 }
-function comics(){return `<div class="wrap directory"><h1>Comics</h1>${invitation("o")}<div class="stories">${[['arrival','Arrival'],['cycle','Cycle'],['first','catch']].map(([id,p])=>`<a href="#${id}"><img alt="" src="${id==='first'?'art/catch.webp':asset(p)}">${title(id)} ${arrow}</a>`).join('')}</div>${link('book')}${link('madcap')}<a class="entry f" href="../field-guide/">Comics & character sheets ↗</a></div>`}
+function comics(){return `<div class="wrap directory"><h1>Comics</h1><a class="entry o" href="#atlas">Illustrated field atlas →</a>${invitation("o")}<div class="stories">${[['arrival','Arrival'],['cycle','Cycle'],['first','catch']].map(([id,p])=>`<a href="#${id}"><img alt="" src="${id==='first'?'art/catch.webp':asset(p)}">${title(id)} ${arrow}</a>`).join('')}</div>${link('book')}${link('madcap')}<a class="entry f" href="../field-guide/">Comics & character sheets ↗</a></div>`}
 const alias={'p-cast':'creatures','p-us':'madcap','p-rules':'first','p-gun':'arms','p-rooms':'room-felix','p-places':'map','p-rest':'index',scientists:'madcap'};
 function render(){
  const id=location.hash.slice(1)||'guide',a=Object.hasOwn(alias,id)?alias[id]:id;
  const k=Object.hasOwn(owner,a)?owner[a]:keys.find(n=>'lab-'+n===a);
  document.body.className=k||'';
- main.innerHTML=a==="experiment"?experiment():Object.hasOwn(all,a)?topic(a):k?listing(k):a==='index'?directory():a==='comics'?comics():home();
+ main.innerHTML=a==="atlas"?fieldAtlas.shelf(true):a==="experiment"?experiment():Object.hasOwn(all,a)?topic(a):k?listing(k):a==='index'?directory():a==='comics'?comics():home();
  document.title=(main.querySelector('h1')?.textContent||'Guide')+' · Madcap Lab';
  document.querySelectorAll('nav a').forEach(n=>n.classList.toggle('active',n.hash==='#'+(k?'guide':a)));
  if(a==='experiment')wireExperiment();
