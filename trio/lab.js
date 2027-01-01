@@ -32,6 +32,7 @@ const run=(ids,tiny=true)=>ids.map(id=>link(id,tiny)).join('');
 const chain=()=>`<div class="chain">${['Mote','Nib','Gulp'].map(n=>`<img alt="${n}" src="art/guide-${n}.webp">`).join(arrow)}</div>`;
 function home(){return `<section class="cover wrap"><div class="banner"><h1>Pick your scientist</h1><div class="rule"></div><b>One field guide. Three points of view.</b></div>
 <div class="panels">${keys.map(k=>`<a class="panel ${k}" href="#lab-${k}">${picture(k)}${k==='o'?'<img class="intense portrait" src="art/focus.webp" alt="">':''}<div class="plate"><h2>${people[k][0]}</h2><div class="sub">${people[k][2]}</div></div><div class="go">${arrow}</div></a>`).join('')}</div>
+<a class="entry q" href="../mechanics/index.html"><small>Gun Lab</small><span>Mechanics notebook · Current and approved rules</span>${arrow}</a>
 <a class="start" href="#experiment"><span class="tag">Try it</span><div><h2>Your first catch</h2><p>Feed a Nib. Watch all three explain the poof.</p></div>${chain()}${arrow}</a>
 </section><section class="wrap more"><h2>From the lab</h2><div class="hot">${keys.map(k=>`<div>${balloon(k,labLines(k))}${run(quick[k],true)}</div>`).join('')}</div></section>`}
 const nav=k=>`<div class="team wrap"><a class="back" aria-label="Back to field guide" href="#guide">← <span>Field guide</span></a>${keys.map(i=>chip(i)).join('')}</div>`;
@@ -169,7 +170,7 @@ function topic(id){
  let lead=openings[id]||'';
  return nav(k)+`<div class="wrap page"><div class="splash"><img alt="" src="${k==='f'?'../field-guide/art/p3.webp':'art/'+(k==='o'?'focus':'q-sm')+'.webp'}"><div><a href="#lab-${k}">${people[k][0]} / ${section[id]}</a><h1>${esc(title(id))}</h1>${lead?'<p>'+lead+'</p>':''}</div></div>
  <section class="lenses"><h2>${match?match[0]:'Across the lab'}</h2>${across.map(a=>`<a class="${owner[a]}" href="#${a}" ${a===id?'aria-current="page"':''}><strong>${people[owner[a]][0]}</strong><span>${title(a)}</span></a>`).join('')}</section>
- ${["first","cycle","creatures","mote","nib","gulp","chains","tube"].includes(id)?invitation(k):""}<div class="lesson"><div>${media(x)}${fieldAtlas.related(id)}</div><div>${notes(x,k)}${links.length?'<div class="related">'+run(links,false)+'</div>':''}</div></div></div>`
+ ${["first","cycle","creatures","mote","nib","gulp","chains","tube"].includes(id)?invitation(k):""}<div class="lesson"><div>${media(x)}${fieldAtlas.related(id)}</div><div>${notebookLink(id,'../')}${notes(x,k)}${links.length?'<div class="related">'+run(links,false)+'</div>':''}</div></div></div>`
 }
 function comics(){return `<div class="wrap directory"><h1>Comics</h1><a class="entry o" href="#atlas">Illustrated field atlas →</a>${invitation("o")}<div class="stories">${[['arrival','Arrival'],['cycle','Cycle'],['first','catch']].map(([id,p])=>`<a href="#${id}"><img alt="" src="${id==='first'?'art/catch.webp':asset(p)}">${title(id)} ${arrow}</a>`).join('')}</div>${link('book')}${link('madcap')}<a class="entry f" href="../field-guide/">Comics & character sheets ↗</a></div>`}
 const alias={'p-cast':'creatures','p-us':'madcap','p-rules':'first','p-gun':'arms','p-rooms':'room-felix','p-places':'map','p-rest':'index',scientists:'madcap'};
@@ -197,7 +198,10 @@ function search(){
  const term=query.value.toLowerCase().trim();
  const score=i=>!term?0:[i,title(i).toLowerCase()].includes(term)?0:title(i).toLowerCase().includes(term)?1:keywords[i]?.includes(term)?2:3;
  const found=ids.filter(i=>[i,title(i),section[i],people[owner[i]][0],all[i].tag,keywords[i]].join(' ').toLowerCase().includes(term)).sort((a,b)=>score(a)-score(b));
- $('#results').innerHTML=((term&&'experiment poof food chain feeding dust interactive first catch'.includes(term)?'<a class="entry" href="#experiment">Try the feeding experiment ↗</a>':'')+run(found,false))||'<p>No matches. Try another word.</p>'}
+ const topics={heat:'overheating heat cooling recovery dizziness',crew:'specials recharge switching',splitter:'splitter projection holograms fine lens',charge:'charged motes discharge static',scoop:'twin scoop stacked',pull:'power pull battery suction polite firm rude'};
+ const jump=Object.keys(topics).find(k=>topics[k].includes(term));
+ const notebook=term && (jump || 'gun lab mechanics notebook approved changes'.includes(term)) ? '<a class="entry" href="../mechanics/index.html'+(jump?'#'+jump:'')+'">Gun Lab · Mechanics notebook ↗</a>' : '';
+ $('#results').innerHTML=notebook+((term&&'experiment poof food chain feeding dust interactive first catch'.includes(term)?'<a class="entry" href="#experiment">Try the feeding experiment ↗</a>':'')+run(found,false))||'<p>No matches. Try another word.</p>'}
 $('#open').onclick=()=>{query.value='';search();dlg.showModal();query.focus();$('#results').scrollTop=0};
 query.oninput=search;query.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#results a')?.click()}};
 dlg.onclick=e=>{if(e.target.closest('a')||e.target===dlg)dlg.close()};

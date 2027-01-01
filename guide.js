@@ -74,6 +74,12 @@ const plain=on=>{document.documentElement.classList.toggle('easy',on);$('#easy')
 $('#easy').onclick=()=>plain(!document.documentElement.classList.contains('easy'));try{if(localStorage.getItem('quirk-plain'))plain(true)}catch{}
 const row=x=>`<a href="#${x.id}"><i class="dot ${x.by}"></i>${x.title||x.name}</a>`,group=(p,list)=>`<section><b>${PARTS.find(q=>q.id===p).title}</b>${list.map(row).join('')}</section>`;
 $('#links').innerHTML=group('p-cast',[{id:'atlas',title:'Field atlas',by:'o'},...CAST])+group('p-rules',RULES)+group('p-gun',[...SLOTS,ARMS,{id:'compare',by:'q',title:'Two side by side'}])+group('p-us',[{id:'scientists',by:'q',title:'Who we are'},...US])+group('p-rooms',ROOMS)+group('p-places',[{id:'map',by:'f',title:'The way through'},...PLACES])+group('p-rest',[...REST]);
+$('#links').insertAdjacentHTML('afterbegin','<section><b>Gun Lab</b><a href="mechanics/index.html">Mechanics notebook →</a></section>');
+$('#p-gun').insertAdjacentHTML('beforeend','<a href="mechanics/index.html" style="display:inline-block;background:#112632;color:white;padding:12px 18px;font:bold 17px system-ui">Compare current and approved rules →</a>');
+for(const id of Object.values(notebookSections).flat()){
+  const topic=document.getElementById(id);
+  if(topic) (topic.querySelector('.head > div') || topic).insertAdjacentHTML('beforeend',notebookLink(id));
+}
 $('#links').addEventListener('click',e=>{if(e.target.closest('a'))$('#toc').open=false});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#toc').open=false});document.addEventListener('click',e=>{if(!e.target.closest('#toc'))$('#toc').open=false});
 paintBar();

@@ -9,6 +9,6 @@ Static GitHub Pages site, no build step. This is the only study guide that is ke
 - clips/ and img/ are the films and pictures. sizes.js lists the size of every film.
 - field-guide/ is the earlier site with the comics, character sheets and every piece. Old links to it are sent on.
 
-Only what is in the game goes in here. Leave out plans, open questions and private notes.
+Keep the main chapters and clips about the current game. The separate mechanics/index.html notebook compares the current build with approved designs and identifies unsettled numbers. Keep private notes out of both editions. mechanics/links.js maps the existing topic IDs to notebook sections.
 
 All art, films and text © the maker of Madcap Lab. All rights reserved.
