@@ -6,7 +6,7 @@ const PARTS=[
 {id:'p-cast',title:'Who lives here',by:'q',say:'Everybody eats somebody. That is the whole ~~problem~~ puzzle.'},
 {id:'p-rules',title:'How it works',by:'f',say:'THE RULES! There are only a few! Then there are more!'},
 {id:'p-gun',title:'The gun',by:'q',say:'It is called the S.U.C.K. I named it ~~by accident~~ on purpose.'},
-{id:'p-us',title:'The three of us',by:'o',say:'Somebody has to hold the gun. We take tur~'},
+{id:'p-us',title:'The Madcap',by:'o',say:'Somebody has to hold the gun. We take tur~'},
 {id:'p-rooms',title:'What we hide from each other',by:'q',say:'Three locked things and a plate on the wall. Nobody asked you to ~~touch~~ solve them.'},
 {id:'p-places',title:'Places to go',by:'f',say:'EIGHT places! I have been thrown out of all of them!'},
 {id:'p-rest',title:'Everything else',by:'o',say:'The drawer where the rest goes. Every house has one.'}];
@@ -196,10 +196,42 @@ const ARMS={id:'second',by:'q',title:'The weapon in our hands',say:'Everybody ha
  {id:'bubble',by:'o',img:'p22.png',name:'Bubble Maker',tag:'Starts somebody over. Uses Lime',clip:'weapons',say:['**Empty gun:** tap BUBBLE, then a creature. It starts over. A sulking Nib turns around, a swollen Gulp shrinks. Everybody calms down.','**On a Mote:** it floats over all of them to the nearest hungry Nib, even one nobody can reach.'],good:'Peace and qui~',snag:'It picks the Nib itself. It also washes away a corked Gulp’s big blast, so look first.'}]};
 
 const US=[
+{id:'arrival',by:'o',title:'Why are we here?',media:[['Arrival','Otto follows a signal. Felix packs the lab.']],now:[
+ 'Somebody told me to come here. Felix asked if I was sure, so I showed him the microscope. Nothing on the slide. Plenty of energy coming out.',
+ 'I kept seeing the same little fellow disappear and come back. The pattern matched a constellation. Somebody had slipped coordinates into it.',
+ 'f:I believed him! I brought a few things to measure the energy.',
+ 'o:He brought the lab.'],
+ butt:['q','Our expedition leader received a second message telling him to stay home. The tickets were nonrefundable.']},
+{id:'cycle',by:'f',title:'Where do they go when they poof?',media:[['Cycle','Quirk checks the dust and finds the same energy pattern.']],now:[
+ 'Nobody dies! When a creature goes POOF, it turns into dust. Even a great big Gulp comes back as a tiny **Mote**.',
+ 'q:My ring picked up the same pattern before and after. The dust powers our gear. The cycle can keep going forever. The supply in our tube can’t.',
+ 'f:Try it! Tap a Mote to catch it. Then tap a **Nib directly below a Gulp**. The Nib eats the Mote. The Gulp eats the full Nib and bursts. That’s the food chain!',
+ 'o:And now he’s back in my coffee.']},
+{id:'madcap',by:'q',title:'How we got our names',media:[['coffee','Otto on a coffee break. Watch the backpack.']],now:[
+ 'The scientific community called us madcaps. I insisted every great team needed a name. Otto had already filed the paperwork.',
+ 'f:**Fiasco** sounds a lot like my last name. A few of my inventions made it stick. The first time I met Otto, I fixed one of his without asking.',
+ 'o:He made it better. I hired him. **Oddball** sounds like my last name too. People stopped laughing at my chemistry when they saw what a bubble could do.',
+ 'q:My people were the first to meet humans. That was ages ago. Back home we calculate the odds before we try anything. Humans try it, blow it up and discover something. I’m a fan.',
+ 'Nobody here can pronounce my name. I picked **Quirk** from a superhero comic. Doctor of Power. I lasted eleven minutes on an assignment to observe Otto without interfering.'],
+ butt:['f','He thought GULP was the name of the monster in every comic. We tried other names. He just kept saying “Who?”']},
+{id:'brewster',by:'q',title:'Dr. Brewster',media:[['Brewster','Dr. Brewster with Otto’s usual order. Character portrait.']],now:[
+ 'See that red pack on Otto’s chair? During **Coffee Break**, it climbs down, runs along the front row and gives each hungry creature a bite. Then it climbs back on. Otto drinks his coffee.',
+ 'This is **Dr. Brewster**. He runs on coffee, publishes his own research and considers himself the fourth member of the Madcap.',
+ 'o:I called him **O.T.T.O.M.A.N.** Organic Thermal Transduction and Operational Molecular Analysis Network.',
+ 'f:Ottoman? Like the furniture?',
+ 'o:Coincidence.',
+ 'q:He prefers Sir Percolius. We settled on Dr. Brewster. Felix calls him C.H.A.D. once in a while. Coffee-Harnessed Autonomous Droid.'],
+ butt:['o','Halfway through building him, I wanted a coffee and somewhere to sit. Two problems solved.']},
+{id:'brewster-art',by:'f',title:'Brewster off duty',media:[['BrewsterSheet','Character sheet • Front, side, back and docked'],['BrewsterMoves','Sprite studies • Running, serving and reacting']],now:[
+ 'Look at his eyes! Decaf and he can barely keep them open. Espresso and he can’t close them. Burn the coffee and he folds his arms.',
+ 'These are **character studies**. In the game, look for the red tank, the little gauge and those running feet.',
+ 'q:He can refuse an order. He tells me it would be unprofessional. So he built a smaller android to take his shift.',
+ 'o:Apparently that one’s building another. Good lad.'],
+ butt:['f','I asked him how many arms he has. He asked how many I needed.']},
 {id:'abilities',by:'o',title:'What each of us can do',media:[['dig','Quirk digs'],['spring','Felix grabs'],['coffee','Otto rests']],now:[
  'q:I dig in my bag. It has no bottom. Take a crystal, a snack for somebody in front, an umbrella against the next row, or an alarm clock for the sulkers. I also dig creatures out of roots. Ready again after 30 seconds.',
  'f:My ARM grabs any Mote on the board and keeps it, so I hold TWO! One from the front can bring a crystal. Ready again after 30 seconds!',
- 'o:I have a coffee. Meanwhile my waiter gives everybody hungry in the front row one bite. Ready again after 40 seconds. Good coffee takes ti~']},
+ 'o:I have a coffee. Meanwhile Dr. Brewster climbs down from my chair and gives everybody hungry in the front row one bite. Ready again after 40 seconds. Good coffee takes ti~']},
 {id:'specials',by:'q',title:'The eighteen specials',media:[['s_specials','Six places, three each']],now:[
  'Every level is about ONE thing one of us can do. Easy is Otto’s, Medium is mine, Hard is Felix’s. The first time, only that one may go.',
  'It is **lent** to you: free, no crystal, ready again after 10 seconds. Three small lamps hang under the tube. Use it well three times and it is yours forever. ~~Even if you lose.~~ Yes. Even if you lose.',
