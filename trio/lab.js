@@ -32,8 +32,8 @@ const run=(ids,tiny=true)=>ids.map(id=>link(id,tiny)).join('');
 const chain=()=>`<div class="chain">${['Mote','Nib','Gulp'].map(n=>`<img alt="${n}" src="art/guide-${n}.webp">`).join(arrow)}</div>`;
 function home(){return `<section class="cover wrap"><div class="banner"><h1>Pick your scientist</h1><div class="rule"></div><b>One field guide. Three points of view.</b></div>
 <div class="panels">${keys.map(k=>`<a class="panel ${k}" href="#lab-${k}">${picture(k)}${k==='o'?'<img class="intense portrait" src="art/focus.webp" alt="">':''}<div class="plate"><h2>${people[k][0]}</h2><div class="sub">${people[k][2]}</div></div><div class="go">${arrow}</div></a>`).join('')}</div>
-<a class="start" href="#first"><span class="tag">Start here</span><div><h2>Your first catch</h2><p>Felix shows you the food chain in two taps.</p></div>${chain()}${arrow}</a>
-</section><section class="wrap more"><h2>From the lab</h2><div class="hot">${keys.map(k=>`<div>${chip(k)}${run(quick[k],true)}</div>`).join('')}</div></section>`}
+<a class="start" href="#experiment"><span class="tag">Try it</span><div><h2>Your first catch</h2><p>Feed a Nib. Watch all three explain the poof.</p></div>${chain()}${arrow}</a>
+</section><section class="wrap more"><h2>From the lab</h2><div class="hot">${keys.map(k=>`<div>${balloon(k,labLines(k))}${run(quick[k],true)}</div>`).join('')}</div></section>`}
 const nav=k=>`<div class="team wrap"><a class="back" aria-label="Back to field guide" href="#guide">← <span>Field guide</span></a>${keys.map(i=>chip(i)).join('')}</div>`;
 function opening(k){
  if(k==='o')return `<div class="strip">
@@ -41,18 +41,16 @@ function opening(k){
  <div class="intruder"><img src="../img/Mote.webp" alt="A Mote"><i>?!</i></div>
  <div class="stare"><b>That’s my coffee.</b><h1>Dr. Otto</h1></div>
  </div>`;
- if(k==='f')return `<div class="toon">
- <svg viewBox="0 0 900 380" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#281c31" stroke-width="5" stroke-linecap="round"><path d="M-4 285q35 35 50-15t-22 2q30 40 60-22M510 25l7 33 14-21 9 27M824 130q60-40 26-50t-12 58q16 30 64 0"/><path fill="#fff4aa" d="M47 74l8 21 21 3-17 12 4 22-18-13-20 9 7-20-13-15 19 1ZM834 254l11 23 28-6-17 23 16 18-30-5-15 24-2-28-28-12 29-10Z"/></g></svg>
- <div><b>Madcap Lab presents</b><h1>Felix’s<br><span>Fixes!</span></h1><em>“Where’d this screw come from?”</em></div>
- <img src="../img/Card_felix.webp" alt="Felix with his latest invention"><i>Boing!</i></div>`;
+ if(k==='f')return `<div class="sunday"><div class="mast"><span>Madcap Lab<br>Sunday edition</span><h1>Felix’s Fiascos</h1><span>Mechanics<br>& inventions</span></div>
+ <a class="tally" href="../field-guide/art/p3.webp" target="_blank" rel="noopener" aria-label="Open The Count comic. Otto asks how many particles they inhaled. Felix asks whether he means individually. A mountain of tally paper buries Felix."><div class="ask"></div><div class="answer"></div><div class="drown"></div></a></div>`;
  return `<div class="issue"><div class="charge"></div><div class="coverline"><b>Madcap Comics &nbsp; / &nbsp; № 01</b><h1>Dr.<br>Quirk</h1><p>Doctor of power!</p></div><i>ZZZAP!</i></div>`
 }
 function listing(k){
  const labels={o:'Chapter',f:'Episode',q:'Issue'};
- return nav(k)+`<div class="wrap world">${opening(k)}
- <div class="chapters">${groups[k].map(([g,s],i)=>`<section><h2><small>${labels[k]} 0${i+1}</small>${g}</h2>${run(s.split(' '))}</section>`).join('')}</div></div>`
+ return nav(k)+`<div class="wrap world">${opening(k)}${invitation(k)}
+ <div class="chapters">${groups[k].map(([g,s],i)=>`<section><h2><small>${labels[k]} 0${i+1}</small>${g}</h2>${sample(k,i)}${run(s.split(' '))}</section>`).join('')}</div></div>`
 }
-function directory(){return `<div class="wrap directory"><h1>All topics</h1><div class="hot">${keys.map(k=>`<div>${chip(k)}${groups[k].map(([name,s])=>`<h2>${name}</h2>${run(s.split(' '))}`).join('')}</div>`).join('')}</div></div>`}
+function directory(){return `<div class="wrap directory"><h1>All topics</h1>${invitation("f")}<div class="hot">${keys.map(k=>`<div>${chip(k)}${groups[k].map(([name,s])=>`<h2>${name}</h2>${run(s.split(' '))}`).join('')}</div>`).join('')}</div></div>`}
 const parallels=[
 ['The food chain',['cycle','chains','tube']],
 ['Heavy lifting',['gulp','suction','power']],
@@ -135,7 +133,7 @@ chains:'The first bite is your job. Line it up right and they’ll handle the re
 cycle:'I watched one disappear. Then I saw him again. It was easier to keep track when he sat in my cup.'
 };
 const asset=n=>'../img/'+n+(/\./.test(n)?'':'.webp');
-const label=(k,s)=>`<article class="voice ${k}"><a href="#lab-${k}">${people[k][0]}</a>${s}</article>`;
+const label=(k,s)=>balloon(k,s);
 function notes(x,k){
  let list=[],a=Array.isArray(x.say)?x.say:x.now||[x.say];
  const put=(who,line)=>{if(!line)return;if(list.at(-1)?.who!==who)list.push({who,lines:[]});list.at(-1).lines.push(line)};
@@ -169,19 +167,20 @@ function topic(id){
  if(id==='first')links=['mote','nib','gulp','chains'];
  if(id==='brewster')links=['brewster-art','abilities','room-otto'];
  let lead=openings[id]||'';
- return nav(k)+`<div class="wrap page"><div class="splash"><img alt="" src="art/${k==='o'?'focus':k+'-sm'}.webp"><div><a href="#lab-${k}">${people[k][0]} / ${section[id]}</a><h1>${esc(title(id))}</h1>${lead?'<p>'+lead+'</p>':''}</div></div>
+ return nav(k)+`<div class="wrap page"><div class="splash"><img alt="" src="${k==='f'?'../field-guide/art/p3.webp':'art/'+(k==='o'?'focus':'q-sm')+'.webp'}"><div><a href="#lab-${k}">${people[k][0]} / ${section[id]}</a><h1>${esc(title(id))}</h1>${lead?'<p>'+lead+'</p>':''}</div></div>
  <section class="lenses"><h2>${match?match[0]:'Across the lab'}</h2>${across.map(a=>`<a class="${owner[a]}" href="#${a}" ${a===id?'aria-current="page"':''}><strong>${people[owner[a]][0]}</strong><span>${title(a)}</span></a>`).join('')}</section>
- <div class="lesson"><div>${media(x)}</div><div>${notes(x,k)}${links.length?'<div class="related">'+run(links,false)+'</div>':''}</div></div></div>`
+ ${["first","cycle","creatures","mote","nib","gulp","chains","tube"].includes(id)?invitation(k):""}<div class="lesson"><div>${media(x)}</div><div>${notes(x,k)}${links.length?'<div class="related">'+run(links,false)+'</div>':''}</div></div></div>`
 }
-function comics(){return `<div class="wrap directory"><h1>Comics</h1><div class="stories">${[['arrival','Arrival'],['cycle','Cycle'],['first','catch']].map(([id,p])=>`<a href="#${id}"><img alt="" src="${id==='first'?'art/catch.webp':asset(p)}">${title(id)} ${arrow}</a>`).join('')}</div>${link('book')}${link('madcap')}<a class="entry f" href="../field-guide/">Comics & character sheets ↗</a></div>`}
+function comics(){return `<div class="wrap directory"><h1>Comics</h1>${invitation("o")}<div class="stories">${[['arrival','Arrival'],['cycle','Cycle'],['first','catch']].map(([id,p])=>`<a href="#${id}"><img alt="" src="${id==='first'?'art/catch.webp':asset(p)}">${title(id)} ${arrow}</a>`).join('')}</div>${link('book')}${link('madcap')}<a class="entry f" href="../field-guide/">Comics & character sheets ↗</a></div>`}
 const alias={'p-cast':'creatures','p-us':'madcap','p-rules':'first','p-gun':'arms','p-rooms':'room-felix','p-places':'map','p-rest':'index',scientists:'madcap'};
 function render(){
  const id=location.hash.slice(1)||'guide',a=Object.hasOwn(alias,id)?alias[id]:id;
  const k=Object.hasOwn(owner,a)?owner[a]:keys.find(n=>'lab-'+n===a);
  document.body.className=k||'';
- main.innerHTML=Object.hasOwn(all,a)?topic(a):k?listing(k):a==='index'?directory():a==='comics'?comics():home();
+ main.innerHTML=a==="experiment"?experiment():Object.hasOwn(all,a)?topic(a):k?listing(k):a==='index'?directory():a==='comics'?comics():home();
  document.title=(main.querySelector('h1')?.textContent||'Guide')+' · Madcap Lab';
  document.querySelectorAll('nav a').forEach(n=>n.classList.toggle('active',n.hash==='#'+(k?'guide':a)));
+ if(a==='experiment')wireExperiment();
  if($('#sync')){
  const vids=[...main.querySelectorAll('video')];
  $('#sync').onclick=()=>{for(let v of vids){v.currentTime=0;v.play().catch(()=>{})}}
@@ -198,7 +197,7 @@ function search(){
  const term=query.value.toLowerCase().trim();
  const score=i=>!term?0:[i,title(i).toLowerCase()].includes(term)?0:title(i).toLowerCase().includes(term)?1:keywords[i]?.includes(term)?2:3;
  const found=ids.filter(i=>[i,title(i),section[i],people[owner[i]][0],all[i].tag,keywords[i]].join(' ').toLowerCase().includes(term)).sort((a,b)=>score(a)-score(b));
- $('#results').innerHTML=run(found,false)||'<p>No matches. Try another word.</p>'}
+ $('#results').innerHTML=((term&&'experiment poof food chain feeding dust interactive first catch'.includes(term)?'<a class="entry" href="#experiment">Try the feeding experiment ↗</a>':'')+run(found,false))||'<p>No matches. Try another word.</p>'}
 $('#open').onclick=()=>{query.value='';search();dlg.showModal();query.focus();$('#results').scrollTop=0};
 query.oninput=search;query.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#results a')?.click()}};
 dlg.onclick=e=>{if(e.target.closest('a')||e.target===dlg)dlg.close()};
