@@ -46,18 +46,18 @@ const CAST=[
  'Asleep he is harmless. MOVE him and his fuse burns for 8 seconds.',
  '**Feed him while it burns!** Nothing: he only goes himself. One Mote: a small bang. Two Motes or a Nib: a bigger one. A Nib AND a Mote: everybody within two steps!',
  'Every bite makes the fuse shorter. 6 seconds with a Mote, 4 with a Nib. Put him where you want him FIRST.',
- '**Not every bang burns!** Hungry, he spills HONEY on whoever sits around him: stuck for 4 seconds, can’t move, can’t eat. With a Nib inside he squirts PAINT: the rows above and below count as Nibs until it dries.'],
+ '**Not every bang burns!** Hungry, he spills HONEY on whoever sits around him: stuck for 4 seconds, can’t move, can’t eat. With a Nib inside he squirts PAINT: all eight around him turn the color most of them already have, for good.'],
  good:'A corner nothing else reaches. Painted neighbors make one GIANT chain.',snag:'Do not let him go off in the gun. Ask my eyebrows!',butt:['q','I asked. They ~~didn’t~~ couldn’t answer.']},
 {id:'mine',by:'o',img:'Mine',name:'Clank',tag:'Iron. One eye. One door. Quiet',clip:'clank',say:[
  'His door opens for about 3 seconds, then shuts. Put somebody in while it is open. Two fit.',
  'Nothing happens. That is the nice part. He only goes off when somebody bursts **right beside him**. Then you have 5 seconds.',
- 'Empty: whoever touches him. One Mote: the corners too. A Nib: two steps. A Mote and a Nib: the whole board.',
+ 'Empty: whoever touches him. One Mote: the corners too. A Nib: two steps. A Mote and a Nib: three steps, all around.',
  'Afterward there is smog. Creatures in it cough, and nobody eats while coughing. I know the feel~'],
- good:'The biggest bang we have, and he waits politely for it.',snag:'He needs POWER to be lifted. On a beach he also throws sand at the glass. Wipe it off with a finger.',butt:['f','THE WHOLE BOARD! Otto wrote that like it’s a WEATHER REPORT!']},
+ good:'The biggest bang we have, and he waits politely for it.',snag:'Lifting him takes two bars of battery. A Polite gun needs POWER. On a beach he also throws sand at the glass. Wipe it off with a finger.',butt:['f','THREE STEPS! In EVERY direction! Otto wrote that like it’s a WEATHER REPORT!']},
 {id:'mooch',by:'q',img:'Mooch',name:'Mooch',tag:'WANTED. For crystals. Mine',clip:'mooch',say:[
  'He rolls out onto the floor, puts his snout in the tube and drinks **our crystals**. The ones we need to win. ~~I am calm.~~',
- 'Put Motes in his snout. One to three, depending on how fat he got. Then he burps, and for 8 seconds you can collect everything he took, and a quarter more.',
- 'Wait too long and he rolls away with it. A Mote may carry a little of it back.',
+ 'Put Motes in his snout. One to three, depending on how fat he got. Then he goes POOF, and everything he took comes back at once, and a quarter more.',
+ 'Wait too long and he burps for 8 seconds, then rolls away with it. A Mote may carry a little of it back.',
  'Close to him everything goes wrong, for each of us differently:',
  'q:I flicker. Sometimes the shot is a random Mote. Sometimes I am stuck in my own glitch. ~~It is a feature.~~',
  'f:My gun SPARKS! Sometimes it sets off a random special. Sometimes it drops a row! You NEVER KNOW!',
@@ -87,7 +87,7 @@ const RULES=[
  'More points light more lamps, up to four. Your best ones hang on Otto’s napkin.'],butt:['o','It is a good napkin. I had to stop using it as a nap~']},
 {id:'clock',by:'f',title:'The rows',media:[['clock','The last seconds before a new row']],now:[
  'A new row comes down after four feeds on Easy, three on Medium, TWO on Hard! A pair or a Corkscrew shot counts as two.',
- 'It also comes by itself: about every 28 seconds on Easy, 12 to 19 on Medium, 9 to 12 on Hard.',
+ 'It also comes by itself: about every 28 seconds on Easy, 12 to 19 on Medium. On Hard it comes with the music, and faster as the tube fills.',
  'For the last 5 seconds the round clock turns red and the rack RATTLES. That is not me. This time.',
  'An almost empty board fills up again. On Hard one of our machines throws in a whole puzzle!'],butt:['q','The rattling is ~~normal~~ ~~probably normal~~ Felix.']},
 {id:'timer',by:'o',title:'The clock of the whole level',media:[],wait:'It is drawn differently in every place: a vine, a string of lanterns, a rope of stars.',now:[
@@ -97,8 +97,8 @@ const RULES=[
  'At zero you get one last launch. Burst a Gulp with it and the clock runs again.'],butt:['f','On Hard you LIVE off Gulps! It’s like breathing, but LOUDER!']},
 {id:'power',by:'o',title:'POWER and the battery',media:[['power','The red button'],['d211','How the game teaches it']],now:[
  'The red button. Push it, and the next pull lifts anybody. Even a Gulp. Even Clank.',
- 'A Polite gun gets one Gulp out of a battery, a Firm one two, a Rude one three.',
- 'The battery fills up by itself in 100 seconds. I like that about it. A chain of 3, 4 or 6 puts in a tenth, a quarter or half.',
+ 'Ten bars. A strong Gulp takes all ten with a Polite gun, five with a Firm one, three with a Rude one. A Nib takes one, or half with Polite. Motes are free.',
+ 'Everybody who bursts pays back one bar. Half goes in right away, half falls down as a spark. It also fills by itself, very slowly. I like that about it.',
  'The ring around whoever you hold runs out, and then he falls off. Shoot soon~',
  'In smog the same button is a flashlight. A full battery lasts 12 seconds.'],butt:['q','I once held a Gulp for ~~an hour~~ four seconds. It felt like an hour.']},
 {id:'hungry',by:'q',title:'Poison',media:[['poison','Swelling up, then it gets out']],now:[
@@ -171,27 +171,27 @@ const RULES=[
 const SLOTS=[
 {id:'bell',by:'q',title:'The bell',say:'The front of the gun. It decides how much goes in and how much comes out. ~~Not always the same amount.~~',plain:['p00','Brass Bell','Takes one creature, feeds one creature. A classic.'],items:[
  {id:'twin',by:'o',img:'p01.png',name:'Twin Scoop',tag:'Two at once. Uses Lime',clip:'p01',plain:'r14',say:['Push Lime. Tap a lane with two alike. Both come along.','Two is a full meal, so whoever eats it bursts right away.','That is one walk instead of two. You see why I like it.'],good:'Lanes where the same creature sits twice in a row.',snag:'No pair there? Then it takes the one, and the Lime is gone. A pair counts as two feeds. You earn it at the Crash.'},
- {id:'split',by:'q',img:'p02.png',name:'Splitter',tag:'Feeds the neighbors. Uses 1½ Violet. Only on my gun',clip:'p02',plain:'r14',say:['Load a Mote, push Violet, shoot.','The real one goes where you aimed. On each side goes one **made of light**.','Nibs, an open Clank and a burning Wick all fall for light. For 10 seconds. ~~Forever.~~ 10 seconds.'],good:'Three hungry ones side by side.',snag:'Light only counts for a while. Follow up with something real. You earn it on Rust Beach.',butt:['f','He won’t let me TOUCH it!']}]},
+ {id:'split',by:'q',img:'p02.png',name:'Splitter',tag:'Feeds the neighbors. Uses ½ Violet a side. Only on my gun',clip:'p02',plain:'r14',say:['Load a Mote, push Violet, shoot.','The real one goes where you aimed. On each side goes one **made of light**.','Nibs, an open Clank and a burning Wick all fall for light. For 5 seconds. ~~Forever.~~ 5 seconds.'],good:'Three hungry ones side by side.',snag:'Light only counts for a while. Follow up with something real. You earn it on Rust Beach.',butt:['f','He won’t let me TOUCH it!']}]},
 {id:'beam',by:'f',title:'The beam',say:'How the gun REACHES somebody! Straight, crooked, or ELECTRIC!',plain:['p10','Rings','Catches whoever is in front. Quick. No surprises. BORING. Good.'],items:[
  {id:'bolt',by:'f',img:'p11.png',name:'Lightning',tag:'STUNS a Gulp! Uses Violet. Only on MY gun!',clip:'p11',plain:'r662',say:['Push Violet, tap a Gulp: ZAP! He’s stunned, and weak enough for a Firm pull.','It also stops his poison!','Off the back of a sulking Nib it BOUNCES, and hits anybody at all.','It cracks the sick crystals in the Bog from ANYWHERE!'],good:'A Gulp in the wrong place. So, every Gulp!',snag:'The stun wears off after your next move. MOVE! You earn it in the Bog.'},
- {id:'corkscrew',by:'o',img:'p13.png',name:'Corkscrew',tag:'Around the one in front. Uses 1½ Violet. Only on mine',clip:'d223',say:['Push Violet and shoot. It goes around the first one and feeds the one behind.','It also opens the bottles on Fuse Beach. That is what it was fo~'],good:'Somebody hungry whom you can’t reach, without getting up.',snag:'It takes the long way. That counts as two feeds. You earn it at Fuse Beach.',butt:['q','It is for wine. He ~~drinks~~ ~~collects~~ has a lot of bottles.']}]},
+ {id:'corkscrew',by:'o',img:'p13.png',name:'Corkscrew',tag:'Around the one in front. Uses Violet. Only on mine',clip:'d223',say:['Push Violet and shoot. It goes around the first one and feeds the one behind.','It also opens the bottles on Fuse Beach. That is what it was fo~'],good:'Somebody hungry whom you can’t reach, without getting up.',snag:'It takes the long way. You earn it at Fuse Beach.',butt:['q','It is for wine. He ~~drinks~~ ~~collects~~ has a lot of bottles.']}]},
 {id:'crystal',by:'q',title:'The crystals',say:'Special ammo. All three sit at the bottom of the screen, everywhere, always in the same place. Mint is the regular glow and never runs out. ~~I checked for three days.~~',plain:['p20','Mint','Endless. It runs the regular bell and the regular grab.'],items:[
  {id:'lime',by:'o',img:'p22.png',name:'Lime',tag:'Two fit',clip:'p01',plain:'r14',say:['Runs the Twin Scoop.','Runs my bubble maker.'],good:'Bursting a Nib in one shot, or starting somebody over.',snag:'Tastes of nothing. I che~'},
  {id:'violet',by:'q',img:'p21.png',name:'Violet',tag:'Three fit',clip:'p02',plain:'r14',say:['Runs my Splitter, my hologram gun, Felix’s Lightning and Otto’s Corkscrew.','So all of us want it. ~~I hide some.~~'],good:'Nearly everything.',snag:'That is exactly the problem.'},
- {id:'ember',by:'f',img:'p23.png',name:'Ember',tag:'Two fit. HOT!',clip:'p23',say:['Load it in ANY gun: the next shot pays **DOUBLE!**','It runs my teleporter and my Swap Clamp.','Load it before a heavy pull with a Firm or Rude gun, and time slows down. The next chain pays even more!'],good:'Your BIGGEST chain. Not the first one. The BIGGEST!',snag:'I always use it on the first one.'}]},
+ {id:'ember',by:'f',img:'p23.png',name:'Ember',tag:'Two fit. HOT!',clip:'p23',say:['Load it in ANY gun: the next shot pays **DOUBLE!**','It runs my teleporter and my Live Wire.','Load it before a heavy pull with a Firm or Rude gun, and time slows down. The next chain pays even more!'],good:'Your BIGGEST chain. Not the first one. The BIGGEST!',snag:'I always use it on the first one.'}]},
 {id:'suction',by:'o',title:'The suction',say:'How hard it pulls. A strong pull is slow, a weak one eats battery. Like getting out of a chair.',plain:['p30','Polite','The fastest. Everybody small is free. A Gulp takes POWER and the whole battery.'],items:[
- {id:'firm',by:'o',img:'p31.png',name:'Firm',tag:'Weak Gulps for free',clip:'p31',plain:'r5665',say:['Feed a Gulp once, or let Felix stun him. Now he is weak, and you can lift him without POWER.','A strong one takes half the battery.'],good:'Putting Gulps next to each other, one after the other, in peace.',snag:'You earn it in the Hollow. Every catch is a little slower. I had not notic~'},
- {id:'rude',by:'f',img:'p32.png',name:'Rude',tag:'THREE Gulps from one battery!',clip:'p32',plain:'r62',say:['Push POWER, tap ANY Gulp. Out he comes!','A third of the battery each!'],good:'A blocked lane, RIGHT NOW!',snag:'The slowest pull of all, and the clock does not wait. (The film is older: today you push POWER first.) You earn it at Fuse Beach.'}]},
+ {id:'firm',by:'o',img:'p31.png',name:'Firm',tag:'Weak Gulps without POWER',clip:'p31',plain:'r5665',say:['Feed a Gulp once, or let Felix stun him. Now he is weak, and you can lift him without POWER.','A strong one takes half the battery.'],good:'Putting Gulps next to each other, one after the other, in peace.',snag:'You earn it in the Hollow. Every catch is a little slower. I had not notic~'},
+ {id:'rude',by:'f',img:'p32.png',name:'Rude',tag:'ANY Gulp for three bars!',clip:'p32',plain:'r62',say:['Slide up on ANY Gulp, or push POWER and tap. Out he comes!','Three bars each!'],good:'A blocked lane, RIGHT NOW!',snag:'The slowest pull of all, and the clock does not wait. (The film is older: today you push POWER first.) You earn it at Fuse Beach.'}]},
 {id:'crank',by:'o',title:'The hook on the side',say:'One hook. One thing hangs on it. I hung my hat there until somebody complained.',plain:['p50','Empty hook','Mistakes are permanent. Character building.'],items:[
  {id:'rewind',by:'q',img:'p51.png',name:'Rewind',tag:'Takes back one feed',clip:'p51',plain:'r141',say:['Feed the wrong one. ~~On purpose.~~','Crank, and the food comes back out.','The cranking also brings the whole rack down a row.'],good:'The one shot that would have ruined the chain.',snag:'Once a level, and only while there is room for a row.'},
  {id:'bait',by:'o',img:'p52.png',name:'Bait Tin',tag:'Clears a lane of Motes',clip:'d229',say:['Throw a treat into a lane.','Every Mote in it runs after it. You stay where you are.'],good:'A lane that is almost at the red line.',snag:'It pays nothing. Bursts sometimes drop a new treat.'}]},
-{id:'own',by:'f',title:'Everybody’s own part',say:'One hole in every gun that ONLY fits one of us! The Clamp and the Thermos you EARN at the Crash, the lens costs 60 gun XP. The better version costs 120 more, and it’s WORTH it!',plain:['p50','Leave it off','No side effects. No surprises either.'],items:[
+{id:'own',by:'f',title:'Everybody’s own part',say:'One hole in every gun that ONLY fits one of us! The Live Wire and the Thermos you EARN at the Crash, the lens costs 60 gun XP. The better version costs 120 more, and it’s WORTH it!',plain:['p50','Leave it off','No side effects. No surprises either.'],items:[
  {id:'lens',by:'q',img:'own1.png',name:'Twin Lens',tag:'Two holograms at once',clip:'d244',say:['One Violet fools two Nibs.','Both fade twice as fast. ~~That is a feature.~~','**Fine Lens:** better glass, they last most of their time.'],good:'Two hungry Nibs and not one Mote.',snag:'You have to hurry afterward. I am bad at hurrying.'},
- {id:'cables',by:'f',img:'own2.png',name:'Swap Clamp',tag:'Two trade places! ZAP! Uses Ember',say:['One Ember, and two creatures in the same lane TRADE PLACES!','One time in four somebody turns into somebody ELSE, and I see stars. SCIENCE!','**Cable Drum:** a long cable. Any two, wherever they sit!'],good:'The Gulp is in front and the Nib behind. Backwards! FIXED!',snag:'Stars mean the next shot goes wrong. Wait, or tap me!'},
+ {id:'cables',by:'f',img:'own2.png',name:'Live Wire',tag:'Burst one, BOTH go! ZAP! Uses Ember',say:['One Ember and some battery, and two of the SAME KIND are wired together, wherever they sit! Burst one and the other goes TOO!','One time in four somebody turns into somebody ELSE, and I see stars. SCIENCE!','**Cable Drum:** a better cable. It only goes wrong one time in TEN!'],good:'Two Gulps at opposite ends of the board! Not anymore! BOOM!',snag:'Stars mean the next shot goes wrong. Wait, or tap me!'},
  {id:'thermos',by:'o',img:'own3.png',name:'Thermos',tag:'Strong coffee',clip:'d264',say:['After a coffee break I am strong. First I lift two heavy ones that touch, then one more. No battery.','A chain of 4 after that one pays double.','**Big Thermos:** the same, and I need less rest afterw~'],good:'Moving heavy furniture.',snag:'I rest longer. That is not a catch.'}]}];
 
 const ARMS={id:'second',by:'q',title:'The weapon in our hands',say:'Everybody has one that nobody else can use. Mine you earn at the Crash, Otto’s in the Caves, Felix’s at Fuse Beach. ~~Mine is the best one.~~',items:[
- {id:'holo',by:'q',img:'p21.png',name:'Holo Gun',tag:'A Mote made of light. Uses Violet',clip:'holo',say:['Tap HOLO, then a lane. The clock waits while I change guns. ~~I drop it sometimes.~~','A Nib counts it as a real meal for 10 seconds, then it is hungry again. In a chain it counts for good.','A swelling Gulp forgets his poison. Echo sings for it. Swivel’s tongue falls for it.'],good:'Buying time when there is no Mote anywhere.',snag:'Feed that Nib something real within 10 seconds, or the crystal was for ~~nothing~~ practice.'},
+ {id:'holo',by:'q',img:'p21.png',name:'Holo Gun',tag:'A Mote made of light. Uses Violet',clip:'holo',say:['Tap HOLO, then a lane. The clock waits while I change guns. ~~I drop it sometimes.~~','A Nib counts it as a real meal for 10 seconds, then it is hungry again. In a chain it counts for good.','Echo sings for it. Swivel’s tongue falls for it.'],good:'Buying time when there is no Mote anywhere.',snag:'Feed that Nib something real within 10 seconds, or the crystal was for ~~nothing~~ practice.'},
  {id:'jump',by:'f',img:'p23.png',name:'Teleporter',tag:'ANYBODY! ANYWHERE! Uses Ember',clip:'weapons',say:['Tap JUMP, tap a creature, tap where it should go. GONE! THERE!','It takes anybody from anywhere. Even a Gulp. Even from the very back.','Nobody may land in the front row, until I learn my big skill.'],good:'Putting a buried Gulp right behind a Nib. Then: BOOM!',snag:'One Ember per jump. I hold two. I want NINE.'},
  {id:'bubble',by:'o',img:'p22.png',name:'Bubble Maker',tag:'Starts somebody over. Uses Lime',clip:'weapons',say:['**Empty gun:** tap BUBBLE, then a creature. It starts over. A sulking Nib turns around, a swollen Gulp shrinks. Everybody calms down.','**On a Mote:** it floats over all of them to the nearest hungry Nib, even one nobody can reach.'],good:'Peace and qui~',snag:'It picks the Nib itself. It also washes away a corked Gulp’s big blast, so look first.'}]};
 
@@ -229,30 +229,30 @@ const US=[
  'o:Apparently that one’s building another. Good lad.'],
  butt:['f','I asked him how many arms he has. He asked how many I needed.']},
 {id:'abilities',by:'o',title:'What each of us can do',media:[['dig','Quirk digs'],['spring','Felix grabs'],['coffee','Otto rests']],now:[
- 'q:I dig in my bag. It has no bottom. Take a crystal, a snack for somebody in front, an umbrella against the next row, or an alarm clock for the sulkers. I also dig creatures out of roots. Ready again after 30 seconds.',
+ 'q:I dig in my bag. It has no bottom. One tap, and out comes whatever helps most: a crystal, a snack for somebody in front, or an umbrella against the next row. I also dig creatures out of roots. Ready again after 30 seconds.',
  'f:My ARM grabs any Mote on the board and keeps it, so I hold TWO! One from the front can bring a crystal. Ready again after 30 seconds!',
  'o:I have a coffee. Meanwhile Dr. Brewster climbs down from my chair and gives everybody hungry in the front row one bite. Ready again after 40 seconds. Good coffee takes ti~']},
 {id:'specials',by:'q',title:'The eighteen specials',media:[['s_specials','Six places, three each']],now:[
  'Every level is about ONE thing one of us can do. Easy is Otto’s, Medium is mine, Hard is Felix’s. The first time, only that one may go.',
  'It is **lent** to you: free, no crystal, ready again after 10 seconds. Three small lamps hang under the tube. Use it well three times and it is yours forever. ~~Even if you lose.~~ Yes. Even if you lose.',
- '**The Hollow:** coffee break, my backpack, the robot arm. **The Bog:** decaf, my umbrella, Lightning. **The Crash:** the thermos, my hologram gun, the Swap Clamp.',
- '**The Caves:** the bubble gun, my goggles, the spider. **Fuse Beach:** the corkscrew, the fake me, the teleporter. **Rust Beach:** the Catch Pack, my Splitter, the remote.',
+ '**The Hollow:** coffee break, my backpack, the robot arm. **The Bog:** decaf, my umbrella, Lightning. **The Crash:** the thermos, my hologram gun, the Live Wire.',
+ '**The Caves:** the bubble gun, my goggles, the spider. **Fuse Beach:** the corkscrew, the fake me, the teleporter. **Rust Beach:** Two to Go, my Splitter, the remote.',
  'o:The Observatory has none. There you get your crystals back from Mooch, three times. That is work enou~',
  'f:The page is in the training camp! LOCKED ones say WHERE! Go GET them!'],butt:['f','SIX of them are MINE!']},
 {id:'extras',by:'q',title:'Our second trick',media:[['d242','The fake Quirk'],['d252','The remote'],['d262','Decaf']],now:[
  'You earn these in the Bog, at Fuse Beach and on Rust Beach. They share a charge with the first one, so it is one or the other. ~~I asked for both.~~',
  'q:**A fake me.** The next thing that would hit me hits him instead, even a row that crosses the red line. He takes it well.',
  'f:**MY REMOTE!** CLICK: a lit bomb goes off, Clank opens, a sulking Nib wakes up, a magnet switches off!',
- 'o:**Decaf.** For 8 seconds everything runs at a third of the speed. That is the correct sp~']},
-{id:'slots',by:'o',title:'Things that fall down',media:[],wait:'Low on the right, two empty slots. Watch the ceiling.',now:[
- 'His special and Undo are always there, low on the left. What you have earned falls from the ceiling now and then: his weapon, his second trick, a call on the radio.',
- 'Tap it and it waits in a slot. Tap it again to use it. Two slots.',
+ 'o:**Decaf.** I yawn. Every lane of three or more floats up two rows, and everything stops for 3 seconds. Then it runs at a third of the speed for a bit. That is the correct sp~']},
+{id:'slots',by:'o',title:'Things that fall down',media:[],wait:'Low on the left, one boarded-up box. Watch the ceiling.',now:[
+ 'The radio and his special are always there, low on the left. What you have earned falls from the ceiling now and then: his weapon, his second trick, the gadget on his wrist, the thing on his hook.',
+ 'Tap it and it waits in the box beside his special. Tap it again to use it. One box, one thing.',
  'Missed one? It lies there for 8 seconds. Then it comes back later. Everything does.'],butt:['f','I did NOT drop them! They were TESTING the FLOOR!']},
-{id:'wrist',by:'f',title:'The gadget on the wrist',media:[['aim','Quirk’s goggles'],['spider','Felix’s spider'],['pack','Otto’s Catch Pack']],now:[
+{id:'wrist',by:'f',title:'The gadget on the wrist',media:[['aim','Quirk’s goggles'],['spider','Felix’s spider'],['pack','Otto’s Two to Go']],now:[
  'Earn it in the Caves or on Rust Beach! Then bursts wind it up! The ring fills, you push it, it goes OFF! On Hard it starts empty.',
  'q:**My goggles** find the best chain within three shots and show the way, tap by tap. 5, 7 or 9 bursts. ~~They fog up.~~',
  'f:**MY SPIDER** shoves everybody around until there’s a chain! 10, 13 or 16 bursts. He has a NAME. It’s SPIDER!',
- 'o:**My Catch Pack** catches two Motes or Nibs from anywhere. Shoot them later. 8, 11 or 14 bursts. There is also a sandwich in the~'],butt:['q','Do ~~not~~ eat the sandwich.']},
+ 'o:**Two to Go** catches two Motes or Nibs from anywhere. Shoot them later. 8, 11 or 14 bursts. There is also a sandwich in the~'],butt:['q','Do ~~not~~ eat the sandwich.']},
 {id:'radio',by:'q',title:'Calling for backup',media:[['d270','The radio']],now:[
  'Push the radio and somebody else takes over, with his own gun and everything ready.',
  'Two calls a level, and you choose who comes. A big chain can drop one more.',
@@ -359,14 +359,14 @@ const PLACES=[
  'o:**Easy.** You learn the trick. Take your time. A normal player wins about 95 of 100. I won 95 of 95, and then I had lun~',
  'q:**Medium.** You use the trick. About 60 of 100. ~~I am above average.~~ I am an average.',
  'f:**HARD!** You MASTER it! About 15 of 100! No crystals at the start, no hints until you mess up, and the gun OVERHEATS if you shoot too fast without bursting anybody!',
- 'Winning Easy opens the next place. Every one pays a medal: bronze, silver, GOLD!',
+ 'Winning Medium opens the next place. Every one pays a medal: bronze, silver, GOLD!',
  'Those numbers come from computer players. They don’t sweat.']}];
 
 const REST=[
 {id:'arms',by:'q',title:'Our guns, taken apart',media:[['weapons','All three weapons'],['switch','They change shape'],['apart','They come apart']],now:['I fake, Felix moves, Otto resets. ~~We rehearsed that.~~','You can take them apart in the Gun Lab. Putting them back together is ~~harder~~ automatic.']},
 {id:'moves',by:'f',title:'The trick films',media:[['newmoves','The films the tricks use']],now:['A sneeze! A big bite! A cork that POPS! My teleporter! Otto’s bubble!','Watch them slowly. There’s SO MUCH in there!']},
 {id:'ammo',by:'q',title:'How every shot looks',media:[],wait:'Watch the crystal in the gun the next time you play.',now:['**Load:** it jumps in and clicks. **Ready:** the gun glows in its color. **Fire:** it kicks. **Spent:** the empty one pops out and bounces.','**Nothing hit:** it slides back. Nothing lost. ~~I lost one.~~','**Empty:** a dry click, and one of us shakes the gun. That does not help. We know.']},
-{id:'drops',by:'o',title:'What falls down',media:[['catch','Walk under it']],now:['Chains bring crystals. One burst: half a Violet. Two: half an Ember or Lime. Three: a Lime. Four or five: one of what you have least. Six or more: two.','It falls slowly. Walk under it. That is the exercise for tod~','Missed it? It lies on the bench for a few seconds.']},
+{id:'drops',by:'o',title:'What falls down',media:[['catch','Walk under it']],now:['Chains bring crystals. Two bursts: half of one. Three or four: one. Five or six: two. Seven or more: three. Always the one you have least of.','It falls slowly. Walk under it. That is the exercise for tod~','Missed it? It lies on the bench for a few seconds.']},
 {id:'home',by:'q',title:'The front door and the music',media:[['home','Touch us and we react']],now:['A cartoon, then a song, then the three of us and a very smug Mote. ~~Don’t~~ Do touch us.','Play, Training, Gun Lab, Field Guide. The badge at the top is Settings.','A note of Felix’s, a napkin of Otto’s and a hologram of mine lead to the skills, the scores and the guns.',
  'Pass all seven exams and Mooch moves in here. ~~I voted no.~~ It was two against one.','Every place has its own song. The last two are slowed down until they sounded ~~broken~~ lonely.']},
 {id:'book',by:'f',title:'The comic books',media:[['book','The pages bend as you turn them']],now:['SEVEN comics you can PLAY! Every panel is a small puzzle. Solve it and the panel gets its colors back!','Mote is a Sunday strip, Nib a manga, Gulp a superhero, Swivel a beach adventure, Echo a horror comic, Wick a warning, and Clank an instruction manual nobody READ!','Win a whole page and its cover wakes up. It ends with everybody at dinner.'],butt:['o','I am in the manga. I am the one lying do~']}];

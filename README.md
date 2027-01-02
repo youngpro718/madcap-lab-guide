@@ -12,3 +12,7 @@ Static GitHub Pages site, no build step. This is the only study guide that is ke
 Keep the main chapters and clips about the current game. The separate mechanics/index.html notebook compares the current build with approved designs and identifies unsettled numbers. Keep private notes out of both editions. mechanics/links.js maps the existing topic IDs to notebook sections.
 
 All art, films and text © the maker of Madcap Lab. All rights reserved.
+
+## Catalog
+
+`catalog/` lists everything that is in the game right now, one card each. Add or change a thing in `catalog/data.js`; its picture is made from the game’s art with `tools/catalog-art.py`. Ids are links, so keep them.

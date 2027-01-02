@@ -3,6 +3,8 @@ const $=s=>document.querySelector(s), library=$('#library'), dialog=$('#finder')
 const external=(href,title,keywords='')=>({href,title,keywords})
 const stories=external('crew/index.html','Scientists & stories','bios biographies characters')
 const notebook=external('mechanics/index.html','Gun Lab mechanics notebook','battery heat overheating power crystals rules adjustments')
+const catalog=external('catalog/index.html','The catalog: everything in the game','falling prizes icons buttons items list everything pictures')
+const things=typeof CATS==='undefined'?[]:CATS.flatMap(c=>c.items.map(i=>external('catalog/index.html#'+i.id,i.name+' · Catalog',i.is+' '+c.name)))
 const books=[
  ['p-rules','How to play','First catch, feeding, chains & scoring','img/Mote.webp',[
  external('trio/index.html#experiment','Try your first catch','tutorial interactive feeding'), 'getready','school','chains','tube','points','clock','timer','lastchance','losing','xp']],
@@ -29,7 +31,7 @@ const entries=books.map(([id,title,desc,img,items])=>({id,title,desc,img,items:i
 const row=x=>`<a class="item" href="${x.href}"><span>${x.title}</span><b aria-hidden="true">${x.href.startsWith('#')?'→':'↗'}</b></a>`
 const heading=()=>`<div class="splash"><div><span class="kicker">Madcap Lab</span><h1>Study guide</h1><a class="start" href="trio/index.html#experiment">Try your first catch →</a></div><div class="faces" aria-hidden="true">${['otto_calm','felix_joy','quirk_sly'].map(x=>`<img alt="" src="look/${x}.webp">`).join('')}</div></div>
 <button id="lookup">Search creatures, gear, stories… <span>Search</span></button>
-<h2 class="browse">Browse by topic</h2><div class="directory">${entries.map(x=>`<a href="#${x.id}"><img alt="" src="${x.img}"><div><strong>${x.title}</strong><small>${x.desc}</small></div><b aria-hidden="true">›</b></a>`).join('')}</div>`
+<a class="everything" href="catalog/index.html"><span aria-hidden="true">${['CheerSpark','CrystalLime','stopwatch','ToolClaw','Remote0','gold'].map(x=>`<img alt="" src="catalog/img/${x==='stopwatch'?'watch':x}.webp">`).join('')}</span><div><strong>Everything in the game</strong><small>Tap any prize, button, creature or gun part to see what it does</small></div><b aria-hidden="true">›</b></a><h2 class="browse">Browse by topic</h2><div class="directory">${entries.map(x=>`<a href="#${x.id}"><img alt="" src="${x.img}"><div><strong>${x.title}</strong><small>${x.desc}</small></div><b aria-hidden="true">›</b></a>`).join('')}</div>`
 const sections=[...document.querySelectorAll('#main > section')]
 function route(){
  const id=location.hash.slice(1)||'cover'
@@ -62,7 +64,7 @@ function route(){
  window.scrollTo(0,0)
  library.focus({preventScroll:true})
 }
-const all=[...entries.map(x=>({title:x.title,href:'#'+x.id,keywords:x.desc})),...entries.flatMap(x=>x.items)]
+const all=[...things,...entries.map(x=>({title:x.title,href:'#'+x.id,keywords:x.desc})),...entries.flatMap(x=>x.items)]
 function search(){
  const q=input.value.trim().toLowerCase()
  const normalize=s=>s.toLowerCase().replace(/[’']/g,'')
