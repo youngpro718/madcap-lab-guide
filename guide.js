@@ -54,7 +54,6 @@ const chapter=c=>{names[c.id]=c.title;
 const slot=s=>`<section class="room ${s.by}" id="${s.id}"><div class="in">${head(s.by,s.title,s.say)}${s.plain?`<div class="paper one ${s.by} regular"><img alt="" src="img/${s.plain[0]}.png"><p class="w"><b>${s.plain[1]}.</b> ${ink(s.plain[2])}</p></div>`:''}<div class="cards">${s.items.map(x=>card(x)).join('')}</div></div></section>`;
 const part=id=>{const p=PARTS.find(p=>p.id===id);return `<section class="part ${p.by}" id="${id}"><img alt="${FULL[p.by]}" src="${face(p.by,'joy')}"><h2>${p.title}</h2><p class="w">${ink(p.say)}</p></section>`};
 
-$('#desks').innerHTML=[['q','I wrote the clever parts. ~~All of it.~~ The parts about light, eyes and things that copy me.'],['f','I wrote the LOUD parts! Rules, chains, everything that explodes! Look for the POST-ITS!'],['o','I wrote mine on napkins. There is coffee on them. That is how you know they are mi~']].map(([by,t])=>`<div class="deskpic ${by}"><img alt="${FULL[by]}" src="${face(by,by==='o'?'calm':'joy')}"><p class="w">${ink(t)}</p></div>`).join('');
 const STOPS=[['school','Training','cover1'],['hollow','The Hollow','cover2'],['bog','The Bog','cover3'],['crash','The Crash','cover4'],['caves','Whispering Caves','cover5'],['shore','Fuse Beach','cover6'],['rust','Rust Beach','cover7'],['stars','The Observatory','cover8']];
 const bench=`<section class="room q" id="compare"><div class="in">${head('q','Put two side by side','Pick any two and watch them together. ~~Mine wins.~~')}<div class="shot film" id="bench" style="max-width:760px"></div></div></section>`;
 const map=`<section class="room f" id="map"><div class="in">${head('f','The way through','One new trick at each stop! Tap one to read about it!')}<div class="stops">${STOPS.map(([id,name,pic],i)=>`<a href="#${id}"><img alt="" src="img/${pic}.webp" loading="lazy"><b>${i?i+'. ':''}${name}</b></a>`).join('')}</div></div></section>`;
@@ -74,18 +73,9 @@ document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{speed=+b.dataset
 $('#all').onclick=()=>{stopped=!stopped;if(!stopped)players.forEach(p=>p.on=true);paintBar();players.forEach(p=>p.sync())};
 const plain=on=>{document.documentElement.classList.toggle('easy',on);$('#easy').setAttribute('aria-pressed',on);try{localStorage.setItem('quirk-plain',on?1:'')}catch{}};
 $('#easy').onclick=()=>plain(!document.documentElement.classList.contains('easy'));try{if(localStorage.getItem('quirk-plain'))plain(true)}catch{}
-const row=x=>`<a href="#${x.id}"><i class="dot ${x.by}"></i>${x.title||x.name}</a>`,group=(p,list)=>`<section><b>${PARTS.find(q=>q.id===p).title}</b>${list.map(row).join('')}</section>`;
-$('#links').innerHTML=group('p-cast',[{id:'atlas',title:'Field atlas',by:'o'},...CAST])+group('p-rules',RULES)+group('p-gun',[...SLOTS,ARMS,{id:'compare',by:'q',title:'Two side by side'}])+group('p-us',[{id:'scientists',by:'q',title:'Who we are'},...US])+group('p-rooms',ROOMS)+group('p-places',[{id:'map',by:'f',title:'The way through'},...PLACES])+group('p-rest',[...REST]);
-$('#links').insertAdjacentHTML('afterbegin','<section><b>Gun Lab</b><a href="mechanics/index.html">Mechanics notebook →</a></section>');
-$('#p-gun').insertAdjacentHTML('beforeend','<a href="mechanics/index.html" style="display:inline-block;background:#112632;color:white;padding:12px 18px;font:bold 17px system-ui">Compare current and approved rules →</a>');
 for(const id of Object.values(notebookSections).flat()){
   const topic=document.getElementById(id);
   if(topic) (topic.querySelector('.head > div') || topic).insertAdjacentHTML('beforeend',notebookLink(id));
 }
-$('#links').addEventListener('click',e=>{if(e.target.closest('a'))$('#toc').open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#toc').open=false});document.addEventListener('click',e=>{if(!e.target.closest('#toc'))$('#toc').open=false});
 paintBar();
-// Links to the older pages (comics, character sheets, every piece) still work.
-const go=()=>{const id=location.hash.slice(1);if(!id)return;const e=document.getElementById(id);if(e)e.scrollIntoView();else if(/^[\w-]+$/.test(id))location.replace('field-guide/#'+id)};
-addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(id&&!document.getElementById(id))go()});go();
 }

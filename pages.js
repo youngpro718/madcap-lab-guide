@@ -209,8 +209,8 @@ const US=[
  'o:And now he’s back in my coffee.']},
 {id:'madcap',by:'q',title:'How we got our names',media:[['coffee','Otto on a coffee break. Watch the backpack.']],now:[
  'The scientific community called us madcaps. I insisted every great team needed a name. Otto had already filed the paperwork.',
- 'f:**Fiasco** sounds a lot like my last name. A few of my inventions made it stick. The first time I met Otto, I fixed one of his without asking.',
- 'o:He made it better. I hired him. **Oddball** sounds like my last name too. People stopped laughing at my chemistry when they saw what a bubble could do.',
+ 'f:It’s **Fiaschetti**! Everybody calls me **Fiasco**. A few of my inventions may have helped. The first time I met Otto, I fixed one of his without asking.',
+ 'o:He made it better. I hired him. My last name is **Audbahl**. Go on, say it out loud. There. Now you know where **Oddball** came from. People stopped laughing at my chemistry when they saw what a bubble could do.',
  'q:My people were the first to meet humans. That was ages ago. Back home we calculate the odds before we try anything. Humans try it, blow it up and discover something. I’m a fan.',
  'Nobody here can pronounce my name. I picked **Quirk** from a superhero comic. Doctor of Power. I lasted eleven minutes on an assignment to observe Otto without interfering.'],
  butt:['f','He thought GULP was the name of the monster in every comic. We tried other names. He just kept saying “Who?”']},

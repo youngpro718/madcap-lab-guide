@@ -3,17 +3,17 @@
 <title>Madcap Lab study guide</title>
 <meta name="description" content="The study guide to the puzzle game Madcap Lab, written by its three scientists on holograms, Post-its and napkins. Every creature, rule, gun part and place, with films.">
 <link rel="preload" href="fonts/quirk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/felix.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/otto.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="look.css"><link rel="stylesheet" href="atlas/atlas.css?v=1"></head><body>
-<header id="cover" class="room"><div class="in">
-<h1><span class="a">Madcap</span> <span class="b">Lab</span> <span class="c">study guide</span></h1>
-<p>Written by all three of them, on whatever was lying around.</p>
-<a href="crew/index.html" style="display:inline-block;color:#fff3bb;font:bold 18px system-ui;padding:10px">Meet the scientists · Bios &amp; short stories →</a>
-<a href="mechanics/index.html" style="display:inline-block;color:#91f5ec;font:bold 18px system-ui;padding:10px">Gun Lab · Mechanics notebook →</a>
-<a href="#atlas" style="display:inline-block;color:#ffe29e;font:bold 18px system-ui;padding:10px">Open the illustrated field atlas →</a><div class="desks" id="desks"></div></div></header>
-<nav id="bar" aria-label="Contents and playback"><div class="in"><details id="toc"><summary>Contents</summary><div id="links"></div></details>
+<link rel="stylesheet" href="look.css"><link rel="stylesheet" href="atlas/atlas.css?v=1"><link rel="stylesheet" href="library.css"></head><body>
+<header class="mast"><div><a class="brand" href="#cover">Madcap <em>Lab</em></a>
+<a href="#cover">Guide</a><a href="crew/index.html">Scientists</a><a href="mechanics/index.html">Gun Lab</a>
+<button id="find" aria-label="Search guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg></button></div></header>
+<div id="library" tabindex="-1"></div>
+<dialog id="finder" aria-label="Search guide"><form method="dialog"><input type="search" placeholder="Search the guide" aria-label="Search topics"><button>Close</button></form><div id="results"></div></dialog>
+<nav id="bar" hidden aria-label="Reading controls"><div class="in">
 <div role="group" aria-label="Speed of the films"><span class="long">Films</span><button data-s=".25" aria-label="Quarter speed">¼</button><button data-s=".5" aria-label="Half speed">½</button><button data-s="1" aria-label="Full speed">1×</button><button id="all" aria-pressed="false">Pause all</button></div>
 <button id="easy" aria-pressed="false" aria-label="Plain letters"><span class="long">Plain letters</span><span class="short">Aa</span></button></div></nav>
 <main id="main"></main>
-<footer class="part o"><h2>That was all of it</h2><p>Want more? <a href="field-guide/">Read the comics and the character sheets</a>.</p><p style="margin-top:18px">© Madcap Lab. All rights reserved.</p></footer>
-<script src="mechanics/links.js"></script><script src="atlas/atlas.js?v=1"></script><script src="sizes.js"></script><script src="pages.js?v=brewster1"></script><script src="guide.js?v=crew1"></script>
-</body></html>
+<div id="paging"></div>
+<footer class="legal">© Madcap Lab &nbsp; · &nbsp; <a href="#cover">Guide home</a> &nbsp; · &nbsp; <a href="trio/">Three perspectives</a></footer>
+<script src="mechanics/links.js"></script><script src="atlas/atlas.js?v=1"></script><script src="sizes.js"></script><script src="pages.js?v=names1"></script><script src="guide.js?v=directory1"></script>
+<script src="library.js"></script></body></html>

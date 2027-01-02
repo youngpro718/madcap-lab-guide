@@ -6,6 +6,7 @@ header,footer{display:flex;justify-content:space-between;gap:10px;padding:20px 0
 a{color:inherit;text-underline-offset:4px}a:hover,a:focus-visible{color:#ac321c}
 small,header span{text-transform:uppercase;letter-spacing:.12em;font-size:13px}
 .cover{text-align:center;padding:4vh 0}h1,h2,h3{line-height:1.04;letter-spacing:-.045em;margin:.22em 0 .45em}
+.kicker{font:800 15px/1.35 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-top:-1em!important;color:#a22618}
 h1{font-size:clamp(42px,8.5vw,98px)}h2{font-size:clamp(43px,6vw,73px)}h3{font-size:1.65em;margin-top:1em}
 .cover p{margin:.2em auto}.edit{color:#a22618;font-weight:bold;font-style:italic}
 nav,.contents{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px auto 18px}
@@ -25,3 +26,34 @@ blockquote{margin:24px 5%;padding:18px;box-shadow:3px 4px #191d2c}
 .f{background:#ffe180;transform:rotate(-1deg);font:24px/1.3 Felix,system-ui}
 .q{background:#132443;color:#95fff7;font:bold 17px/1.5 system-ui;border:2px solid #148285}
 @media(max-width:700px){body{font-size:18px}header span{display:none}nav,.contents{grid-template-columns:1fr 1fr}article{display:block;padding:24px 3%}aside{position:static}aside img{max-height:32vh;margin:auto auto 8px}aside a{margin-bottom:18px}.cover{padding:24px 2%}nav{margin-top:20px}.contents a{text-align:left;padding:12px 6px}blockquote{margin:20px 0}}
+/* Progressive reader view; without JavaScript the complete linear document stays readable. */
+body.reader-mode article{display:none}
+body.reader-mode article.is-active{display:grid}
+body.reader-mode article.is-active .reader-tabs{display:flex}
+.reader-tabs{display:none;gap:8px;border-bottom:2px solid;padding:0 0 12px;margin-bottom:25px}
+.reader-tabs a{font:800 13px/1.2 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.1em;padding:9px 12px;border:2px solid}
+.reader-tabs a[aria-current="page"]{background:#191d2c;color:#f7f0db}
+body.reader-mode article.is-active[data-view="story"] .bio-copy{display:none}
+body.reader-mode article.is-active[data-view="bio"] section{display:none}
+body.reader-mode article.is-active[data-view="story"] section.is-story{display:block}
+@media(max-width:700px){body.reader-mode article.is-active{display:block}}
+[hidden]{display:none!important}
+.reader-tabs{margin-top:0}
+.reader-tabs a{padding:12px;text-decoration:none}
+.reader-tabs a:hover{outline:2px solid #be7629}
+body.reader-mode article{border:0}
+body.reader-mode article section{border:none;margin:0;padding-top:0}
+header a{padding:8px 0}
+@media(max-width:700px){
+header{padding:8px 0;font-size:14px}
+.cover h1{font-size:clamp(30px,9vw,48px)}
+.cover p{font-size:16px}
+nav img{aspect-ratio:1.2;object-position:50% 22%}
+nav[aria-label="Biographies"] a:last-child img{object-position:50% 35%}
+article{padding-top:12px}
+article[data-view=story] aside{display:none}
+aside img{height:155px}
+.reader-tabs{position:sticky;top:0;background:#f7f0db;z-index:2;padding:10px 0;margin-bottom:16px}
+.reader-tabs a{flex:1;text-align:center;letter-spacing:.025em}
+.contents{margin:18px 0}
+}
