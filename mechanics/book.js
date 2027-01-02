@@ -1,34 +1,18 @@
 const el = id => document.getElementById(id);
 const names = ['Polite','Firm','Rude'];
-const currentSmall = [[10,8,6],[20,16,12]];
-const heavy = {
-  live: [[100,50,100/3],[100,22,15],[100,22,15],[null,null,null]],
-  new: [[100,50,33],[100,20,25],[100,10,20],[null,null,80]]
-};
+// Bars out of ten, for Polite, Firm and Rude. Experiment.pullCost, prepared, clank, fee, rate and pairing in the game.
+const nib = [.5,1,1], easy = .7, pairing = 1;
+const heavy = [[10,5,3],[8,2,3],[5,1,2],[null,null,8],[10,2,2]];
+const notes = ['A strong Gulp needs the big pull: slide up, or push POWER.','Firm and Rude lift him with a tap. Polite needs the big pull.','Felix’s Lightning stuns him for one Violet. Polite still needs the big pull.','Rude only. Both stand in the same lane, one right behind the other. Slide up past solid red.','Firm and Rude lift him with a tap. Polite needs the big pull.','Motes are free with every gun, even with an empty battery.','Easy takes less for a Nib. Medium and Hard cost the same.','One bar for the second Mote. No crystal.','One Nib plus one bar for the second. No crystal.'];
 function compare(){
-  const version=el('version').value, live=version==='live', item=el('catch').selectedIndex;
-  const small=item>=4, scoop=item>=6, nib=item%2;
-  el('level').disabled=!(live && small);
-  let values, note;
-  if (!small){
-    values=heavy[version][item];
-    note=item===3 ? (live?'No general double-heavy pull in this build. Otto’s Thermos is a separate ability.':'Rude only. Both strong Gulps must be stacked in the same lane.'):
-      'Ordinary pulls, without Overload or Thermos. '+(item===2?'Felix’s Lightning also costs one Violet.':'The strong pull uses POWER.');
-    if(item===1) note='Regular weakened Gulps. Sleeping Gulps can have an additional weight penalty.';
-  } else if(live){
-    values=currentSmall[nib].map(n=>n*[0.7,1,1.75][el('level').selectedIndex]);
-    note=scoop?'Add one Lime. The second creature costs no extra battery.':'At zero battery, only Motes remain available.';
-  } else if (scoop){
-    values=nib?[null,null,null]:['1×','1.25×','1.5×'];
-    note=nib?'Quirk’s redesigned Twin Scoop takes stacked Motes only.':'Quirk only. Multiply one Mote’s battery cost by the number shown and add one Lime. Base costs are still open.';
-  } else {
-    values=nib?['Low','Moderate','High']:['Very low','Low','Moderate'];
-    note='Relative battery cost. Exact percentages are still open.';
-  }
+  const item=el('catch').selectedIndex, isNib=item===6||item===8;
+  el('level').disabled=!isNib;
+  const one=nib.map(n=>n*(el('level').selectedIndex?1:easy));
+  const values=item<5?heavy[item]:item===5?[0,0,0]:item===6?one:item===7?[pairing,pairing,pairing]:one.map(n=>n+pairing);
   el('readout').innerHTML=names.map((n,i)=>{
-    const v=values[i], numeric=typeof v==='number';
-    return '<div class="result"><img alt="" src="../img/p3'+i+'.png"><strong>'+n+'</strong><b>'+(numeric?Number(v.toFixed(1))+'%':v??'Unavailable')+'</b>'+(numeric?'<meter aria-label="'+n+' battery cost" min="0" max="100" value="'+v+'"></meter>':'')+'</div>';
-  }).join('')+'<p>'+note+'</p>';
+    const v=values[i], t=v===null?'Unavailable':v===0?'Free':Number(v.toFixed(2))+(v===1?' bar':' bars');
+    return '<div class="result"><img alt="" src="../img/p3'+i+'.png"><strong>'+n+'</strong><b>'+t+'</b>'+(v===null?'':'<meter aria-label="'+n+' battery cost" min="0" max="10" value="'+v+'"></meter>')+'</div>';
+  }).join('')+'<p>'+notes[item]+'</p>';
 }
 document.querySelectorAll('select').forEach(s=>s.addEventListener('change',compare));
 function discharge(){

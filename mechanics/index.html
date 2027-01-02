@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gun Lab · Mechanics notebook | Madcap Lab</title>
-<link rel="stylesheet" href="book.css">
+<link rel="stylesheet" href="book.css?v=2">
 </head>
 <body id="top">
 <header><div class="wrap top"><a href="../index.html">← Madcap Lab</a><a href="../trio/index.html">Three Perspectives ↗</a></div></header>
@@ -11,111 +11,107 @@
 <div class="cover">
 <div><span class="stamp">Gun Lab &nbsp; / &nbsp; Field notes 01</span>
 <h1>Power <em>&amp;</em><br> pulls</h1>
-<p>How much battery is a Gulp worth? Compare the guns, then see what changes when Quirk catches two charged Motes.</p></div>
+<p>How much battery is a Gulp worth? Compare the guns, then see what two charged Motes do.</p></div>
 <div class="strip" aria-label="Quirk, Felix and Otto"><img src="../trio/art/q-sm.webp" alt="Quirk"><img src="../trio/art/f-sm.webp" alt="Felix"><img src="../trio/art/focus.webp" alt="Otto"></div>
 </div>
-<nav aria-label="Notebook sections"><a href="#pull">Suction</a><a href="#scoop">Twin Scoop</a><a href="#charge">Charged Motes</a><a href="#splitter">Splitter</a><a href="#crew">Specials</a><a href="#heat">Heat &amp; recovery</a></nav>
-<aside><strong>Reading the notebook</strong> <b class="now">Current</b> follows the January 1 game source. <b class="next">Approved</b> describes the new design. Some changes are still in development. <b class="open">Open</b> means a rule still needs a decision.</aside>
+<nav aria-label="Notebook sections"><a href="#pull">Suction</a><a href="#scoop">Two at once</a><a href="#charge">Charged Motes</a><a href="#splitter">Splitter</a><a href="#crew">Specials</a><a href="#heat">Heat &amp; recovery</a></nav>
+<aside><strong>Reading the notebook</strong> <b class="now">In the game</b> is how it plays on January 2, 2027. <b class="next">Planned</b> is a design that is not in the game yet. <b class="open">Open</b> still needs a decision.</aside>
 <section id="pull">
 <div class="title"><span>01</span><h2>Choose your pull</h2></div>
-<p>Try the same catch with all three suction settings. Percentages show the share of a full battery used for one pull.</p>
+<p>The battery has ten bars. Try the same catch with all three suction settings and see what it takes.</p>
 <div class="bench">
-<div class="controls"><label>Rules<select id="version"><option value="new">Approved design</option><option value="live">Current game</option></select></label>
-<label>Catch<select id="catch"><option>Strong Gulp</option><option>Weakened Gulp</option><option>Stunned Gulp</option><option>Two strong Gulps</option><option>One Mote</option><option>One Nib</option><option>Twin Scoop · Motes</option><option>Twin Scoop · Nibs</option></select></label>
+<div class="controls"><label>Catch<select id="catch"><option>Strong Gulp</option><option>Half-fed Gulp</option><option>Stunned Gulp</option><option>Two strong Gulps</option><option>Clank</option><option>One Mote</option><option>One Nib</option><option>Slide for two · Motes</option><option>Slide for two · Nibs</option></select></label>
 <label>Difficulty<select id="level"><option>Easy</option><option selected>Medium</option><option>Hard</option></select></label></div>
 <div id="readout" aria-live="polite"></div>
 </div>
-<p><b class="next">Approved</b> Polite is quick and cool with the weakest grip. Firm rewards preparation. Rude holds tight and runs hot. On a stunned Gulp, Firm saves 10 percentage points over Rude.</p>
-<div class="scroll"><table><caption>Approved suction tradeoffs</caption><thead><tr><th>Setting</th><th>Mote / Nib cost</th><th>Heat</th><th>Grip</th></tr></thead><tbody>
-<tr><th>Polite</th><td>Very low / low</td><td>Very low</td><td>Weak</td></tr>
-<tr><th>Firm</th><td>Low / moderate</td><td>Moderate</td><td>Moderate</td></tr>
-<tr><th>Rude</th><td>Moderate / high</td><td>High</td><td>Strong</td></tr>
+<div class="scroll"><table><caption>What you trade</caption><thead><tr><th>Setting</th><th>Good at</th><th>Each catch</th></tr></thead><tbody>
+<tr><th>Polite</th><td>Nibs for half a bar. Any Gulp needs POWER or a slide.</td><td>Fastest</td></tr>
+<tr><th>Firm</th><td>Half-fed and stunned Gulps, without POWER.</td><td>0.4 seconds off the row clock</td></tr>
+<tr><th>Rude</th><td>Any strong Gulp for three bars, or two at once.</td><td>0.8 seconds off the row clock</td></tr>
 </tbody></table></div>
 <h3>Control the power in the lane</h3>
-<p><b class="next">Approved</b> Tap for a normal pull or slide up to increase power. Ease back before lifting your finger to reduce the cost. Release commits the preview. The attachment determines which options appear.</p>
-<ol class="beam"><li>Blue · normal pull</li><li>Green · Twin Scoop</li><li>Red · heavy pull</li><li>Pulsing red · double heavy</li></ol>
-<p>With Rude, slide past solid red for two stacked strong Gulps. Both glow, the gun strains and the battery previews 80%. Slide back to red for one at 33%. This is a separate heavy pull from Quirk’s Twin Scoop.</p>
-<details><summary>How the current battery works</summary><p>In ordinary stages, the first creature costs battery. Difficulty scales small pulls. A Mote remains available at zero, while a Nib needs sufficient charge. The six battery bars show charge, with red the last to go. Lime, Violet and Ember have separate reserves of 2, 3 and 2 crystals.</p><p>Firm and Rude can lift weak or stunned Gulps without POWER. Their ordinary pulls can take 0.4 or 0.8 seconds off the next-row clock. The current Big Pull waits for release, but Twin Scoop can commit sooner. The current game has no general Rude double pull.</p></details>
-<details><summary>Watch the current slide in action</summary><video controls playsinline preload="none" aria-label="A heavy Gulp pull followed by a green Twin Scoop" src="slide.mp4"></video><p>In the Crash, the beam reaches red to pull a Gulp, then turns green for two Motes. This clip predates the new double-heavy threshold.</p></details>
-<a class="ref" href="../index.html#suction">See the original suction trials →</a>
+<p><b class="now">In the game</b> Tap for a normal pull. Slide up for a strong one. What the slide does depends on what is in your slide slot. Slide back down before you lift your finger and a big pull is called off.</p>
+<ol class="beam"><li>Normal pull</li><li>Green · two alike</li><li>Red · big pull</li><li>Higher still · two Gulps</li></ol>
+<p>A plain gun pulls with mint rings. With any part fitted, the beam takes its owner’s color: blue for Quirk, yellow-orange for Felix, white steam for Otto, violet for the Stranger.</p>
+<p>With Rude, slide past solid red and two strong Gulps come along, one right behind the other in the same lane. That takes eight bars.</p>
+<details><summary>How the battery fills up</summary><p>Every creature that bursts pays back one bar. Half goes in right away and half falls as a spark. The battery also refills slowly by itself, and faster when there is too little left for a Nib. Crystals do not charge it.</p><p>Motes are always free, so there is always a move. Easy takes less for a Nib. Put a catch back where it came from and you get the battery back.</p></details>
+<details><summary>Watch a slide in action</summary><video controls playsinline preload="none" aria-label="A heavy Gulp pull followed by a green pull for two" src="slide.mp4"></video><p>In the Crash, the beam reaches red to pull a Gulp, then turns green for two Motes. The film is older than the pull for two Gulps.</p></details>
+<a class="ref" href="../index.html#suction">See the suction films →</a>
 </section>
-<section id="scoop"><div class="title"><span>02</span><h2>Twin Scoop</h2><img src="../img/p01.png" alt=""></div>
-<p class="rule">One lane. Two consecutive creatures. Never sideways, diagonally or past another creature.</p>
-<p><b class="now">Current</b> Win the Crash on Easy to unlock Twin Scoop for the crew. It takes two matching Motes or Nibs. A pair costs one Lime plus one creature’s battery cost and advances the row by two feeds when fed. Returning the pair to its lane refunds both resources.</p>
-<p>The slide keeps your Lime if there’s no partner. Loading Lime manually can spend it even on a miss. The local Thermos fix also enforces vertical stacks. Older builds may still allow side-by-side heavy pulls.</p>
-<p><b class="next">Approved</b> Only Quirk uses Twin Scoop. He catches two stacked Motes with any suction setting. Upgrades change what happens to their energy. Nibs and Gulps stay out of this attachment.</p>
-<ul><li><strong>Polite</strong> uses one Lime and the first Mote’s cost.</li><li><strong>Firm</strong> adds 25% of the second Mote’s cost.</li><li><strong>Rude</strong> adds 50% of the second Mote’s cost.</li></ul>
-<p>Felix holds a creature in his mechanical arm while the gun carries another. Otto’s Thermos gives him a free stacked heavy pair and a single heavy lift after coffee. His Two to Go gadget stores two catches separately.</p>
-<a class="ref" href="../index.html#twin">Watch the current Twin Scoop →</a>
+<section id="scoop"><div class="title"><span>02</span><h2>Two at once</h2><img src="../img/p01.png" alt=""></div>
+<p class="rule">One lane. Two of the same, one right behind the other.</p>
+<p><b class="now">In the game</b> Win the Crash on Easy and everybody can take two matching Motes or Nibs. There are two ways:</p>
+<ul><li><strong>Slide up.</strong> The second one costs one bar of battery and no crystal. If the next one doesn’t match, only the first comes along, and the bar stays.</li>
+<li><strong>Fit the Twin Scoop and load Lime.</strong> The second one costs one Lime. No pair there? The Lime is gone.</li></ul>
+<p>A pair counts as two feeds toward the next row. Put both back and you get the battery and the Lime back.</p>
+<p>Felix can hold one creature in his mechanical arm while the gun carries another. After a coffee break, Otto’s Thermos lifts two heavy ones that touch, then one more, all for free. His Two to Go stores two catches for later.</p>
+<p><b class="open">Open</b> Whether the Twin Scoop becomes Quirk’s own, for Motes only.</p>
+<a class="ref" href="../index.html#twin">Watch the Twin Scoop →</a>
 </section>
 <section id="charge"><div class="title"><span>03</span><h2>Two charged Motes</h2><img src="../img/Mote.webp" alt=""></div>
-<p><b class="now">Current</b> One charged Mote counts as two meals. Holding a fully charged Mote can restore up to 25% of the battery over four seconds. The game normally allows one charged Mote on Easy or Medium and two on Hard.</p>
-<p><b class="next">Approved</b> Watch two stacked Motes rub together. When the first fluffs up and charges, its seven-second sneeze countdown starts. Sparks can jump to the second Mote. Quirk can speed this up by standing under their lane.</p>
-<div class="timing"><div><strong>4–6 seconds</strong>Natural transfer</div><div><strong>1–2 seconds</strong>Quirk beneath them</div><div><strong>7 seconds</strong>First sneeze, no reset</div></div>
-<p>A steady arc means both are charged. Erratic sparks and twitching faces warn of a sneeze. A single charged Mote or a connected pair counts as one event. Easy allows one event, Medium two and Hard three. Electricity stops at the second Mote.</p>
+<p><b class="now">In the game</b> A charged Mote counts as two meals. Hold it in the gun and it gives the battery up to two and a half bars over four seconds.</p>
+<p>When two Motes are stacked in one lane, the first one’s charge can jump to the second. The first sneeze is still seven seconds after the first charge. Quirk speeds up the jump by standing under their lane, because only he has the ring.</p>
+<div class="timing"><div><strong>4–6 seconds</strong>The charge jumps over</div><div><strong>1–2 seconds</strong>With Quirk beneath them</div><div><strong>7 seconds</strong>The sneeze, no reset</div></div>
+<p>One charged Mote or one connected pair counts as one event. Easy allows one at a time, Medium two and Hard three. The charge stops at the second Mote, and one sneeze uses up both.</p>
+<p>For now, shooting a charged pair feeds no more than one charged Mote does.</p>
+<p><b class="next">Planned</b> Make the shot of a charged pair special: the more charge is left, the further it jumps.</p>
 <div class="experiment"><div class="pair"><img src="../img/Mote.webp" alt=""><i></i><img src="../img/Mote.webp" alt=""></div><div>
-<label for="remaining">Try a shot with <output id="percent" for="remaining">85%</output> charge left</label>
+<label for="remaining">Try the planned shot with <output id="percent" for="remaining">85%</output> charge left</label>
 <input id="remaining" type="range" min="0" max="100" value="85">
 <div aria-live="polite" id="reaction"></div></div></div>
-<p>The pair orbits inside the gun while Quirk’s ring projects readings. Fire early for more jumps or hold to recharge the battery. The link weakens as charge drains. Return them and they keep only unused charge.</p>
-<table><caption>Approved effect at launch</caption><tbody>
-<tr><th>76–100%</th><td>Feed up to two Nibs beyond the chain.</td></tr><tr><th>51–75%</th><td>Feed one eligible Nib beyond the chain.</td></tr><tr><th>1–50%</th><td>The target Nib bursts with a small electrical pulse.</td></tr><tr><th>0%</th><td>Ordinary double-Mote shot.</td></tr></tbody></table>
-<p><strong>Quirk’s observation</strong> “Wait! Are they talking to each other?”</p>
-<p>Preview the nearest eligible Nibs outside the ordinary chain. One spark fills an empty Nib’s cheeks. A Nib that’s already fed can burst and start another chain.</p>
-<p><b class="open">Open</b> Transfer odds, the pair’s drain rate, jump range and the small pulse’s exact effect.</p>
+<table><caption>Planned effect of a charged pair</caption><tbody>
+<tr><th>76–100%</th><td>Feed up to two Nibs beyond the chain.</td></tr><tr><th>51–75%</th><td>Feed one Nib beyond the chain.</td></tr><tr><th>1–50%</th><td>The target Nib bursts with a small electrical pulse.</td></tr><tr><th>0%</th><td>Ordinary double-Mote shot.</td></tr></tbody></table>
+<p><b class="open">Open</b> How fast a pair drains in the gun, how far it jumps and what the small pulse does.</p>
 <a class="ref" href="../index.html#charged">Study a single charged Mote →</a>
 </section>
 <section id="splitter"><div class="title"><span>04</span><h2>Splitter &amp; holograms</h2><img src="../img/p02.png" alt=""></div>
-<p>Quirk fires a real Mote down the center. A Mote of light can feed a Nib, a Clank with its door open or a burning Wick in each neighboring lane. A real follow-up bite can finish the job before the light fades.</p>
-<table><caption>Projection time before skill bonuses</caption><thead><tr><th>Equipment</th><th>Current</th><th>Approved</th></tr></thead><tbody>
-<tr><th>Holo Gun</th><td>10 s</td><td>10 s</td></tr>
-<tr><th>Holo Gun + Twin Lens</th><td>5 s each</td><td>5 s each</td></tr>
-<tr><th>Holo Gun + Fine Lens</th><td>7 s each</td><td>7 s each</td></tr>
-<tr><th>Splitter</th><td>10 s each</td><td>5 s each</td></tr>
-<tr><th>Splitter + Fine Lens</th><td>10 s each</td><td>7 s each</td></tr>
+<p><b class="now">In the game</b> Quirk fires a real Mote down the center. A Mote of light feeds a hungry Nib, an open Clank or a burning Wick in each neighboring lane. Finish the job with a real bite before the light fades.</p>
+<table><caption>How long the light lasts</caption><thead><tr><th>Equipment</th><th>Time</th></tr></thead><tbody>
+<tr><th>Holo Gun</th><td>10 s</td></tr>
+<tr><th>Holo Gun + Twin Lens</th><td>5 s each</td></tr>
+<tr><th>Holo Gun + Fine Lens</th><td>7 s each</td></tr>
+<tr><th>Splitter</th><td>5 s each</td></tr>
+<tr><th>Splitter + Fine Lens</th><td>7 s each</td></tr>
 </tbody></table>
-<p><strong>Decoy protects Quirk.</strong> The fake scientist takes one hit, or two with the upgrade. It has no ten-second feeding timer.</p>
-<p><b class="now">Current</b> One or two valid side targets cost 1½ Violet total, plus the normal Mote pull. No target on either side means no Violet spent.</p>
-<p><b class="next">Approved</b> Each hologram costs ½ Violet and 5% of a full battery. The real Mote still costs its normal pull. Fine Lens extends the projection without raising the price.</p>
-<table><caption>Extra cost beyond the real Mote</caption>
-<thead><tr><th>Holograms</th><th>Violet</th><th>Battery</th></tr></thead>
-<tbody><tr><th>None</th><td>0</td><td>0%</td></tr>
-<tr><th>One</th><td>½</td><td>5%</td></tr>
-<tr><th>Two</th><td>1</td><td>10%</td></tr></tbody></table>
-<p>A split shot generates moderate heat. With no eligible side targets, the gun fires the real Mote alone at no extra cost.</p>
+<table><caption>What the Splitter costs</caption>
+<thead><tr><th>Motes of light</th><th>Violet</th></tr></thead>
+<tbody><tr><th>None</th><td>0</td></tr>
+<tr><th>One</th><td>½</td></tr>
+<tr><th>Two</th><td>1</td></tr></tbody></table>
+<p>It takes no extra battery. With nobody hungry on either side, only the real Mote flies and the Violet stays.</p>
+<p><strong>The fake Quirk is something else.</strong> He takes one hit for the real one, or two with the upgrade. He has no timer.</p>
 <a class="ref" href="../index.html#compare">Compare the attachment films →</a>
 </section>
 <section id="crew"><div class="title"><span>05</span><h2>Who’s on shift?</h2></div>
-<p><b class="next">Approved</b> Bring a permanent signature and choose one equipped ability before play. Temporary collectibles arrive charged for one use. Tap once for automatic effects like LIFESAVER. Pick a target for the Robot Arm or two for the Swap Clamp.</p>
+<p><b class="now">In the game</b> Everybody has one special that is always with him and costs nothing. The others fall down during a level once you have earned them. Catch one, and it waits in the second box.</p>
 <div class="crew">
-<article><img src="../look/otto_think.webp" alt=""><h3>Otto</h3><strong>Coffee Break · 40 s</strong><p>Decaf, Thermos, Bubble Gun, Corkscrew and Two to Go.</p></article>
-<article><img src="../look/quirk_sly.webp" alt=""><h3>Quirk</h3><strong>LIFESAVER · 45 s</strong><p>Umbrella, Holo Gun, Goggles, Decoy and Splitter.</p></article>
-<article><img src="../look/felix_joy.webp" alt=""><h3>Felix</h3><strong>Robot Arm · 30 s</strong><p>Lightning, Swap Clamp, Spider, Teleporter and Remote.</p></article>
+<article><img src="../look/otto_think.webp" alt=""><h3>Otto</h3><strong>Coffee Break · 40 s</strong><p>Decaf, Thermos, Bubble Maker, Corkscrew and Two to Go.</p></article>
+<article><img src="../look/quirk_sly.webp" alt=""><h3>Quirk</h3><strong>LIFESAVER · 30 s</strong><p>Umbrella, Holo Gun, Goggles, Fake Quirk and Splitter.</p></article>
+<article><img src="../look/felix_joy.webp" alt=""><h3>Felix</h3><strong>Robot Arm · 30 s</strong><p>Lightning, Live Wire, Robot Spider, Teleporter and Remote.</p></article>
 </div>
-<p>These are starting times for balance testing. Signatures start full on every attempt and recharge independently of gun power. Switching preserves charge. Off duty, recharge runs at half speed. Only the active scientist earns bonuses from player-made feeds.</p>
-<table><caption>Take only the largest bonus per action</caption><tbody>
-<tr><th>Successful feed</th><td>+3%</td></tr><tr><th>Chain of 3–4</th><td>+8%</td></tr><tr><th>Chain of 5–7</th><td>+15%</td></tr><tr><th>Chain of 8+</th><td>+25% maximum</td></tr></tbody></table>
-<p>Store one charge and wait at least 10 seconds between uses of the same signature. Special-generated feeds and chains still earn normal points, crystals and battery rewards, but grant no signature recharge.</p>
-<p><b class="now">Current</b> Base recharge is 40 seconds for Otto and 30 each for Felix and Quirk. A radio switch currently resets the cooldown.</p>
-<h3>What powers an equipped special?</h3>
-<p><b class="next">Approved</b> One matching crystal activates the base effect. A second color can enhance it. Combining Lime, Violet and Ember produces a distinct fourth crystal. The lane slide automatically draws from the appropriate reserves. Some Violet tools also draw battery regardless of the gauge color.</p>
-<p><b class="open">Open</b> Individual recipes, the fourth crystal’s purpose and what happens when a tool lacks battery.</p>
+<p>The Stranger has the Shooting Star, ready again after 45 seconds. Call somebody over the radio and his special is ready at once.</p>
+<p><b class="next">Planned</b> Your own feeds and chains make the special ready sooner. LIFESAVER would then start at 45 seconds.</p>
+<table><caption>Planned bonus, only the largest one per action</caption><tbody>
+<tr><th>A feed</th><td>+3%</td></tr><tr><th>Chain of 3–4</th><td>+8%</td></tr><tr><th>Chain of 5–7</th><td>+15%</td></tr><tr><th>Chain of 8+</th><td>+25%</td></tr></tbody></table>
+<p>Also planned: a special keeps its charge when you switch scientists, recharges at half speed off duty, and waits at least 10 seconds between uses. Feeds made by a special don’t count toward the bonus.</p>
+<h3>What does a special cost?</h3>
+<table><caption>Crystals for one use</caption><tbody>
+<tr><th>1 Lime</th><td>Bubble Maker</td></tr><tr><th>1 Violet</th><td>Holo Gun, Lightning, Corkscrew</td></tr><tr><th>½ or 1 Violet</th><td>Splitter</td></tr><tr><th>1 Ember</th><td>Teleporter</td></tr><tr><th>1 Ember and some battery</th><td>Live Wire</td></tr></tbody></table>
+<p><b class="open">Open</b> Combining Lime, Violet and Ember into a fourth crystal, and what it would do.</p>
 <a class="ref" href="../index.html#specials">Find the stages for all 18 specials →</a>
 </section>
 <section id="heat"><div class="title"><span>06</span><h2>When the gun runs hot</h2></div>
-<p><b class="now">Current</b> In regular Hard stages, a run of quick shots without a burst makes the gun smoke and jam. A burst or a gap of at least 2.6 seconds between shots resets the buildup. The first jam lasts two seconds. Repeated jams can reach 12.</p>
-<p><b class="next">Approved</b> Firing speed, strain and attachments all affect heat. One heavy pull from cold cannot jam the gun. Easy and Overload disable heat. Medium gives more leeway than Hard.</p>
-<p>Watch the gun warm up, then vent steam and rattle. In emergency mode, basic Mote pulls and shots still work. Move, collect crystals, call a scientist or use independent abilities. Otto cools with bubbles, Felix vents steam and Quirk projects cooling rings.</p>
-<div class="timing"><div><strong>5 seconds</strong>Medium</div><div><strong>8 seconds</strong>Hard</div><div><strong>−1 / −2 / −4 s</strong>Feed / Poof / chain of 5+</div></div>
-<p>Apply only the biggest cooling reduction per action. A gun keeps its temperature when its scientist leaves and continues cooling off duty.</p>
-<details open><summary>Battery, grip and dizziness</summary>
-<p><b class="next">Approved</b> The battery powers pulls. Ordinary shots cost no extra energy. A fed Nib costs the same as an empty one. Return a catch to its origin to refund the pull. Motes remain available at zero. Low charge speeds passive recovery slightly. Poofs deliver half their available energy directly and leave the rest to collect as crystals. Bigger chains pay disproportionately more. Excess energy builds Overcharge.</p>
-<p>At zero charge the gun sputters and smokes. Independent specials and available radio calls still work. Successful chains help the battery recover. Otto tries coffee, Felix makes repairs and Quirk declares an emergency.</p>
-<p><strong>Grip belongs to the creature.</strong> Motes can wait. Nibs struggle after a delay and fed Nibs stay calm longer. Gulps struggle immediately unless asleep. Watch the gun bend and the creature react. No repeated tapping or continuous battery drain. An escape returns the creature to an available lane and normally leaves the scientist clearheaded. A last-second release earns a skill reward. Otto calms creatures chemically, Felix uses restraints and Quirk distracts them with holograms.</p>
-<p><strong>Dizziness belongs to the scientist.</strong> At three stars, move and collect crystals. At two, pull and shoot Motes. At one, ordinary controls return while specials remain restricted. At zero, everything works. Crystals, feeding and battery spending can speed recovery. An off-duty scientist recovers too. Brief immunity prevents repeated stuns. Otto resists poison, Felix resists recoil and explosions, and Quirk resists electrical interference and hypnosis. A wobbling sight never redirects a shot.</p>
-<p><strong>Overload</strong> temporarily allows free pulling and holding without heat. Its exact relationship to Overcharge remains open.</p></details>
-<p><b class="open">Open</b> Final heat thresholds, individual cooling rates and the exact recovery time per dizziness star.</p>
+<p><b class="now">In the game</b> On Medium and Hard, quick shots that feed nobody heat up the gun. Quick means less than 2.6 seconds after the last one. Four of those, and only Motes fit for a while. Easy and Overload have no heat.</p>
+<div class="timing"><div><strong>5 seconds</strong>Hot on Medium</div><div><strong>8 seconds</strong>Hot on Hard</div><div><strong>−1 second</strong>For each feed</div></div>
+<p>Before that, a feed takes one step back and a pause of 2.6 seconds clears it. A burst cools the gun completely, even when it is already hot. What you pull and which tricks you use make no difference.</p>
+<p>While the gun is hot, POWER, the slide and the second gun don’t work. Every gun keeps its own heat and goes on cooling while its scientist is away.</p>
+<details open><summary>Holding on, and seeing stars</summary>
+<p><b class="now">In the game</b> <strong>Heavy ones don’t wait.</strong> A Gulp or Clank stays in the gun for 6 seconds on Easy, 5 on Medium and 4 on Hard. With Polite that goes for a Nib too. The ring around the gun shows the time.</p>
+<p><strong>Stars cost a shot.</strong> A shock or a bang in the gun makes him see three stars, and a shot fired then is lost. One star goes out every two seconds. Tap him to shake one off for one bar.</p>
+<p><b class="next">Planned</b> Nibs that struggle only after a while, Gulps that stay calm while asleep, and a way for each scientist to calm them. Fewer stars would give back more controls step by step.</p></details>
+<details><summary>More ideas for heat</summary><p><b class="next">Planned</b> Strain and attachments heat the gun too, a long chain cools a hot gun faster than a single feed, and everybody cools it his own way: Otto with bubbles, Felix with steam, Quirk with rings of light.</p>
+<p><b class="open">Open</b> What the energy is for that no longer fits into a full battery.</p></details>
 <a class="ref" href="../index.html#power">See the battery in play →</a>
 </section>
-</main><footer class="wrap"><a href="#top">Back to top ↑</a><a href="../index.html#p-gun">Gun Lab films ↗</a><small>January 1, 2027 · Game source 1664751c · Madcap Lab</small></footer>
-<script src="book.js"></script></body></html>
+</main><footer class="wrap"><a href="#top">Back to top ↑</a><a href="../index.html#p-gun">Gun Lab films ↗</a><small>January 2, 2027 · Game source a97724df · Madcap Lab</small></footer>
+<script src="book.js?v=2"></script></body></html>

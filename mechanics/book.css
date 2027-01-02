@@ -37,7 +37,7 @@ h2{font-size:clamp(36px,5vw,60px)}h3{font-size:32px;margin-top:30px}
 p,li{max-width:76ch}p{margin:16px 0}li{margin:6px 0}
 .bench,.experiment{color:white;background:#142639;padding:24px;box-shadow:5px 5px var(--ink);border:2px solid var(--ink);margin:22px 0 30px}
 .controls,#readout,.crew,.timing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.controls{grid-template-columns:1fr 1.35fr .8fr}
+.controls{grid-template-columns:1.6fr 1fr}
 label{font-weight:700;font-size:17px}select{display:block;font:inherit;color:#102336;background:#fffaf0;width:100%;padding:10px 6px;border:0;border-radius:3px;margin-top:6px}
 select:disabled{opacity:.65}
 #readout{margin-top:24px}
@@ -66,9 +66,9 @@ body{font-size:17px}.wrap{width:100%}main{border:0}.top{padding:10px 4%;font-siz
 nav{display:grid;grid-template-columns:1fr 1.3fr 1.1fr;font-size:15px;gap:0;padding:7px 3%}nav a{padding:9px 2px}
 aside{padding:14px 5%;font-size:15px}aside strong{display:block;margin-bottom:5px}
 section{padding:28px 5%}.title{gap:10px}.title img{width:50px;height:50px}.title span{font-size:22px;padding:4px 7px}h2{font-size:35px}
-.bench,.experiment{padding:15px;box-shadow:3px 3px var(--ink)}.controls{grid-template-columns:1.25fr 1fr;gap:12px}.controls label:nth-child(2){grid-row:2;grid-column:1/-1}label{font-size:16px}
+.bench,.experiment{padding:15px;box-shadow:3px 3px var(--ink)}.controls{grid-template-columns:1.25fr 1fr;gap:12px}label{font-size:16px}
 #readout{display:block;margin-top:14px}.result{grid-template-columns:42px 1fr auto;gap:3px 10px;padding:10px 0}.result img{grid-row:1/3}.result b{font-size:23px}.result meter{grid-column:2/-1}.result strong{font-size:17px}
-table{font-size:15px}td,th{padding:9px 5px;overflow-wrap:anywhere}.timing{gap:8px;font-size:15px}.timing strong{font-size:23px}
+table{font-size:15px}td,th{padding:9px 5px;overflow-wrap:break-word}.timing{gap:8px;font-size:15px}.timing strong{font-size:23px}
 .experiment,.crew{grid-template-columns:1fr;gap:12px}.pair{width:115px;margin:auto}.crew article p{margin:6px 0}.crew h3{margin:6px 0}.beam li{flex-basis:42%;font-size:15px}
 }
 .pair{flex-direction:column;width:105px;margin:auto}
