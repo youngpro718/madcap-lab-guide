@@ -64,3 +64,7 @@ dialog input{padding:12px;font:inherit;flex:1;border:1px solid;border-radius:6px
 }
 @media(max-width:360px){.mast>div{gap:8px}.mast .brand{font-size:22px}.faces img:first-child{display:none}.faces img{width:55%}}
 @media(max-width:690px){.faces{margin-left:20px}.mast a,.back:is(a){display:flex;align-items:center;min-height:44px}.mast .brand{gap:5px}}
+
+.everything{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:26px 0 8px;padding:18px 22px;border-radius:18px;background:#162236;color:#fff4ce;text-decoration:none}
+.everything span{display:flex;gap:10px}.everything img{width:46px;height:46px;object-fit:contain}.everything div{flex:1;min-width:210px}.everything strong{display:block;font-size:22px}.everything small{font-size:15px;color:#d8d3c0}.everything b{font-size:28px;color:#ffc854}
+@media(max-width:690px){.mast>div{gap:10px}.mast a{white-space:nowrap}.mast a:not(.brand){font-size:13px}}
