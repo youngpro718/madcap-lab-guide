@@ -41,14 +41,16 @@ setInterval(()=>players.forEach(p=>p.tick()),60);
 
 const names={};
 
+const biography=id=>['otto','felix','quirk','brewster'].includes(id)
+  ? `<p><a style="color:inherit;font:bold 18px system-ui" href="crew/index.html#${id}">Read the biography &amp; short story →</a></p>` : '';
 const card=x=>{names[x.id]=x.name;
   const img=/\./.test(x.img)?x.img:x.img+'.webp',media=x.clip?`<div class="shot film">${x.plain?`<div class="duo">${film(x.plain,'Regular gun')}${film(x.clip,x.name)}</div>`:film(x.clip)}${controls(x.name)}</div>`:'';
   const own=x.say.filter(s=>whose(s,x.by)[0]===x.by),rest=x.say.filter(s=>whose(s,x.by)[0]!==x.by),mine=own.map(s=>whose(s,x.by)[1]);
-  return `<article class="card ${x.by}" id="${x.id}"><div class="paper one ${x.by}${x.clip&&!x.plain&&size(x.clip)[0]/size(x.clip)[1]<.8?' beside':''}">${media}<div><div class="top"><img alt="" src="img/${img}" loading="lazy"><div><h3>${x.name}</h3><p class="w">${ink(x.tag)}</p></div></div><ul>${mine.map(t=>`<li class="w">${ink(t)}</li>`).join('')}</ul>${x.good?`<div class="verdict"><p class="w"><b>Good for:</b> ${ink(x.good)}</p><p class="w"><b>But:</b> ${ink(x.snag)}</p></div>`:''}</div></div>${rest.length?`<div class="stackpaper" style="margin-top:18px">${papers(rest,x.by)}</div>`:''}${butt(x.butt)}${fieldAtlas.related(x.id)}</article>`};
+  return `<article class="card ${x.by}" id="${x.id}"><div class="paper one ${x.by}${x.clip&&!x.plain&&size(x.clip)[0]/size(x.clip)[1]<.8?' beside':''}">${media}<div><div class="top"><img alt="" src="img/${img}" loading="lazy"><div><h3>${x.name}</h3><p class="w">${ink(x.tag)}</p></div></div><ul>${mine.map(t=>`<li class="w">${ink(t)}</li>`).join('')}</ul>${x.good?`<div class="verdict"><p class="w"><b>Good for:</b> ${ink(x.good)}</p><p class="w"><b>But:</b> ${ink(x.snag)}</p></div>`:''}</div></div>${rest.length?`<div class="stackpaper" style="margin-top:18px">${papers(rest,x.by)}</div>`:''}${butt(x.butt)}${biography(x.id)}${fieldAtlas.related(x.id)}</article>`};
 const head=(by,title,say)=>`<header class="head"><img alt="${FULL[by]}" src="${face(by)}"><div><h2>${title}</h2>${say?`<p class="w">${ink(say)}</p>`:''}</div></header>`;
 const chapter=c=>{names[c.id]=c.title;
   const media=c.media.length?`<div class="media${c.media.length>1?' many':''}">${c.media.map(shot).join('')}</div>`:`<p class="wait w">${ink(c.wait||'')}</p>`;
-  return `<section class="room ${c.by}" id="${c.id}"><div class="in">${head(c.by,c.title)}<div class="grid">${media}<div><div class="stackpaper">${papers(c.now,c.by)}</div>${butt(c.butt)}${fieldAtlas.related(c.id)}</div></div></div></section>`};
+  return `<section class="room ${c.by}" id="${c.id}"><div class="in">${head(c.by,c.title)}<div class="grid">${media}<div><div class="stackpaper">${papers(c.now,c.by)}</div>${butt(c.butt)}${biography(c.id)}${fieldAtlas.related(c.id)}</div></div></div></section>`};
 const slot=s=>`<section class="room ${s.by}" id="${s.id}"><div class="in">${head(s.by,s.title,s.say)}${s.plain?`<div class="paper one ${s.by} regular"><img alt="" src="img/${s.plain[0]}.png"><p class="w"><b>${s.plain[1]}.</b> ${ink(s.plain[2])}</p></div>`:''}<div class="cards">${s.items.map(x=>card(x)).join('')}</div></div></section>`;
 const part=id=>{const p=PARTS.find(p=>p.id===id);return `<section class="part ${p.by}" id="${id}"><img alt="${FULL[p.by]}" src="${face(p.by,'joy')}"><h2>${p.title}</h2><p class="w">${ink(p.say)}</p></section>`};
 

@@ -32,6 +32,7 @@ const run=(ids,tiny=true)=>ids.map(id=>link(id,tiny)).join('');
 const chain=()=>`<div class="chain">${['Mote','Nib','Gulp'].map(n=>`<img alt="${n}" src="art/guide-${n}.webp">`).join(arrow)}</div>`;
 function home(){return `<section class="cover wrap"><div class="banner"><h1>Pick your scientist</h1><div class="rule"></div><b>One field guide. Three points of view.</b></div>
 <div class="panels">${keys.map(k=>`<a class="panel ${k}" href="#lab-${k}">${picture(k)}${k==='o'?'<img class="intense portrait" src="art/focus.webp" alt="">':''}<div class="plate"><h2>${people[k][0]}</h2><div class="sub">${people[k][2]}</div></div><div class="go">${arrow}</div></a>`).join('')}</div>
+<a class="entry f" href="../crew/index.html"><small>The crew</small><span>Meet the scientists · Bios &amp; short stories</span>${arrow}</a>
 <a class="entry q" href="../mechanics/index.html"><small>Gun Lab</small><span>Mechanics notebook · Current and approved rules</span>${arrow}</a>
 <a class="start" href="#experiment"><span class="tag">Try it</span><div><h2>Your first catch</h2><p>Feed a Nib. Watch all three explain the poof.</p></div>${chain()}${arrow}</a>
 </section><section class="wrap more"><h2>From the lab</h2><div class="hot">${keys.map(k=>`<div>${balloon(k,labLines(k))}${run(quick[k],true)}</div>`).join('')}</div></section>`}
