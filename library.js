@@ -7,7 +7,7 @@ const books=[
  ['p-rules','How to play','First catch, feeding, chains & scoring','img/Mote.webp',[
  external('trio/index.html#experiment','Try your first catch','tutorial interactive feeding'), 'getready','school','chains','tube','points','clock','timer','lastchance','losing','xp']],
  ['p-us','Scientists & stories','Otto, Felix, Quirk & Dr. Brewster','look/felix_joy.webp',[
- stories,...['Otto Oddball','Felix Fiasco','Quirk','Brewster'].map((name,i)=>external('crew/index.html#'+['otto','felix','quirk','brewster'][i],name+' · Biography',['Otto Audbahl','Felix Fiaschetti'][i])),
+ stories,...['Otto Oddball','Felix Fiasco','Quirk','Brewster'].map((name,i)=>external('crew/index.html#'+['otto','felix','quirk','brewster'][i],name+' · Biography',['Otto Audbahl','Felix Fiaschetti','Qh’vyrkk Zha’thruun superhero comic'][i])),
  ...['The Cold Cup','The Inside Pocket','Do Not Open','A Place at the Table'].map((name,i)=>external('crew/index.html#'+['cup','pocket','warning','credit'][i],name+' · Short story',['otto','felix','quirk','brewster'][i])),
  'arrival','madcap','scientists','otto','felix','quirk','brewster','brewster-art','emotes']],
  ['p-cast','Creatures & atlas','Food chain, anatomy & behavior','img/Nib.webp',['atlas','creatures',...CAST.map(x=>x.id),'cycle','hungry','asleep','jealous','charged','roots','things']],
@@ -65,8 +65,9 @@ function route(){
 const all=[...entries.map(x=>({title:x.title,href:'#'+x.id,keywords:x.desc})),...entries.flatMap(x=>x.items)]
 function search(){
  const q=input.value.trim().toLowerCase()
- const words=q.split(/\s+/)
- const matches=q?all.filter(x=>words.every(w=>(x.title+' '+x.keywords).toLowerCase().includes(w))).sort((a,b)=>Number(b.title.toLowerCase().includes(q))-Number(a.title.toLowerCase().includes(q))):all.slice(0,entries.length)
+ const normalize=s=>s.toLowerCase().replace(/[’']/g,'')
+ const words=normalize(q).split(/\s+/)
+ const matches=q?all.filter(x=>words.every(w=>normalize(x.title+' '+x.keywords).includes(w))).sort((a,b)=>Number(b.title.toLowerCase().includes(q))-Number(a.title.toLowerCase().includes(q))):all.slice(0,entries.length)
  $('#results').innerHTML=[...new Map(matches.map(x=>[x.href,x])).values()].map(row).join('')||'<p>No matches. Try “Mote”, “battery” or “Brewster”.</p>'
 }
 function openSearch(){dialog.showModal();search();input.focus();input.select()}

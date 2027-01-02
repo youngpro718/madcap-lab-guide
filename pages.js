@@ -212,7 +212,7 @@ const US=[
  'f:It’s **Fiaschetti**! Everybody calls me **Fiasco**. A few of my inventions may have helped. The first time I met Otto, I fixed one of his without asking.',
  'o:He made it better. I hired him. My last name is **Audbahl**. Go on, say it out loud. There. Now you know where **Oddball** came from. People stopped laughing at my chemistry when they saw what a bubble could do.',
  'q:My people were the first to meet humans. That was ages ago. Back home we calculate the odds before we try anything. Humans try it, blow it up and discover something. I’m a fan.',
- 'Nobody here can pronounce my name. I picked **Quirk** from a superhero comic. Doctor of Power. I lasted eleven minutes on an assignment to observe Otto without interfering.'],
+ 'My name is **Qh’vyrkk Zha’thruun**. Nobody here can pronounce it. I picked **Quirk** from a superhero comic book. Doctor of Power. I lasted eleven minutes on an assignment to observe Otto without interfering.'],
  butt:['f','He thought GULP was the name of the monster in every comic. We tried other names. He just kept saying “Who?”']},
 {id:'brewster',by:'q',title:'Dr. Brewster',media:[['Brewster','Dr. Brewster with Otto’s usual order. Character portrait.']],now:[
  'See that red pack on Otto’s chair? During **Coffee Break**, it climbs down, runs along the front row and gives each hungry creature a bite. Then it climbs back on. Otto drinks his coffee.',
